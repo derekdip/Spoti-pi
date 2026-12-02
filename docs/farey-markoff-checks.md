@@ -4330,3 +4330,49 @@ or better described by slow logarithmic growth.
   local exponents drift upward (about 0.71 over gamma <= 810, about 0.8-1 over gamma in [350, 700]), so this is open.
 - Both outcomes, log growth or finite variance, are compatible with the McShane-Rivin exponent 1/2 + eps and with our
   Omega result. The open question is the precise normalisation, sqrt R or sqrt(R log R).
+
+## Audit of the "Recursive Curvature and McShane Mass" manuscript plan (2026-12-02)
+
+`poc/curvature/audit.py`, `scan.py`, `systole.py`, logs beside them. 400 digits. Notation is the plan's:
+- f(t) = F(t, 1) with F the half-length stable norm;
+- K(u, v) is the curvature of f on the open Farey interval, computed exactly from one-sided slopes. The slope formulas
+  are f'_+(p/q) = a_2 L + q log beta and f'_-(p/q) = a_2 L - q log alpha, from the twist fan, with no atomicity assumed;
+- W(u, v) = (q_u + q_v) Phi(T_u^-2, T_v^-2).
+
+**Verified.**
+- Conservation K(u, v) = K(u, w) + K(w, v) + 2 q_w log coth F(w), to 1e-159 on four tori.
+- Pure atomicity numerically: the leaf remainder after depth n falls geometrically, by a factor of about 0.16 per level
+  on the modular torus, 0.075 at traces (2.6, 4.1), 0.028 at (2.2, 6.5) and 0.012 at (2.05, 9.5).
+- The elementary facts about Phi (integral form, bounds, Catalan series, cocycle) are correct as stated. The cocycle is
+  the coboundary of H, and conservation is additivity of the measure.
+
+**Refuted as uniform statements: the contraction W_children <= W_parent / 2 and the comparison K <= 9W.** Both depend on
+the systole trace X, and are insensitive to the other traces. The worst cell is always the root cell at the short
+geodesic. Maximum over all cells to depth 6:
+
+| systole trace | max W_children / W_parent | max K / W |
+|---|---|---|
+| 3 (modular) | 0.254 | 4.41 |
+| 2.5 | 0.403 | 4.73 |
+| 2.2 | 0.647 | 5.49 |
+| 2.1 | 0.820 | 6.37 |
+| 2.05 | 1.025 | 8.00 |
+| 2.01 | 1.25 | 13.6 |
+| 2.001 | 1.42 | 36.4 |
+| 2.0001 | 1.47 | 103 |
+
+So the constants 1/2 and 9 hold for systole trace at least about 2.5. As the systole trace approaches 2 the contraction
+factor exceeds 1 and K/W is unbounded. Pure atomicity is not affected: it is proved by the telescoping route above
+(Corollary 1) and, for cusped tori, by Doan-Li-Nguyen Theorem 1.1. A quantitative version needs systole-dependent
+constants, or contraction from some depth on.
+
+**Literature status of the plan's results:**
+- **Corner law:** one-sided slopes at rationals are in Gaster (arXiv 2107.13499, eqs 1.5-1.6) and Hines (2020). The
+  jump appears as 4 log coth(l/2) (full length) in Doan-Li-Nguyen §4; that is from a summary, not checked verbatim.
+  The gap law was already listed as known: Hines; Hu-Tan-Zhang eq. 24; O'Sullivan eq. 4.10.
+- **Atoms of f'' with weights 2q log coth F:** a chart change of the corner law; not stated in that form in the papers
+  read.
+- **Pure atomicity:** Doan-Li-Nguyen Theorem 1.1 (normal turn off the rationals of height at most H is O(e^-kH)),
+  cusped tori.
+- **Corner = -2 log(1 - 2h) with McShane's h:** an algebraic identity, not stated as such in the papers read.
+- **McShane cell recursion:** Bowditch (1996).
