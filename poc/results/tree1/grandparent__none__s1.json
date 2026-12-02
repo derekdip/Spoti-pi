@@ -1,0 +1,1 @@
+{"kind": "none", "task": "grandparent", "seed": 1, "acc": {"4": 0.042666666666666665, "finite_4": true, "6": 0.09217171717171717, "finite_6": true, "8": 0.10195813639432816, "finite_8": true}, "final_loss": 1.9714992952346801, "seconds": 46.1545729637146}

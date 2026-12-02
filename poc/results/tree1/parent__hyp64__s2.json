@@ -1,0 +1,1 @@
+{"kind": "hyp64", "task": "parent", "seed": 2, "acc": {"4": 1.0, "finite_4": true, "6": 0.8509389671361502, "finite_6": true, "8": 0.5028142589118199, "finite_8": true}, "final_loss": 0.0021781404077773916, "seconds": 477.7033920288086}

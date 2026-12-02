@@ -1,0 +1,1 @@
+{"kind": "dist", "task": "sibling", "seed": 2, "acc": {"4": 0.6809954751131222, "finite_4": true, "6": 0.6320422535211268, "finite_6": true, "8": 0.609443402126329, "finite_8": true}, "final_loss": 0.8383729153871536, "seconds": 47.90235710144043}

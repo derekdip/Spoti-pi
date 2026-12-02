@@ -1,0 +1,1 @@
+{"kind": "hypnorm", "task": "parent", "seed": 2, "acc": {"4": 1.0, "finite_4": true, "6": 0.9988262910798122, "finite_6": true, "8": 0.9887429643527205, "finite_8": true}, "final_loss": 0.000930538954999065, "seconds": 1614.0181143283844}
