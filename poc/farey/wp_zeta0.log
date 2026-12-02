@@ -1,2 +1,5 @@
 L = 0.0 (nodes 48 x 20): Vol = 1.646192 (predicted 1.644934);  int (1 + Z_B(0)) = 1.645385;  average = 0.99951  (predicted 1, i.e. <Z_B(0)> = 0)
 L = 0.0 (nodes 72 x 28): Vol = 1.648652 (predicted 1.644934);  int (1 + Z_B(0)) = 1.646259;  average = 0.99855  (predicted 1, i.e. <Z_B(0)> = 0)
+L = 2.0 (nodes 48 x 20): Vol = 1.814542 (predicted 1.811601);  int (1 + Z_B(0)) = 1.812680;  average = 0.99897  (predicted 1, i.e. <Z_B(0)> = 0)
+L = 2.0 (nodes 72 x 28): Vol = 1.817318 (predicted 1.811601);  int (1 + Z_B(0)) = 1.813694;  average = 0.99801  (predicted 1, i.e. <Z_B(0)> = 0)
+L = 5.0 (nodes 48 x 20): Vol = 2.694784 (predicted 2.686601);  int (1 + Z_B(0)) = 2.689914;  average = 0.99819  (predicted 1, i.e. <Z_B(0)> = 0)

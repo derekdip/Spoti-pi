@@ -1,4 +1,4 @@
-# KAN-2 results: hierarchical cubics keep the robustness and close most of the order gap, but do not beat quantile splines on smooth targets; the null stop transfers a third time
+# KAN-2 results: hierarchical cubics keep the robustness and close most of the order gap, but do not beat quantile splines on smooth targets; the null stop wins the mean again
 
 - **Preregistration:** `docs/math-track-kan2-prereg.md`, frozen at commit `1ddc75e`, unchanged.
 - **Raw output:** `poc/results/kan2/*.json` (216 runs, fresh seeds 4-6) and `kan2_run.log`.
@@ -37,7 +37,7 @@
 - Cubic had no training-loss increase (collapse event) at all. Dyadic had 4, quantile 3 and uniform 6.
 - Function preservation, not the linear basis, is what made KAN-1's hats robust. The cubic basis keeps it.
 
-**The null stop: three procedures, three wins on the mean.**
+**The null stop: a second clear win on the mean, after RGRE-ML-3's mixed result.**
 - On the cubic runs its mean regret is 0.0077, against 0.080 for both never stopping and the one-percent rule, which
   here never fires earlier than the end.
 - Its median regret is 0.0014, against 0.0002: it pays a little where stopping late is cheap to avoid the large
@@ -52,4 +52,4 @@
 | Hierarchical cubics are the best overall arm | on 9 of 18 tasks, and 4 of 6 real datasets |
 | Farey placement helps generic regression | no (KAN-1) |
 | Growing width by RGRE's rule helps | no (KAN-1) |
-| The null-calibrated stop beats the fixed rules on mean regret | yes, on three procedures (RGRE-ML-3 on the median, KAN-1, KAN-2) |
+| The null-calibrated stop beats the fixed rules on mean regret | yes on KAN-1 (0.024 vs 0.060) and KAN-2 (0.0077 vs 0.080); RGRE-ML-3 lost the mean to one case and won the pairwise count 15-9 |
