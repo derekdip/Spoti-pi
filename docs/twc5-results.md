@@ -37,7 +37,7 @@ everything is at chance.
 
 | piece | status |
 |---|---|
-| U's two classes 64 and 100 at 109 | **one structural event**: a mirror pair, 64 + 100 ≡ (p + 3)/2 mod 108, the second smallest of about 45 such U pairs below 16000 |
+| U's two classes 64 and 100 at 109 | **one structural event**: a mirror pair, 64 + 100 ≡ (p + 3)/2 mod 108, the second smallest of 38 such U pairs below 16000 (13 + 3 + 22) |
 | T7 vanishing at the same pair | twists also pair under the same mirror, but more rarely: for p < 2000, T3 1, T7 2, T11 1, against nulls of 0.04, 0.29 and 0.005. T7's two pairs are 109 and 1453 |
 | U and T7 sharing that event | U–T7 is the only U–twist sharing for p < 2000. Its probability given the mirror structure is about Σ over U-pairs of 1/p ≈ 0.04 |
 
