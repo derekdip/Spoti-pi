@@ -1,0 +1,11 @@
+C1/C2 p=3: + sign non-integral at [] (0 n); - sign first failures [9, 45, 81] (q = 9)
+C4 p=3: 1111 values n = q n', v_p(U) = 0 for all; min slack v(U+1) - 1 - v(n') + v(u_k') = 1
+C1/C2 p=7: + sign non-integral at [] (0 n); - sign first failures [49, 245, 441] (q = 49)
+C4 p=7: 204 values n = q n', v_p(U) = 0 for all; min slack v(U+1) - 1 - v(n') + v(u_k') = 1
+C1/C2 p=11: + sign non-integral at [] (0 n); - sign first failures [121, 605, 1089] (q = 121)
+C4 p=11: 83 values n = q n', v_p(U) = 0 for all; min slack v(U+1) - 1 - v(n') + v(u_k') = 1
+C1/C2 p=19: + sign non-integral at [] (0 n); - sign first failures [361, 1805, 3249] (q = 361)
+C4 p=19: 28 values n = q n', v_p(U) = 0 for all; min slack v(U+1) - 1 - v(n') + v(u_k') = 1
+C1/C2 p=23: + sign non-integral at [] (0 n); - sign first failures [529, 2645, 4761] (q = 529)
+C4 p=23: 19 values n = q n', v_p(U) = 0 for all; min slack v(U+1) - 1 - v(n') + v(u_k') = 1
+C3: Lemma 2 failures 0 of 450 (series, e) trials
