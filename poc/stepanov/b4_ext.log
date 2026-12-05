@@ -1,0 +1,6 @@
+l=3 c=0+-1i (c^((q-1)/4) = -1+0i): 50 terms up to N=400; first non-integral: None
+l=7 c=-1+-1i (c^((q-1)/4) = -64+0i): 9 terms up to N=400; first non-integral: None
+l=11 c=0+-1i (c^((q-1)/4) = -1+0i): 4 terms up to N=400; first non-integral: None
+l=19 c=0+-1i (c^((q-1)/4) = -1+0i): 2 terms up to N=400; first non-integral: None
+l=3 c=1+0i (c^((q-1)/4) = 1+0i): 50 terms up to N=400; first non-integral: 10
+three-variable Delta1, l=3, c=-i, total degree 28: 484 coefficients; first non-integral: None

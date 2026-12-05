@@ -1,0 +1,15 @@
+l=3 c=(Fraction(0, 1), Fraction(-1, 1)): c^((q-1)/4) = (Fraction(-1, 1), Fraction(0, 1)), = -1 mod l: True
+l=7 c=(Fraction(-1, 1), Fraction(-1, 1)): c^((q-1)/4) = (Fraction(-64, 1), Fraction(0, 1)), = -1 mod l: True
+l=11 c=(Fraction(0, 1), Fraction(-1, 1)): c^((q-1)/4) = (Fraction(-1, 1), Fraction(0, 1)), = -1 mod l: True
+h = M + log sl' starts: [(4, '-5/12'), (8, '-3/56'), (12, '-13/990')]
+E1 l=3 c=(Fraction(0, 1), Fraction(-1, 1)) sign=+1: 22 terms; first non-integral N = None
+E2 l=7 c=(Fraction(-1, 1), Fraction(-1, 1)) sign=+1: 4 terms; first non-integral N = None
+E6 l=11 c=(Fraction(0, 1), Fraction(-1, 1)) sign=+1: 3 terms; first non-integral N = None
+E3 c=1 l=3 c=(Fraction(1, 1), Fraction(0, 1)) sign=+1: 22 terms; first non-integral N = 10
+E3 c=1 l=7 c=(Fraction(1, 1), Fraction(0, 1)) sign=+1: 4 terms; first non-integral N = 54
+E3 L- l=3 c=(Fraction(0, 1), Fraction(-1, 1)) sign=-1: 22 terms; first non-integral N = 10
+E3 L- l=7 c=(Fraction(-1, 1), Fraction(-1, 1)) sign=-1: 4 terms; first non-integral N = 54
+E4 l=3 c=(Fraction(0, 1), Fraction(-1, 1)) Delta1: 181 coefficients up to total degree 20; first non-integral: None
+E4 l=3 c=(Fraction(0, 1), Fraction(-1, 1)) Delta2: 181 coefficients up to total degree 20; first non-integral: None
+E5 l=3 c=(Fraction(1, 1), Fraction(0, 1)) Delta1: 181 coefficients up to total degree 20; first non-integral: (12, (1, 2, 9))
+E5 l=3 c=(Fraction(1, 1), Fraction(0, 1)) Delta2: 181 coefficients up to total degree 20; first non-integral: (12, (1, 1, 10))
