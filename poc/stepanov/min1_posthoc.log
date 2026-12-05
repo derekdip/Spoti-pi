@@ -1,0 +1,6 @@
+(i) exp(-beta) vs exp(+beta), per coefficient: {'+': 0, '-': 21, 'other': 139}
+    sign = (-1)^b ? False
+(ii) C=1: max total degree in (s, t) = 1; max s-degree 1
+(ii) C=2: max total degree in (s, t) = 2; max s-degree 2
+(ii) C=3: max total degree in (s, t) = 3; max s-degree 3
+(ii) C=4: max total degree in (s, t) = 4; max s-degree 4
