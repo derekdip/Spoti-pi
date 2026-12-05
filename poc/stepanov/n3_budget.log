@@ -1,0 +1,12 @@
+l=3, top row length A=6561: full gain gamma*A = 2460.4
+  linked-site cap w=    0: top(s) =   2460.0  (1.000 of full)
+  linked-site cap w=    1: top(s) =   2456.0  (0.998 of full)
+  linked-site cap w=   10: top(s) =   2427.0  (0.986 of full)
+  linked-site cap w=  100: top(s) =   2230.0  (0.906 of full)
+  linked-site cap w= 1000: top(s) =   1187.0  (0.482 of full)
+  linked-site cap w= 2187: top(s) =      0.0  (0.000 of full)
+  linked-site cap w= 6561: top(s) =      0.0  (0.000 of full)
+  ordinary rows D=(1000, 1000): F(D) = 250.0 = 0.1250 per box (rho = 0.1250, gamma = 0.3750)
+  ordinary rows D=(3000, 1000): F(D) = 500.0 = 0.1250 per box (rho = 0.1250, gamma = 0.3750)
+  ordinary rows D=(1000, 0): F(D) = 375.0 = 0.3750 per box (rho = 0.1250, gamma = 0.3750)
+one variable with exceptional terms (III.92): rate rho = 1/8 instead of gamma = 3/8
