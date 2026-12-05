@@ -1,0 +1,10 @@
+T1 p=3: sl: v_p(A_n)/(0.3750 n) on n=301..401 in [0.992, 1.012]; sin: valuations {0}  -> pass
+     examples (n, v_p(A_n), rate*n): [(101, 37, 37.9), (201, 75, 75.4), (301, 112, 112.9), (401, 150, 150.4)]
+T2 p=7: sl: v_p(A_n)/(0.1458 n) on n=301..401 in [0.980, 1.017]; sin: valuations {0}  -> pass
+     examples (n, v_p(A_n), rate*n): [(101, 14, 14.7), (201, 29, 29.3), (301, 43, 43.9), (401, 58, 58.5)]
+T3 p=5 (split): max v_5(A_n)/n on n=301..401 = 0.0000; examples [(101, 0), (201, 0), (301, 0), (401, 0)] -> pass
+T4: Bernoulli side (100 even n): von Staudt pattern for 3 and 7 holds: True
+    Hurwitz side (50 n, all = 0 mod 4: True): odd denominator = prod of split p, (p-1)|n, and no 3 or 7: True
+    first Hurwitz E_n: [(4, '1/10'), (8, '3/10'), (12, '567/130'), (16, '43659/170'), (20, '392931/10'), (24, '1724574159/130')]
+    compare B_n: [(4, '1/30'), (8, '1/30'), (12, '691/2730')]
+verdict: {'T1': True, 'T2': True, 'T3': True, 'T4': True}
