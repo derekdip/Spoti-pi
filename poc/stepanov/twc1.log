@@ -1,0 +1,59 @@
+7 [(2, 0, 0, 0), (6, 0, 0, 1), (10, 1, 1, 1), (14, 2, 2, 2), (18, 2, 2, 2), (22, 3, 3, 3), (26, 3, 3, 4), (30, 4, 4, 4), (34, 5, 4, 5), (38, 5, 5, 5), (42, 6, 6, 6), (46, 5, 6, 7), (50, 7, 7, 7), (54, 7, 7, 8), (58, 8, 8, 8)]
+11 [(2, 0, 0, 0), (6, 0, 0, 0), (10, 0, 0, 1), (14, 1, 1, 1), (18, 1, 1, 1), (22, 2, 2, 2), (26, 2, 2, 2), (30, 2, 2, 2), (34, 3, 3, 3), (38, 3, 3, 3), (42, 3, 3, 4), (46, 4, 4, 4), (50, 4, 4, 4), (54, 5, 4, 5), (58, 5, 5, 5)]
+sl(varpi) 3.738e-41 sl'(0)~ 1.0
+wp'^2-4wp^3+4wp: 6.5585e-38
+wp(varpi/3)^2 = 2.15470053837925  (3+2sqrt3)/3 = 2.15470053837925
+q=3: psi_q degree 4, factors over Q(sqrt 3) of degrees [2, 2] (0s)
+  check q=3 n=6: exact 55869.03085, numeric (55869.03085 + 3.016147025e-87j)
+  q=3 done (1s)
+q=7: psi_q degree 24, factors over Q(sqrt 7) of degrees [12, 12] (0s)
+  q=7 done (0s)
+q=11: psi_q degree 60, factors over Q(sqrt 11) of degrees [30, 30] (3s)
+  q=11 done (4s)
+U: 26 bad (p,n) pairs, split p <= 1000; split primes in denominators: [5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101]...
+T3: 23 bad (p,n) pairs, split p <= 1000; split primes in denominators: []
+T7: 28 bad (p,n) pairs, split p <= 1000; split primes in denominators: []
+T11: 33 bad (p,n) pairs, split p <= 1000; split primes in denominators: []
+S1 periodicity (consistent primes / primes): {'U': (16, 16), 'T3': (16, 16), 'T7': (16, 16), 'T11': (16, 16)}
+S2 share bad: {'U': 0.138, 'T3': 0.138, 'T7': 0.172, 'T11': 0.31}
+  U bad split primes <= 300: [61, 109, 197, 277]
+  T3 bad split primes <= 300: [37, 53, 89, 197]
+  T7 bad split primes <= 300: [53, 109, 149, 197, 241]
+  T11 bad split primes <= 300: [41, 53, 61, 89, 113, 173, 229, 241, 281]
+S3 (p,n) bad for U and all twists: []
+S4 classes shared U&T: {'T3': 0, 'T7': 2, 'T11': 0} {'T3': [], 'T7': [(109, 62), (109, 98)], 'T11': []} | all objects: []
+S5 sets differ from U: {'T3': True, 'T7': True, 'T11': True}
+inert U p=7: min(v-g) -1, equality share 0.84, deficits at n [46, 94, 142, 190, 238, 286]
+inert U p=11: min(v-g) -1, equality share 0.90, deficits at n [118, 238]
+inert U p=19: min(v-g) 0, equality share 0.90, deficits at n []
+inert U p=23: min(v-g) 0, equality share 0.94, deficits at n []
+inert U p=31: min(v-g) 0, equality share 0.94, deficits at n []
+inert U p=43: min(v-g) 0, equality share 0.98, deficits at n []
+inert U p=47: min(v-g) 0, equality share 0.95, deficits at n []
+inert U p=59: min(v-g) 0, equality share 0.95, deficits at n []
+inert T3 p=7: min(v-g) 0, equality share 0.84, deficits at n []
+inert T3 p=11: min(v-g) 0, equality share 0.75, deficits at n []
+inert T3 p=19: min(v-g) 0, equality share 0.96, deficits at n []
+inert T3 p=23: min(v-g) 0, equality share 0.93, deficits at n []
+inert T3 p=31: min(v-g) 0, equality share 0.93, deficits at n []
+inert T3 p=43: min(v-g) 0, equality share 0.97, deficits at n []
+inert T3 p=47: min(v-g) 0, equality share 0.97, deficits at n []
+inert T3 p=59: min(v-g) 0, equality share 0.97, deficits at n []
+inert T7 p=11: min(v-g) 0, equality share 0.82, deficits at n []
+inert T7 p=19: min(v-g) 0, equality share 0.90, deficits at n []
+inert T7 p=23: min(v-g) 0, equality share 0.89, deficits at n []
+inert T7 p=31: min(v-g) 0, equality share 0.91, deficits at n []
+inert T7 p=43: min(v-g) 0, equality share 0.97, deficits at n []
+inert T7 p=47: min(v-g) 0, equality share 0.98, deficits at n []
+inert T7 p=59: min(v-g) 0, equality share 0.98, deficits at n []
+inert T11 p=7: min(v-g) 0, equality share 0.58, deficits at n []
+inert T11 p=19: min(v-g) 0, equality share 0.90, deficits at n []
+inert T11 p=23: min(v-g) 0, equality share 0.86, deficits at n []
+inert T11 p=31: min(v-g) 0, equality share 0.93, deficits at n []
+inert T11 p=43: min(v-g) 0, equality share 0.98, deficits at n []
+inert T11 p=47: min(v-g) 0, equality share 0.98, deficits at n []
+inert T11 p=59: min(v-g) 0, equality share 0.97, deficits at n []
+C1 q=3: v_q(T_q,n) for n=2..: [0, 2, 2, 5, 6, 8, 9, 11, 10, 14, 15, 17, 18, 20, 20, 23, 24, 26, 27, 29] ...; negative share 0.00
+C1 q=7: v_q(T_q,n) for n=2..: [0, 1, 2, 2, 3, 2, 4, 4, 5, 6, 6, 7, 7, 8, 9, 9, 10, 9, 11, 11] ...; negative share 0.00
+C1 q=11: v_q(T_q,n) for n=2..: [0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 4, 6, 6, 6, 7, 7] ...; negative share 0.00
+verdict: {'S1': True, 'S2': True, 'S3': True, 'S4': True, 'S5': True, 'I1': True, 'I2': True, 'I3': True}
