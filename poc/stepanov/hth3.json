@@ -1,0 +1,52 @@
+{
+ "y1": {
+  "+,c=1": "(8, 'non-integral')",
+  "+,c=-1": "(8, 'non-integral')",
+  "+,c=i": "(8, 'non-integral')",
+  "+,c=-i": "(8, 'non-integral')",
+  "-,c=1": "(8, 'non-integral')",
+  "-,c=-1": "(8, 'non-integral')",
+  "-,c=i": "(8, 'non-integral')",
+  "-,c=-i": "(8, 'non-integral')"
+ },
+ "y2": {
+  "+,c=1": "(8, 'non-integral')",
+  "+,c=-1": "(8, 'non-integral')",
+  "+,c=i": "(8, 'non-integral')",
+  "+,c=-i": "(8, 'non-integral')",
+  "-,c=1": "(8, 'non-integral')",
+  "-,c=-1": "(8, 'non-integral')",
+  "-,c=i": "(8, 'non-integral')",
+  "-,c=-i": "(8, 'non-integral')"
+ },
+ "y3": {
+  "+,c=1": "(8, 'non-integral')",
+  "+,c=-1": "(8, 'non-integral')",
+  "+,c=i": "(8, 'non-integral')",
+  "+,c=-i": "(8, 'non-integral')",
+  "-,c=1": "(8, 'non-integral')",
+  "-,c=-1": "(8, 'non-integral')",
+  "-,c=i": "(8, 'non-integral')",
+  "-,c=-i": "(8, 'non-integral')"
+ },
+ "y4": {
+  "+,c=1": "(8, 'non-integral')",
+  "+,c=-1": "(8, 'non-integral')",
+  "+,c=i": "(8, 'non-integral')",
+  "+,c=-i": "(8, 'non-integral')",
+  "-,c=1": "(8, 'non-integral')",
+  "-,c=-1": "(8, 'non-integral')",
+  "-,c=i": "(8, 'non-integral')",
+  "-,c=-i": "(8, 'non-integral')"
+ },
+ "y5": {
+  "+,c=1": "(8, 'non-integral')",
+  "+,c=-1": "(8, 'non-integral')",
+  "+,c=i": "(8, 'non-integral')",
+  "+,c=-i": "(8, 'non-integral')",
+  "-,c=1": "(8, 'non-integral')",
+  "-,c=-1": "(8, 'non-integral')",
+  "-,c=i": "(8, 'non-integral')",
+  "-,c=-i": "(8, 'non-integral')"
+ }
+}

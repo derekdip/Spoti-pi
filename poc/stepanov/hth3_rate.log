@@ -1,0 +1,21 @@
+y1: nonzero c_k (k<=20), identified (re, im): [(8, '4/63', '0'), (12, '8/4455', '0'), (16, '4/99225', '0'), (20, '-136/1733106375', '0')]
+   first failure by (sign, e^4): {'+,c=1': (8, 'non-integral'), '+,c=-1': (8, 'non-integral'), '+,c=i': (8, 'non-integral'), '+,c=-i': (8, 'non-integral'), '-,c=1': (8, 'non-integral'), '-,c=-1': (8, 'non-integral'), '-,c=i': (8, 'non-integral'), '-,c=-i': (8, 'non-integral')}
+y2: nonzero c_k (k<=20), identified (re, im): [(8, '4/63', '0'), (12, '8/4455', '0'), (16, '4/99225', '0'), (20, '-136/1733106375', '0')]
+   first failure by (sign, e^4): {'+,c=1': (8, 'non-integral'), '+,c=-1': (8, 'non-integral'), '+,c=i': (8, 'non-integral'), '+,c=-i': (8, 'non-integral'), '-,c=1': (8, 'non-integral'), '-,c=-1': (8, 'non-integral'), '-,c=i': (8, 'non-integral'), '-,c=-i': (8, 'non-integral')}
+y3: nonzero c_k (k<=20), identified (re, im): [(8, '4/63', '0'), (12, '8/4455', '0'), (16, '4/99225', '0'), (20, '-136/1733106375', '0')]
+   first failure by (sign, e^4): {'+,c=1': (8, 'non-integral'), '+,c=-1': (8, 'non-integral'), '+,c=i': (8, 'non-integral'), '+,c=-i': (8, 'non-integral'), '-,c=1': (8, 'non-integral'), '-,c=-1': (8, 'non-integral'), '-,c=i': (8, 'non-integral'), '-,c=-i': (8, 'non-integral')}
+y4: nonzero c_k (k<=20), identified (re, im): [(8, '4/63', '0'), (12, '8/4455', '0'), (16, '4/99225', '0'), (20, '-136/1733106375', '0')]
+   first failure by (sign, e^4): {'+,c=1': (8, 'non-integral'), '+,c=-1': (8, 'non-integral'), '+,c=i': (8, 'non-integral'), '+,c=-i': (8, 'non-integral'), '-,c=1': (8, 'non-integral'), '-,c=-1': (8, 'non-integral'), '-,c=i': (8, 'non-integral'), '-,c=-i': (8, 'non-integral')}
+y5: nonzero c_k (k<=20), identified (re, im): [(8, '4/63', '0'), (12, '8/4455', '0'), (16, '4/99225', '0'), (20, '-136/1733106375', '0')]
+   first failure by (sign, e^4): {'+,c=1': (8, 'non-integral'), '+,c=-1': (8, 'non-integral'), '+,c=i': (8, 'non-integral'), '+,c=-i': (8, 'non-integral'), '-,c=1': (8, 'non-integral'), '-,c=-1': (8, 'non-integral'), '-,c=i': (8, 'non-integral'), '-,c=-i': (8, 'non-integral')}
+ k | rank1 Z[i]: v3(c_k) | E8: v3(c_k) | bound -(k-1)/8
+ 4 |       -1 |        0 | -0.375
+ 8 |       -2 |       -2 | -0.875
+12 |       -4 |       -4 | -1.375
+16 |       -5 |       -4 | -1.875
+20 |       -6 |       -6 | -2.375
+24 |       -8 |       -8 | -2.875
+28 |       -9 |       -8 | -3.375
+32 |      -10 |      -10 | -3.875
+36 |      -13 |      -13 | -4.375
+40 |      -14 |      -12 | -4.875
