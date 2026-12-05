@@ -36,3 +36,18 @@ Scoring is on all 49 primes, with exact set equality on eligible j. "Empty = emp
 the number of primes where the series zero set is nonempty, and the result on those alone. H1 and H2 count as
 **informative** only if the matching η also hits on ≥ 3 nonempty primes. If H1 or H2 holds only with η depending on p
 mod 16, that is reported as a fail as written, with a post-hoc note.
+
+## Addendum: confirmation test (written after the first run, before the confirmation run)
+
+The first run (`twc8.log`) showed two defects, both diagnosed after seeing the outcome:
+1. **Missing Euler factor at 2.** At d = jm ≡ 3 (mod 4), χ_j(i) = i⁻¹, so α·χ_j(α) is unit-invariant: the character
+   is unramified at (1+i). Its a_n at even n must be kept. All 84 unvalidated triples were of this kind. With the
+   factor included (`twc8_fix.py`) all 84 validate at conductor 4p.
+2. **Generator labelling.** With an arbitrary primitive root g, χ_j can be χ_{7j}. The misses were exactly the primes
+   where g^{(p−1)/4} ≢ i mod λ (i ↦ r = −a/b). Canonical choice: g with g^{(p−1)/4} ≡ r.
+
+**Confirmation prediction C1.** Fresh primes p ≡ 1 mod 12 with 1300 < p < 2300; none of them was looked at in TWC-8.
+Use trivial η, canonically normalized g, and a_n summed over **all** α (weight ¼) when α·χ_j(α) is unit-invariant,
+over primary α otherwise. Scan the conductor 2^k·p for each (p, j). Prediction: for every series F ∈ {cl, sl, 1/sl} and
+every prime, {eligible j : p ∣ coef_F(jm)} = {eligible j : L(1, ψχ_j) = 0}, with every L-function validated. Pass:
+100% agreement and ≥ 4 nonempty cases. Any miss fails C1 as written.
