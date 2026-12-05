@@ -42,6 +42,38 @@ Elliptic Gauss sums: S_j(λ) = Σ_{ν ∈ (O/λ)*} χ_j(ν)⁻¹ · sl(2ϖν/λ)
    - Tested S_7 = 0 ⇔ Σ c_k·ind(x_k) ≡ 0 (mod 3), with x_k ∈ {1+i, a, b, 3, 2±i}, over 243 cases (p < 8000).
    - The best accuracy was 0.70–0.75, below the 0.79–0.85 baseline. Rejected (`twc9_cubic.py`).
 
+## 6. The mechanism: the Stickelberger exponent saturates the size (p < 12 000)
+
+`twc9_betasize.py` works in double precision; the logs are `twc9_betasize*.log`. For every eligible prime,
+Y = |S_j|·|S_{5j}| / p^{b/4} is **exactly 2^k × (odd integer c)**, with fit error at most about 1e−16.
+
+| orbit (sl) | p-power b/4 | cofactor c |
+|---|---|---|
+| {7, 11}, p ≡ 5 (mod 16) | 3/4 | **bounded**: below 6000, c = 1 (29 primes), 3 (9), 11, 13, and **0** at 7 primes. From 6000 to 12 037, c = 1 (25), 3 (8), 9 (2), 11 (2), 13 (1), and 0 at 9. Zero rate 15% then 19%: flat |
+| {1, 5}, p ≡ 13 (mod 16) | 1/4 | **grows**: median 3 → 31 → 61 over p < 1500, 1500–3000, 3000–6000; log c ≈ 0.76·log p. Never 0 |
+
+Reading:
+- **Same total size.** Both orbits have |S_j S_{5j}| ≈ 2^k·p^{3/4}·O(1).
+- **{7, 11}: the budget is used up.** The cubic Gauss sum enters with exponent +1, and Stickelberger divisibility
+  already accounts for p^{3/4}. What's left is an odd integer of bounded size, and such an integer is 0 at a fixed
+  positive rate.
+- **{1, 5}: slack.** The Gauss sum enters with exponent −1, leaving about p^{1/2}. A cofactor that size is 0 with
+  probability about p^{−1/2}.
+- **In series language:** the coefficient at a high degree jm (7m, 11m) is p-adically very divisible for free. "p
+  divides it" then forces the bounded integer c to be 0, which is the exact equivalence of TWC-8.
+- **Consistent with Asai's own data** (arXiv:0707.3711, Appendices). His central quartic a_π (j = 9) is odd with
+  |a_π| ≤ 49 up to p = 4·10⁶, i.e. intermediate slack of about p^{1/4}. His cubic zeros (p ≡ 1 mod 18) thin out
+  slowly. He wrote of the cubic case: "any reason or any rule is not known yet".
+- **Asai's 1+i rule reproduces in our data:** for j = 9 and the quadratic j = 6 (`twc9_asai.py`), zeros occur only when
+  χ(1+i) takes the special value. For genuinely order-12 χ (j = 7, 11) no 1+i condition separates zeros from
+  non-zeros.
+
+**1/sl (U, including p = 109)** (`twc9_betasize_invsl.log`):
+- {7, 11} at p ≡ 13 mod 16 vanishes at 13 of 36 primes, including 61, 109, 397, 541.
+- Where the clean form fits (b = 3), c ∈ {1, 3, 5, 13}. At other primes a p^{7/4} form with medium c fits instead.
+- This is consistent with the TWC-6 identity 1/sl = (Euler factor at 1+i) × U. The Euler factor carries odd primes
+  that should be divided out first. That has not been done yet.
+
 ## Caveats
 
 - The sums use sl, so they cover the sl series: {7, 11} at p ≡ 5 mod 16 and {1, 5} at 13 mod 16. The 1/sl = U case at

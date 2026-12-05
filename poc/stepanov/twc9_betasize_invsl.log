@@ -1,0 +1,70 @@
+13 13 pair (7, 11) b=1 c = 1 2^5.0 fit err 0.0e+00
+37 5 pair (1, 5) b=7 c = 525 2^-10.0 fit err 9.3e-05
+61 13 ZERO
+109 13 ZERO
+157 13 pair (7, 11) b=3 c = 1 2^5.0 fit err 0.0e+00
+181 5 pair (1, 5) b=1 c = 1 2^8.0 fit err 0.0e+00
+229 5 pair (1, 5) b=1 c = 5 2^5.0 fit err 0.0e+00
+277 5 pair (1, 5) b=1 c = 11 2^5.0 fit err 0.0e+00
+349 13 pair (7, 11) b=3 c = 1 2^5.0 fit err 0.0e+00
+373 5 pair (1, 5) b=7 c = 45 2^-8.0 fit err 2.3e-03
+397 13 ZERO
+421 5 pair (1, 5) b=1 c = 1 2^7.0 fit err 0.0e+00
+541 13 ZERO
+613 5 pair (1, 5) b=1 c = 23 2^5.0 fit err 0.0e+00
+661 5 pair (1, 5) b=1 c = 11 2^5.0 fit err 0.0e+00
+709 5 pair (1, 5) b=7 c = 69 2^-10.0 fit err 2.3e-03
+733 13 ZERO
+757 5 pair (1, 5) b=1 c = 49 2^5.0 fit err 1.5e-16
+829 13 ZERO
+853 5 pair (1, 5) b=7 c = 19 2^-8.0 fit err 1.6e-03
+877 13 pair (7, 11) b=3 c = 1 2^7.0 fit err 0.0e+00
+997 5 pair (1, 5) b=1 c = 1 2^8.0 fit err 0.0e+00
+1021 13 ZERO
+1069 13 pair (7, 11) b=3 c = 1 2^6.0 fit err 0.0e+00
+1093 5 pair (1, 5) b=1 c = 5 2^6.0 fit err 0.0e+00
+1117 13 pair (7, 11) b=7 c = 53 2^-9.0 fit err 2.2e-03
+1213 13 pair (7, 11) b=5 c = 53 2^-4.0 fit err 8.1e-05
+1237 5 pair (1, 5) b=6 c = 1 2^-6.0 fit err 6.5e-03
+1381 5 pair (1, 5) b=1 c = 1 2^6.0 fit err 0.0e+00
+1429 5 pair (1, 5) b=7 c = 35 2^-10.0 fit err 1.7e-04
+1453 13 pair (7, 11) b=3 c = 1 2^5.0 fit err 0.0e+00
+1549 13 pair (7, 11) b=7 c = 27 2^-8.5 fit err 1.2e-03
+1597 13 pair (7, 11) b=3 c = 5 2^5.0 fit err 1.8e-16
+1621 5 pair (1, 5) b=1 c = 181 2^5.0 fit err 1.6e-16
+1669 5 pair (1, 5) b=7 c = 21 2^-9.0 fit err 1.0e-02
+1693 13 pair (7, 11) b=3 c = 1 2^6.0 fit err 0.0e+00
+1741 13 pair (7, 11) b=7 c = 3 2^-5.5 fit err 3.1e-04
+1789 13 pair (7, 11) b=3 c = 3 2^5.0 fit err 0.0e+00
+1861 5 pair (1, 5) b=1 c = 13 2^6.0 fit err 0.0e+00
+1933 13 ZERO
+2029 13 pair (7, 11) b=7 c = 29 2^-9.0 fit err 3.9e-03
+2053 5 pair (1, 5) b=7 c = 5 2^-10.0 fit err 1.6e-02
+2221 13 pair (7, 11) b=7 c = 53 2^-10.0 fit err 3.7e-03
+2269 13 pair (7, 11) b=3 c = 1 2^5.0 fit err 0.0e+00
+2293 5 pair (1, 5) b=1 c = 37 2^5.0 fit err 0.0e+00
+2341 5 pair (1, 5) b=1 c = 55 2^5.0 fit err 0.0e+00
+2389 5 pair (1, 5) b=1 c = 23 2^5.0 fit err 0.0e+00
+2437 5 pair (1, 5) b=7 c = 11 2^-10.0 fit err 1.8e-02
+2557 13 pair (7, 11) b=3 c = 1 2^5.0 fit err 0.0e+00
+2677 5 pair (1, 5) b=7 c = 33 2^-10.0 fit err 8.0e-03
+2749 13 ZERO
+2797 13 ZERO
+2917 5 pair (1, 5) b=1 c = 3 2^9.0 fit err 0.0e+00
+3037 13 pair (7, 11) b=7 c = 39 2^-10.0 fit err 2.5e-03
+3061 5 pair (1, 5) b=1 c = 65 2^5.0 fit err 0.0e+00
+3109 5 pair (1, 5) b=1 c = 109 2^5.0 fit err 0.0e+00
+3181 13 pair (7, 11) b=3 c = 13 2^5.0 fit err 1.4e-16
+3229 13 ZERO
+3253 5 pair (1, 5) b=7 c = 25 2^-10.0 fit err 6.7e-03
+3301 5 pair (1, 5) b=1 c = 37 2^6.0 fit err 1.9e-16
+3373 13 pair (7, 11) b=3 c = 5 2^5.0 fit err 0.0e+00
+3469 13 ZERO
+3517 13 ZERO
+3541 5 pair (1, 5) b=1 c = 115 2^5.0 fit err 0.0e+00
+3613 13 pair (7, 11) b=7 c = 23 2^-9.5 fit err 5.3e-03
+3637 5 pair (1, 5) b=7 c = 7 2^-10.0 fit err 3.5e-04
+3709 13 pair (7, 11) b=3 c = 3 2^5.0 fit err 0.0e+00
+3733 5 pair (1, 5) b=1 c = 325 2^5.0 fit err 1.7e-16
+3853 13 pair (7, 11) b=7 c = 61 2^-10.0 fit err 5.3e-03
+3877 5 pair (1, 5) b=7 c = 17 2^-9.5 fit err 1.8e-02

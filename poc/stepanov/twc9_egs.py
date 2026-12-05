@@ -9,12 +9,13 @@ VP = mp.gamma(0.25) ** 2 / (2 * mp.sqrt(2 * mp.pi))
 def sl(z):
     w = mp.sqrt(2) * z
     return mp.ellipfun('sn', w, m=0.5) / mp.ellipfun('dn', w, m=0.5) / mp.sqrt(2)
+FUNC = "sl"
 def sums(p):
     a, b = primary(p); lam = mp.mpc(a, b); r = (-a * pow(b, -1, p)) % p; g = canon(p, r)
     ind = {}; x = 1
     for s in range(p - 1): ind[x] = s; x = x * g % p
     # residues mod lambda: integers t = 1..p-1 represent (O/lambda)^* (O/lambda = Z/p)
-    vals = {t: sl(2 * VP * t / lam) for t in range(1, p)}
+    vals = {t: (sl(2 * VP * t / lam) if FUNC == "sl" else 1 / sl(2 * VP * t / lam)) for t in range(1, p)}
     S = {}
     for j in range(1, 12):
         S[j] = sum(mp.expjpi(-2 * j * (ind[t] % 12) / mp.mpf(12)) * v for t, v in vals.items())
