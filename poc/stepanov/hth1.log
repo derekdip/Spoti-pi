@@ -1,0 +1,15 @@
+nonzero N_{a,b}: 36 ; any with a+b = 2 mod 4: False
+c=-i V1 no beta   : 36 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=-i V1 exp(-beta): 66 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=-i V1 exp(+beta): 66 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=-i V2 no beta   : 36 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=-i V2 exp(-beta): 66 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=-i V2 exp(+beta): 66 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=1  V1 no beta   : 36 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=1  V1 exp(-beta): 66 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=1  V1 exp(+beta): 66 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=1  V2 no beta   : 36 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=1  V2 exp(-beta): 66 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+c=1  V2 exp(+beta): 66 coefficients; first non-3-integral (total degree, monomial): (4, (0, 4))
+
+H1 False; H2 True; H3 True

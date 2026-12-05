@@ -1,0 +1,19 @@
+{
+ "res": {
+  "c=-i V1 no beta": "(4, (0, 4))",
+  "c=-i V1 exp(-beta)": "(4, (0, 4))",
+  "c=-i V1 exp(+beta)": "(4, (0, 4))",
+  "c=-i V2 no beta": "(4, (0, 4))",
+  "c=-i V2 exp(-beta)": "(4, (0, 4))",
+  "c=-i V2 exp(+beta)": "(4, (0, 4))",
+  "c=1 V1 no beta": "(4, (0, 4))",
+  "c=1 V1 exp(-beta)": "(4, (0, 4))",
+  "c=1 V1 exp(+beta)": "(4, (0, 4))",
+  "c=1 V2 no beta": "(4, (0, 4))",
+  "c=1 V2 exp(-beta)": "(4, (0, 4))",
+  "c=1 V2 exp(+beta)": "(4, (0, 4))"
+ },
+ "H1": false,
+ "H2": true,
+ "H3": true
+}
