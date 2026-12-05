@@ -1,0 +1,14 @@
+D4 declared family: functions matching r exactly at all n and all p:
+   none
+  best partial matches (of 1005): [(740, 'v_p(n+1)'), (740, 'v_p((n+1)/2)'), (740, 'carries(n,1)'), (737, 'carries(n,2)')]
+
+Extra, not in the prereg: is r periodic in n modulo (p^2-1)p^e for small e?
+  p=3 mod 8: 2 of 2 residue classes have more than one value of r
+  p=3 mod 24: 6 of 6 residue classes have more than one value of r
+  p=3 mod 72: 18 of 18 residue classes have more than one value of r
+  p=7 mod 48: 11 of 12 residue classes have more than one value of r
+  p=7 mod 336: 5 of 84 residue classes have more than one value of r
+  p=11 mod 120: 16 of 30 residue classes have more than one value of r
+  p=19 mod 360: 6 of 90 residue classes have more than one value of r
+
+Extra: positivity pattern for p=3, n<=200 (n, r): [(17, 1), (25, 2), (41, 1), (49, 2), (53, 1), (65, 1), (73, 3), (77, 1), (89, 1), (97, 2), (101, 1), (105, 1), (113, 1), (121, 2), (125, 1), (129, 1), (133, 1), (137, 1), (145, 3), (149, 1), (153, 1), (157, 1), (161, 2), (169, 2), (173, 1), (177, 1), (181, 1), (185, 2), (193, 2), (197, 1)]

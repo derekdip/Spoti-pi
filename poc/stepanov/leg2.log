@@ -1,0 +1,11 @@
+lemniscate(801) in 0.2s
+p= 3: residual counts {0: 52, 1: 98, 2: 35, 3: 12, 4: 3, 5: 1}; D1 violations []; D3 violations []
+       first residuals (n, r): [(17, 1), (25, 2), (41, 1), (49, 2), (53, 1), (65, 1), (73, 3), (77, 1), (89, 1), (97, 2), (101, 1), (105, 1), (113, 1)]
+p= 7: residual counts {0: 123, 1: 73, 2: 4, 3: 1}; D1 violations []; D3 violations []
+       first residuals (n, r): [(69, 1), (97, 1), (117, 2)]
+p=11: residual counts {0: 141, 1: 54, 2: 6}; D1 violations []; D3 violations []
+       first residuals (n, r): [(13, 1), (97, 1)]
+p=19: residual counts {0: 186, 1: 15}; D1 violations []; D3 violations []
+       first residuals (n, r): [(117, 1)]
+p=23: residual counts {0: 186, 1: 13, 2: 2}; D1 violations []; D3 violations []
+       first residuals (n, r): [(77, 2)]
