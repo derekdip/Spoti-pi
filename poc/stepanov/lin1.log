@@ -1,0 +1,28 @@
+K1 D=-4: log Omega = 1.476335965973618862361123; gamma + log pi - L'/L = 1.476335965973618862361123; diff 3.11e-61
+K2 D=   -4 h=1: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = 3.11e-61
+K2 D=   -3 h=1: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = 1.56e-61
+K2 D=   -7 h=1: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = -3.11e-61
+K2 D=   -8 h=1: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = -1.56e-61
+K2 D=  -11 h=1: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = -3.11e-61
+K2 D=  -19 h=1: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = 1.56e-61
+K2 D=  -43 h=1: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = -7.39e-61
+K2 D=  -67 h=1: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = -2.72e-61
+K2 D= -163 h=1: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = 1.87e-60
+K2 D=  -23 h=3: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = -9.33e-61
+K2 D=  -31 h=3: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = 4.67e-61
+K2 D=  -47 h=5: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = 1.56e-61
+K2 D=  -71 h=7: log Omega (eta mean) - [gamma + log(2pi/sqrt|D|) - L'/L] = -1.56e-61
+R1: (P - M)/sqrt(x) over 400 x in [1e3, 1e7]: min -0.098, max 0.101; (P - M)/(x log x) at 1e7: 1.02e-06
+A n=101: size/(n log n) 1.316; div/(n log n) 0.719; (div - truncated model)/n -0.229; (div - n(log n - g + L'/L))/n -0.963
+A n=201: size/(n log n) 1.398; div/(n log n) 0.738; (div - truncated model)/n -0.390; (div - n(log n - g + L'/L))/n -1.057
+A n=301: size/(n log n) 1.438; div/(n log n) 0.752; (div - truncated model)/n -0.384; (div - n(log n - g + L'/L))/n -1.085
+A n=401: size/(n log n) 1.464; div/(n log n) 0.766; (div - truncated model)/n -0.368; (div - n(log n - g + L'/L))/n -1.074
+T k=1 n=4: |4^k r_k - N| 3.78e-988; N=1; size/(n log n) 0.000; div/(n log n) 0.000; v3 0 vs 3n/8 1.5
+T k=2 n=8: |4^k r_k - N| 1.65e-981; N=17; size/(n log n) 0.341; div/(n log n) 0.000; v3 0 vs 3n/8 3.0
+T k=3 n=12: |4^k r_k - N| 7.2e-975; N=-111; size/(n log n) 0.316; div/(n log n) 0.074; v3 1 vs 3n/8 4.5
+T k=30 n=120: |4^k r_k - N| 1.36e-795; N=...; size/(n log n) 0.634; div/(n log n) 0.067; v3 14 vs 3n/8 45.0
+T k=50 n=200: |4^k r_k - N| 9.89e-663; N=...; size/(n log n) 0.668; div/(n log n) 0.076; v3 25 vs 3n/8 75.0
+T k=75 n=300: |4^k r_k - N| 1.05e-496; N=...; size/(n log n) 0.690; div/(n log n) 0.077; v3 38 vs 3n/8 112.5
+T k=100 n=400: |4^k r_k - N| 1.05e-330; N=...; size/(n log n) 0.705; div/(n log n) 0.068; v3 48 vs 3n/8 150.0
+
+verdict: {'K1': True, 'K2': True, 'R1': True, 'A1': False, 'T1': True, 'T2': False, 'T3': True} | A2 (unscored) at n=401: {'n': 401, 'size_ratio': 1.4642266607531402, 'div_ratio': 0.7655462570923751, 'shortfall_vs_trunc_model': -0.3675904377188547, 'vs_full_asymptotic': -1.0737006113517362}

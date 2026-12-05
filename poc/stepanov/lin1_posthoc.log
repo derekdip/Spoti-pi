@@ -1,0 +1,4 @@
+A_n size:  alpha 2.000 (expect 2), beta -3.235 (expect -2(1+log R) = -3.235)
+A_n div:   alpha 0.865 (expect 1), beta -0.376
+full model: alpha 1.087, beta -1.682 (asymptotic -gamma + L'/L(1,chi_-4) - log 2 = -1.025)
+theta N_k size (4 points, 2-param fit): alpha 0.986 (expect 1), beta -1.688
