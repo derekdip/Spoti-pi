@@ -1,0 +1,11 @@
+computed in 115s
+O1: 232 / 232 odd&nonzero; first [(13, 1, True), (29, 1, True), (61, -1, True), (109, 1, True), (157, 1, True), (173, -1, True)]
+O2: agreement 55 / 55 ; egs=0 share 0.2 ; egs=0 primes [89, 113, 257, 593, 601, 1097, 1193, 1201, 1217, 1433, 1481]
+O2 sample |egs|: [(17, '5.79'), (41, '8.05'), (73, '14.1'), (89, '1.57e-39'), (97, '11.1'), (113, '1.95e-38'), (137, '12.7'), (193, '14.4')]
+O3: sl mirror pairs 19 null 0.094 [(181, [(105, 165)]), (853, [(497, 781)]), (997, [(581, 913)]), (1429, [(833, 1309)]), (1669, [(973, 1529)]), (4357, [(2541, 3993)]), (4789, [(2793, 4389)]), (6277, [(3661, 5753)]), (6373, [(3717, 5841)]), (7333, [(4277, 6721)])]
+O4: cl mirror pairs 45 null 0.147 [(193, [(112, 176)]), (409, [(238, 374)]), (601, [(350, 550)]), (1153, [(672, 1056)]), (1753, [(1022, 1606)]), (1777, [(1036, 1628)]), (1801, [(1050, 1650)]), (2089, [(1218, 1914)]), (2113, [(1232, 1936)]), (2281, [(1330, 2090)])]
+cl central vanishing share (p=1 mod 8, all p<PMAX): 0.148
+O5: central nonvanishing 466 / 466 fails: []
+O6: central zero=True: primes 67, with off-centre cl mirror pair 7, pairs 7 vs null 0.019
+O6: central zero=False: primes 386, with off-centre cl mirror pair 38, pairs 38 vs null 0.128
+verdict: {'O1': True, 'O2': True, 'O3': True, 'O4': True, 'O5': True}
