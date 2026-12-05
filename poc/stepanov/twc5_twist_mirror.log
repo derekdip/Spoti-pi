@@ -1,0 +1,6 @@
+T3 upper bad 19 exp 9.6 mirror pairs 1 null 0.039 [(877, 512, 804)]
+T3 lower bad 4 exp 9.9 mirror pairs 0 null 0.0 []
+T7 upper bad 17 exp 9.6 mirror pairs 2 null 0.293 [(109, 64, 100), (1453, 848, 1332)]
+T7 lower bad 9 exp 9.9 mirror pairs 0 null 0.01 []
+T11 upper bad 12 exp 9.6 mirror pairs 1 null 0.005 [(1693, 988, 1552)]
+T11 lower bad 9 exp 9.9 mirror pairs 0 null 0.0 []

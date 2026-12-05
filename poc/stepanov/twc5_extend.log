@@ -1,0 +1,2 @@
+{1: {'upper_bad': 35, 'upper_exp': 33.3, 'lower_bad': 32, 'lower_exp': 33.4, 'mirror_up': 0, 'mirror_up_exp': 0, 'mirror_lo': 0}, 5: {'upper_bad': 75, 'upper_exp': 33.7, 'lower_bad': 31, 'lower_exp': 33.8, 'mirror_up': 22, 'mirror_up_exp': 0.03, 'mirror_lo': 1}}
+R1 True | R2 True | R3 True | R4 True
