@@ -174,3 +174,8 @@ statement, (B), is the assertion that this works.
 
 N1 and N2 are the architecture. They are new as a combination, and their bookkeeping checks exactly (LIN-1,
 MIN-1, RB-1, and the explainer's random tests of Theorem M). They are not where a gap would hide.
+
+
+## Update (5 Dec 2026)
+
+See `docs/rh-lean-audit.md`. In the shortened Lean proof (Sernau et al.), N3 is replaced by an explicit normal form θ(ϖz) = W·exp(c_ϖ Ξ) with partner couplings. N4 is replaced by Euler-system Selmer bounds, and N6 by a second-moment spanning theorem. The pdv/zero-chain concern raised in the N3 note is not a soundness issue for a hypothesis-free, axiom-clean theorem.
