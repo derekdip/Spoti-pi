@@ -1,0 +1,14 @@
+p=5 (split) Hasse=3: {'U': [], 'T3': ['3'], 'T7': ['3'], 'T11': ['3']}
+p=13 (split) Hasse=6: {'U': ['6'], 'T3': ['6'], 'T7': ['6'], 'T11': ['6']}
+p=17 (split) Hasse=2: {'U': ['2'], 'T3': ['2'], 'T7': ['2'], 'T11': ['2']}
+p=29 (split) Hasse=19: {'U': ['19'], 'T3': ['19'], 'T7': ['19'], 'T11': ['19']}
+p=37 (split) Hasse=35: {'U': ['35'], 'T3': ['35', 'a=0,b=0'], 'T7': ['35'], 'T11': ['35']}
+p=41 (split) Hasse=10: {'U': ['10'], 'T3': ['10'], 'T7': ['10'], 'T11': ['10', 'a=0,b=0']}
+p=53 (split) Hasse=14: {'U': ['14'], 'T3': ['14', 'a=0,b=0'], 'T7': ['14', 'a=0,b=0'], 'T11': ['14', 'a=0,b=0']}
+p=61 (split) Hasse=51: {'U': ['51', 'a=0,b=0'], 'T3': ['51'], 'T7': ['51'], 'T11': ['51', 'a=0,b=0']}
+p=109 (split) Hasse=6: {'U': ['6', 'a=0,b=0'], 'T3': ['6'], 'T7': ['6', 'a=0,b=0'], 'T11': ['6']}
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-Spoti-pi/92024eda-3a0d-507b-aad3-895f717eb32f/scratchpad/wt/poc/stepanov/twc2_explore.py", line 29, in <module>
+    a, b = md(X[n], p), md(X[n + p - 1], p)
+                           ~^^^^^^^^^^^
+KeyError: 8

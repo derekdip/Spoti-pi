@@ -1,0 +1,94 @@
+Set A: 10 cases; Set B: 81 cases
+B {"obj": "T3", "p": 13, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 13, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 13, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 17, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 17, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 17, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 17, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 17, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 17, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "clL": [], "unitsL": 7, "rankL": 7, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 17, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "clL": [], "unitsL": 7, "rankL": 7, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 17, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "clL": [], "unitsL": 7, "rankL": 7, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 29, "d": 7, "clF": [], "unitsF": 6, "rankF": 6, "clL": [], "unitsL": 13, "rankL": 13, "def": 0, "secs": 2, "predicted": 0}
+B {"obj": "T7", "p": 29, "d": 7, "clF": [], "unitsF": 6, "rankF": 6, "clL": [], "unitsL": 13, "rankL": 13, "def": 0, "secs": 3, "predicted": 0}
+B {"obj": "T11", "p": 29, "d": 7, "clF": [], "unitsF": 6, "rankF": 6, "clL": [], "unitsL": 13, "rankL": 13, "def": 0, "secs": 145, "predicted": 0}
+B {"obj": "U", "p": 37, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 37, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 37, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 37, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 41, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 41, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 41, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 41, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 41, "d": 5, "clF": [], "unitsF": 4, "rankF": 4, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 41, "d": 5, "clF": [], "unitsF": 4, "rankF": 4, "clL": [], "unitsL": 9, "rankL": 9, "def": 0, "secs": 1, "predicted": 0}
+B {"obj": "T7", "p": 41, "d": 5, "clF": [], "unitsF": 4, "rankF": 4, "clL": [], "unitsL": 9, "rankL": 9, "def": 0, "secs": 1, "predicted": 0}
+B {"obj": "T3", "p": 61, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 61, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 61, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 61, "d": 5, "clF": [], "unitsF": 4, "rankF": 3, "clL": [], "unitsL": 9, "rankL": 8, "def": 0, "secs": 1, "predicted": 0}
+B {"obj": "T7", "p": 61, "d": 5, "clF": [], "unitsF": 4, "rankF": 3, "clL": [], "unitsL": 9, "rankL": 8, "def": 0, "secs": 1, "predicted": 0}
+B {"obj": "T11", "p": 61, "d": 5, "clF": [], "unitsF": 4, "rankF": 3, "clL": [], "unitsL": 9, "rankL": 8, "def": 0, "secs": 3, "predicted": 0}
+B {"obj": "U", "p": 73, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 73, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [2], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 73, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 73, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 73, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 73, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 73, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 73, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 73, "d": 6, "clF": [], "unitsF": 5, "rankF": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 73, "d": 6, "clF": [], "unitsF": 5, "rankF": 5, "clL": [2], "unitsL": 11, "rankL": 11, "def": 0, "secs": 1, "predicted": 0}
+B {"obj": "T7", "p": 73, "d": 6, "clF": [], "unitsF": 5, "rankF": 5, "clL": [], "unitsL": 11, "rankL": 11, "def": 0, "secs": 4, "predicted": 0}
+B {"obj": "T11", "p": 73, "d": 6, "clF": [], "unitsF": 5, "rankF": 5, "clL": [], "unitsL": 11, "rankL": 11, "def": 0, "secs": 10, "predicted": 0}
+B {"obj": "U", "p": 89, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 89, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 89, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 89, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [2], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 97, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 97, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 97, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 97, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [2], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 97, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 97, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 97, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 97, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 97, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 97, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "clL": [], "unitsL": 7, "rankL": 7, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 97, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "clL": [], "unitsL": 7, "rankL": 7, "def": 0, "secs": 1, "predicted": 0}
+B {"obj": "T11", "p": 97, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "clL": [2], "unitsL": 7, "rankL": 7, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 97, "d": 6, "clF": [], "unitsF": 5, "rankF": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 97, "d": 6, "clF": [], "unitsF": 5, "rankF": 5, "clL": [], "unitsL": 11, "rankL": 11, "def": 0, "secs": 1, "predicted": 0}
+B {"obj": "T7", "p": 97, "d": 6, "clF": [], "unitsF": 5, "rankF": 5, "clL": [], "unitsL": 11, "rankL": 11, "def": 0, "secs": 7, "predicted": 0}
+B {"obj": "T11", "p": 97, "d": 6, "clF": [], "unitsF": 5, "rankF": 5, "clL": [2], "unitsL": 11, "rankL": 11, "def": 0, "secs": 5, "predicted": 0}
+B {"obj": "U", "p": 101, "d": 5, "clF": [], "unitsF": 4, "rankF": 4, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 101, "d": 5, "clF": [], "unitsF": 4, "rankF": 4, "clL": [], "unitsL": 9, "rankL": 9, "def": 0, "secs": 2, "predicted": 0}
+B {"obj": "T7", "p": 101, "d": 5, "clF": [], "unitsF": 4, "rankF": 4, "clL": [], "unitsL": 9, "rankL": 9, "def": 0, "secs": 3, "predicted": 0}
+B {"obj": "T11", "p": 101, "d": 5, "clF": [], "unitsF": 4, "rankF": 4, "clL": [], "unitsL": 9, "rankL": 9, "def": 0, "secs": 5, "predicted": 0}
+B {"obj": "U", "p": 109, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 109, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 109, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T11", "p": 109, "d": 3, "clF": [], "unitsF": 2, "rankF": 2, "clL": [], "unitsL": 5, "rankL": 5, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 113, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 113, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T7", "p": 113, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 113, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 113, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "clL": [], "unitsL": 7, "rankL": 7, "def": 0, "secs": 1, "predicted": 0}
+B {"obj": "T7", "p": 113, "d": 4, "clF": [], "unitsF": 3, "rankF": 3, "clL": [], "unitsL": 7, "rankL": 7, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "U", "p": 113, "d": 7, "clF": [], "unitsF": 6, "rankF": 6, "def": 0, "secs": 0, "predicted": 0}
+B {"obj": "T3", "p": 113, "d": 7, "clF": [], "unitsF": 6, "rankF": 6, "clL": [], "unitsL": 13, "rankL": 13, "def": 0, "secs": 15, "predicted": 0}
+B {"obj": "T7", "p": 113, "d": 7, "clF": [], "unitsF": 6, "rankF": 6, "clL": [], "unitsL": 13, "rankL": 13, "def": 0, "secs": 4, "predicted": 0}
+B {"obj": "T11", "p": 113, "d": 7, "clF": [], "unitsF": 6, "rankF": 6, "clL": [], "unitsL": 13, "rankL": 13, "def": 0, "secs": 38, "predicted": 0}
+A {"obj": "U", "p": 61, "d": 15, "clF": [], "unitsF": 14, "rankF": 12, "def": 2, "secs": 4, "predicted": 2}
+A {"obj": "U", "p": 277, "d": 23, "clF": [], "unitsF": 22, "rankF": 21, "def": 1, "secs": 838, "predicted": 1}
+A {"obj": "U", "p": 109, "d": 27, "clF": [], "unitsF": 26, "rankF": 24, "def": 2, "secs": 98, "predicted": 2}
+A {"obj": "T3", "p": 37, "d": 9, "clF": [], "unitsF": 8, "rankF": 8, "clL": [], "unitsL": 17, "rankL": 16, "def": 1, "secs": 7, "predicted": 1}
+A {"obj": "T3", "p": 53, "d": 13, "clF": [], "unitsF": 12, "rankF": 12, "clL": [], "unitsL": 25, "rankL": 24, "def": 1, "secs": 92, "predicted": 1}
+A {"error": "timeout", "obj": "T7", "p": 53, "d": 13, "predicted": 2}
+A {"obj": "T11", "p": 41, "d": 5, "clF": [], "unitsF": 4, "rankF": 4, "clL": [], "unitsL": 9, "rankL": 8, "def": 1, "secs": 1, "predicted": 1}
+A {"obj": "T11", "p": 113, "d": 2, "clF": [], "unitsF": 1, "rankF": 1, "clL": [], "unitsL": 3, "rankL": 2, "def": 1, "secs": 0, "predicted": 1}
+A {"error": "timeout", "obj": "T11", "p": 241, "d": 10, "predicted": 1}
+A {"error": "timeout", "obj": "T11", "p": 53, "d": 13, "predicted": 1}
+ran: {'A': '7/10', 'B': '81/81'} | mismatches: []
+verdict: {'A': True, 'B': True, 'N': True}

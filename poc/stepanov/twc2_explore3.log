@@ -1,0 +1,13 @@
+ray mod P cyclic of order 15
+  relative degree 3 (abs 6): class group []; 61-part [] (0s)
+  relative degree 5 (abs 10): class group []; 61-part [] (0s)
+  relative degree 15 (abs 30): class group []; 61-part [] (1s)
+ray mod (1+i)^3 P = K(E[P]) cyclic of order 60
+  relative degree 2 (abs 4): class group []; 61-part [] (0s)
+  relative degree 3 (abs 6): class group []; 61-part [] (0s)
+  relative degree 4 (abs 8): class group []; 61-part [] (0s)
+  relative degree 5 (abs 10): class group []; 61-part [] (0s)
+  relative degree 6 (abs 12): class group []; 61-part [] (0s)
+  relative degree 10 (abs 20): class group []; 61-part [] (0s)
+  relative degree 12 (abs 24): class group []; 61-part [] (1s)
+  relative degree 15 (abs 30): class group []; 61-part [] (1s)
