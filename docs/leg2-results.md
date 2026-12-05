@@ -44,3 +44,15 @@ Predictions: `docs/leg2-prereg.md`, with the disclosed peek. Code: `poc/stepanov
   divides the numerator of B_32 for no structural reason. So the honest answer is:
   - "Legendre with odd powers only" is the identity, as a lower bound.
   - The exact value carries an extra arithmetic term that no simple digit or congruence rule captures.
+
+## Correction (added after LEG-3; found on re-reading Rubinstein §III.12)
+
+**The explainer already proves a stronger bound.** Theorem Le18 proves v_p(A_n) ≥ ⌊n p/(p² − 1)⌋ for every inert p
+and every n. This is never smaller than our Σ_{h odd} ⌊n/p^h⌋, and is strictly larger in 149 of 201 cases at p = 3.
+So the D1 bound is a weaker special case of a result we had not read.
+
+**Most of the "irregular excess" was the slack in our weaker bound.** Measured against ⌊np/(p² − 1)⌋, the excess is 0
+in 168, 196, 187, 193 and 188 of 201 cases at p = 3, 7, 11, 19, 23. The explainer also reports (§I.4.1) that the
+excess over np/(p² − 1) is not bounded (4.625 at n = 1945 for p = 3). It lists as open whether equality holds in
+(III.413) for every n. The "Bernoulli-numerator-like" reading in the section above should be read with this in
+mind.

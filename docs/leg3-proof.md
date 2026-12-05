@@ -118,3 +118,17 @@ Write s = sl(z) = Σ g_n z^n, so that arcsl(s) = z.
 | C2 | **pass.** The − sign fails first at n = q (9, 49, 121, 361, 529), then at 5q, 9q, … |
 | C3 | **pass.** Lemma 2: 0 failures in 450 random trials (p = 3, 7; e = 1, 2; a third of them extreme, with v(g_m) = −λ(m)) |
 | C4 | **pass.** v_p(U) = 0 in all 1445 cases; slack minimum 1 (≥ 0 required) |
+
+## Correction (added after writing; found on re-reading Rubinstein §III.12)
+
+- **(∗) is proved there.** (∗) is Theorem Le13, (III.406). Its proof is elementary, and it is used with Lemma Le14
+  (a special case of Hazewinkel's functional-equation lemma, proved in full there). So (∗) needs no outside
+  citation.
+- **A stronger bound is proved there.** The bound proved above is implied by Theorem Le18,
+  v_p(A_n) ≥ ⌊n p/(p² − 1)⌋, which is proved from Proposition Le15 (n!·g_n/p^{pj} is an integer for the inverse
+  of L±) and Corollary Le16 (sl = U_p ∘ g_−, with U_p integral).
+- **What the argument above adds.** Only a different route: the ring H_q and Lemma 2, in place of the change of
+  scale r = p^{p/(q−1)} used in Le15. It does not give anything the explainer lacks.
+- **Status.** LEG-2 and LEG-3 are a reproduction of §III.12, reached independently and in a weaker form. The
+  explainer itself claims no novelty for this part, and attributes the phenomenon to Lubin-Tate, Honda, Deuring,
+  Hurwitz and Katz.
