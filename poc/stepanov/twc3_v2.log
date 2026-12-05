@@ -1,0 +1,37 @@
+exact data ready (3s)
+  p=13 U: V2a True, V2b/c 4/4, zero classes k=[6, 10], jet-divisible k=[6, 10] (0s)
+  p=13 T3: V2a True, V2b/c 4/4, zero classes k=[6, 10], jet-divisible k=[6, 10] (0s)
+  p=13 T7: V2a True, V2b/c 4/4, zero classes k=[6, 10], jet-divisible k=[6, 10] (0s)
+  p=13 T11: V2a True, V2b/c 4/4, zero classes k=[6, 10], jet-divisible k=[6, 10] (0s)
+p=13: pi=(3, 2) recog_err=8.0e-91 divides=True |G|=6 lambda=squares True
+  p=17 U: V2a True, V2b/c 6/6, zero classes k=[6, 10, 14], jet-divisible k=[6, 10, 14] (0s)
+  p=17 T3: V2a True, V2b/c 6/6, zero classes k=[6, 10, 14], jet-divisible k=[6, 10, 14] (0s)
+  p=17 T7: V2a True, V2b/c 6/6, zero classes k=[6, 10, 14], jet-divisible k=[6, 10, 14] (0s)
+  p=17 T11: V2a True, V2b/c 6/6, zero classes k=[6, 10, 14], jet-divisible k=[6, 10, 14] (0s)
+p=17: pi=(1, 4) recog_err=2.6e-106 divides=True |G|=8 lambda=squares True
+  p=29 U: V2a True, V2b/c 12/12, zero classes k=[6, 10, 14, 18, 22, 26], jet-divisible k=[6, 10, 14, 18, 22, 26] (1s)
+  p=29 T3: V2a True, V2b/c 12/12, zero classes k=[6, 10, 14, 18, 22, 26], jet-divisible k=[6, 10, 14, 18, 22, 26] (1s)
+  p=29 T7: V2a True, V2b/c 12/12, zero classes k=[6, 10, 14, 18, 22, 26], jet-divisible k=[6, 10, 14, 18, 22, 26] (2s)
+  p=29 T11: V2a True, V2b/c 12/12, zero classes k=[6, 10, 14, 18, 22, 26], jet-divisible k=[6, 10, 14, 18, 22, 26] (2s)
+p=29: pi=(5, 2) recog_err=1.2e-152 divides=True |G|=14 lambda=squares True
+  p=37 U: V2a True, V2b/c 16/16, zero classes k=[6, 10, 14, 18, 20, 22, 26, 30, 34], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34] (5s)
+  p=37 T3: V2a True, V2b/c 16/16, zero classes k=[6, 10, 14, 18, 22, 26, 28, 30, 34], jet-divisible k=[6, 10, 14, 18, 22, 26, 28, 30, 34] (10s)
+  p=37 T7: V2a True, V2b/c 16/16, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34] (13s)
+  p=37 T11: V2a True, V2b/c 16/16, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34] (17s)
+p=37: pi=(1, 6) recog_err=1.3e-183 divides=True |G|=18 lambda=squares True
+  p=41 U: V2a True, V2b/c 18/18, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34, 38], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34, 38] (5s)
+  p=41 T3: V2a True, V2b/c 18/18, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34, 38], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34, 38] (9s)
+  p=41 T7: V2a True, V2b/c 18/18, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34, 38], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34, 38] (12s)
+  p=41 T11: V2a True, V2b/c 18/18, zero classes k=[6, 10, 14, 18, 22, 26, 30, 32, 34, 38], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 32, 34, 38] (16s)
+p=41: pi=(5, 4) recog_err=9.2e-199 divides=True |G|=20 lambda=squares True
+  p=53 U: V2a True, V2b/c 24/24, zero classes k=[6, 10, 14, 18, 20, 22, 26, 30, 34, 38, 42, 46, 50], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50] (38s)
+  p=53 T3: V2a True, V2b/c 24/24, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 44, 46, 50], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 44, 46, 50] (76s)
+  p=53 T7: V2a True, V2b/c 24/24, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34, 36, 38, 40, 42, 46, 50], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34, 36, 38, 40, 42, 46, 50] (108s)
+  p=53 T11: V2a True, V2b/c 24/24, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34, 38, 40, 42, 46, 50], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34, 38, 40, 42, 46, 50] (143s)
+p=53: pi=(7, 2) recog_err=5.5e-246 divides=True |G|=26 lambda=squares True
+  p=61 U: V2a True, V2b/c 28/28, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34, 36, 38, 42, 46, 50, 54, 56, 58], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34, 36, 38, 42, 46, 50, 54, 56, 58] (104s)
+  p=61 T3: V2a True, V2b/c 28/28, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58] (191s)
+  p=61 T7: V2a True, V2b/c 28/28, zero classes k=[6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58] (272s)
+  p=61 T11: V2a True, V2b/c 28/28, zero classes k=[6, 10, 14, 18, 22, 26, 30, 32, 34, 38, 42, 46, 50, 54, 58], jet-divisible k=[6, 10, 14, 18, 22, 26, 30, 32, 34, 38, 42, 46, 50, 54, 58] (363s)
+p=61: pi=(6, 5) recog_err=3.0e-276 divides=True |G|=30 lambda=squares True
+done

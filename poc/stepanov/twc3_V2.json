@@ -1,0 +1,3600 @@
+{
+ "V2": [
+  {
+   "p": 13,
+   "pi": [
+    3,
+    2
+   ],
+   "recog_err": 7.977276881108806e-91,
+   "divides_divpol": true,
+   "nG": 6,
+   "lam_are_squares": true,
+   "setup_s": 0,
+   "U": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 11,
+     "pred": 11,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 11,
+     "pred": 11,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T3": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 5,
+     "pred": 5,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 3,
+     "pred": 3,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T7": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 6,
+     "pred": 6,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T11": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 10,
+     "pred": 10,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 11,
+     "pred": 11,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ]
+  },
+  {
+   "p": 17,
+   "pi": [
+    1,
+    4
+   ],
+   "recog_err": 2.6159056194780234e-106,
+   "divides_divpol": true,
+   "nG": 8,
+   "lam_are_squares": true,
+   "setup_s": 0,
+   "U": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 9,
+     "pred": 9,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 6,
+     "pred": 6,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 14,
+     "pred": 14,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T3": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 12,
+     "pred": 12,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 14,
+     "pred": 14,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 5,
+     "pred": 5,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T7": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 16,
+     "pred": 16,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 14,
+     "pred": 14,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T11": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 11,
+     "pred": 11,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 13,
+     "pred": 13,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 12,
+     "pred": 12,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ]
+  },
+  {
+   "p": 29,
+   "pi": [
+    5,
+    2
+   ],
+   "recog_err": 1.2009952415345244e-152,
+   "divides_divpol": true,
+   "nG": 14,
+   "lam_are_squares": true,
+   "setup_s": 0,
+   "U": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 12,
+     "pred": 12,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 24,
+     "pred": 24,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 2,
+     "pred": 2,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 13,
+     "pred": 13,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 10,
+     "pred": 10,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T3": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 20,
+     "pred": 20,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 12,
+     "pred": 12,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 27,
+     "pred": 27,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 2,
+     "pred": 2,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 2,
+     "pred": 2,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 17,
+     "pred": 17,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T7": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 23,
+     "pred": 23,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 26,
+     "pred": 26,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 20,
+     "pred": 20,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 26,
+     "pred": 26,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 15,
+     "pred": 15,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T11": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 4,
+     "pred": 4,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 9,
+     "pred": 9,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 12,
+     "pred": 12,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 15,
+     "pred": 15,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 22,
+     "pred": 22,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ]
+  },
+  {
+   "p": 37,
+   "pi": [
+    1,
+    6
+   ],
+   "recog_err": 1.280226470007595e-183,
+   "divides_divpol": true,
+   "nG": 18,
+   "lam_are_squares": true,
+   "setup_s": 1,
+   "U": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 17,
+     "pred": 17,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 36,
+     "pred": 36,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 16,
+     "pred": 16,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 12,
+     "pred": 12,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 16,
+     "pred": 16,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 24,
+     "pred": 24,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 10,
+     "pred": 10,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T3": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 13,
+     "pred": 13,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 30,
+     "pred": 30,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 4,
+     "pred": 4,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 26,
+     "pred": 26,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 19,
+     "pred": 19,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 30,
+     "pred": 30,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T7": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 24,
+     "pred": 24,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 4,
+     "pred": 4,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 11,
+     "pred": 11,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 30,
+     "pred": 30,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 24,
+     "pred": 24,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 15,
+     "pred": 15,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 12,
+     "pred": 12,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T11": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 25,
+     "pred": 25,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 33,
+     "pred": 33,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 36,
+     "pred": 36,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 12,
+     "pred": 12,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 24,
+     "pred": 24,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 17,
+     "pred": 17,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 5,
+     "pred": 5,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 23,
+     "pred": 23,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ]
+  },
+  {
+   "p": 41,
+   "pi": [
+    5,
+    4
+   ],
+   "recog_err": 9.239690812962652e-199,
+   "divides_divpol": true,
+   "nG": 20,
+   "lam_are_squares": true,
+   "setup_s": 2,
+   "U": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 5,
+     "pred": 5,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 18,
+     "pred": 18,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 11,
+     "pred": 11,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 7,
+     "pred": 7,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 4,
+     "pred": 4,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 19,
+     "pred": 19,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 13,
+     "pred": 13,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T3": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 28,
+     "pred": 28,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 25,
+     "pred": 25,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 11,
+     "pred": 11,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 3,
+     "pred": 3,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 13,
+     "pred": 13,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 25,
+     "pred": 25,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 11,
+     "pred": 11,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 23,
+     "pred": 23,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 4,
+     "pred": 4,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T7": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 23,
+     "pred": 23,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 37,
+     "pred": 37,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 3,
+     "pred": 3,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 19,
+     "pred": 19,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 17,
+     "pred": 17,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 31,
+     "pred": 31,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 38,
+     "pred": 38,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 4,
+     "pred": 4,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T11": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 16,
+     "pred": 16,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 22,
+     "pred": 22,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 6,
+     "pred": 6,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 3,
+     "pred": 3,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 32,
+     "pred": 32,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ]
+  },
+  {
+   "p": 53,
+   "pi": [
+    7,
+    2
+   ],
+   "recog_err": 5.547761249939533e-246,
+   "divides_divpol": true,
+   "nG": 26,
+   "lam_are_squares": true,
+   "setup_s": 6,
+   "U": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 22,
+     "pred": 22,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 15,
+     "pred": 15,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 49,
+     "pred": 49,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 37,
+     "pred": 37,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 28,
+     "pred": 28,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 44,
+     "pred": 44,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 50,
+     "pred": 50,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 3,
+     "pred": 3,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 40,
+     "low_zero": true,
+     "ell": 10,
+     "pred": 10,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 42,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 44,
+     "low_zero": true,
+     "ell": 46,
+     "pred": 46,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 46,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 48,
+     "low_zero": true,
+     "ell": 16,
+     "pred": 16,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 50,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T3": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 36,
+     "pred": 36,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 11,
+     "pred": 11,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 52,
+     "pred": 52,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 52,
+     "pred": 52,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 43,
+     "pred": 43,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 24,
+     "pred": 24,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 28,
+     "pred": 28,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 11,
+     "pred": 11,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 48,
+     "pred": 48,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 40,
+     "low_zero": true,
+     "ell": 33,
+     "pred": 33,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 42,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 44,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 46,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 48,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 50,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T7": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 17,
+     "pred": 17,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 39,
+     "pred": 39,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 1,
+     "pred": 1,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 41,
+     "pred": 41,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 45,
+     "pred": 45,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 40,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 42,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 44,
+     "low_zero": true,
+     "ell": 31,
+     "pred": 31,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 46,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 48,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 50,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T11": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 9,
+     "pred": 9,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 37,
+     "pred": 37,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 31,
+     "pred": 31,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 9,
+     "pred": 9,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 35,
+     "pred": 35,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 6,
+     "pred": 6,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 44,
+     "pred": 44,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 13,
+     "pred": 13,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 42,
+     "pred": 42,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 40,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 42,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 44,
+     "low_zero": true,
+     "ell": 35,
+     "pred": 35,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 46,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 48,
+     "low_zero": true,
+     "ell": 13,
+     "pred": 13,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 50,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ]
+  },
+  {
+   "p": 61,
+   "pi": [
+    6,
+    5
+   ],
+   "recog_err": 2.9827478811464714e-276,
+   "divides_divpol": true,
+   "nG": 30,
+   "lam_are_squares": true,
+   "setup_s": 16,
+   "U": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 6,
+     "pred": 6,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 36,
+     "pred": 36,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 39,
+     "pred": 39,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 55,
+     "pred": 55,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 52,
+     "pred": 52,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 25,
+     "pred": 25,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 46,
+     "pred": 46,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 43,
+     "pred": 43,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 40,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 42,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 44,
+     "low_zero": true,
+     "ell": 34,
+     "pred": 34,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 46,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 48,
+     "low_zero": true,
+     "ell": 13,
+     "pred": 13,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 50,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 52,
+     "low_zero": true,
+     "ell": 30,
+     "pred": 30,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 54,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 56,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 58,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T3": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 37,
+     "pred": 37,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 22,
+     "pred": 22,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 30,
+     "pred": 30,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 53,
+     "pred": 53,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 39,
+     "pred": 39,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 12,
+     "pred": 12,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 10,
+     "pred": 10,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 53,
+     "pred": 53,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 40,
+     "low_zero": true,
+     "ell": 41,
+     "pred": 41,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 42,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 44,
+     "low_zero": true,
+     "ell": 5,
+     "pred": 5,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 46,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 48,
+     "low_zero": true,
+     "ell": 33,
+     "pred": 33,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 50,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 52,
+     "low_zero": true,
+     "ell": 41,
+     "pred": 41,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 54,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 56,
+     "low_zero": true,
+     "ell": 19,
+     "pred": 19,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 58,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T7": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 8,
+     "pred": 8,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 29,
+     "pred": 29,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 51,
+     "pred": 51,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 23,
+     "pred": 23,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 51,
+     "pred": 51,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 42,
+     "pred": 42,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 25,
+     "pred": 25,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 13,
+     "pred": 13,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 37,
+     "pred": 37,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 40,
+     "low_zero": true,
+     "ell": 27,
+     "pred": 27,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 42,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 44,
+     "low_zero": true,
+     "ell": 23,
+     "pred": 23,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 46,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 48,
+     "low_zero": true,
+     "ell": 21,
+     "pred": 21,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 50,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 52,
+     "low_zero": true,
+     "ell": 12,
+     "pred": 12,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 54,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 56,
+     "low_zero": true,
+     "ell": 32,
+     "pred": 32,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 58,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ],
+   "T11": [
+    {
+     "k": 4,
+     "low_zero": true,
+     "ell": 1,
+     "pred": 1,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 6,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 8,
+     "low_zero": true,
+     "ell": 6,
+     "pred": 6,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 10,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 12,
+     "low_zero": true,
+     "ell": 15,
+     "pred": 15,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 14,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 16,
+     "low_zero": true,
+     "ell": 14,
+     "pred": 14,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 18,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 20,
+     "low_zero": true,
+     "ell": 20,
+     "pred": 20,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 22,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 24,
+     "low_zero": true,
+     "ell": 30,
+     "pred": 30,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 26,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 28,
+     "low_zero": true,
+     "ell": 38,
+     "pred": 38,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 30,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 32,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 34,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 36,
+     "low_zero": true,
+     "ell": 55,
+     "pred": 55,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 38,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 40,
+     "low_zero": true,
+     "ell": 15,
+     "pred": 15,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 42,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 44,
+     "low_zero": true,
+     "ell": 29,
+     "pred": 29,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 46,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 48,
+     "low_zero": true,
+     "ell": 39,
+     "pred": 39,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 50,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 52,
+     "low_zero": true,
+     "ell": 27,
+     "pred": 27,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 54,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    },
+    {
+     "k": 56,
+     "low_zero": true,
+     "ell": 55,
+     "pred": 55,
+     "match": true,
+     "jet_div": false
+    },
+    {
+     "k": 58,
+     "low_zero": true,
+     "ell": 0,
+     "pred": 0,
+     "match": true,
+     "jet_div": true
+    }
+   ]
+  }
+ ]
+}
