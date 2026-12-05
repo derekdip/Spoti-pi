@@ -1,0 +1,12 @@
+H1: 22 partitions checked; mismatches: []
+H2: 125 weights checked against Gelfand-Tsetlin counts; mismatches: []; example dims D(3,1) = 2, D(5,3,0) = 15
+H3: violations of R_i >= nu_(i+1) or the row comparison: 0 of 2000
+P1: error exponents x/m, xm/k, m, k/n^2: [e/16 + 1/2, -161*e/16 - 3, 1/2 - e/16, 1/2 - 6*e] | word-count slack k - (m^5 f x^e): 21*e/16
+P2: t0 exponent: 929*e/16 + 797/2 | twist bound t0 <= x^400 needs e < [24/929] ; 1/52 = 0.019230769230769232
+P3: word count k >= m^p f with m = x^(1/2): best n = x^((p-1)/2), k = x^(p-1/2); every error exponent stays 1/2.
+     p=3: n=x^1, k=x^5/2, t0=x^777/2 -> twist bound x^400 holds (eps room 0.1981)
+     p=4: n=x^3/2, k=x^7/2, t0=x^787/2 -> twist bound x^400 holds (eps room 0.1119)
+     p=5: n=x^2, k=x^9/2, t0=x^797/2 -> twist bound x^400 holds (eps room 0.0258)
+     p=6: n=x^5/2, k=x^11/2, t0=x^807/2 -> twist bound x^400 FAILS (eps room 0.0000)
+     p=7: n=x^3, k=x^13/2, t0=x^817/2 -> twist bound x^400 FAILS (eps room 0.0000)
+P4: eps = 1/53: exp(x^eps) > x^799 once ln x > 702, i.e. x > 10^305
