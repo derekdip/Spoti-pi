@@ -9,7 +9,7 @@
 
 | id | statement | result |
 |---|---|---|
-| S1 | constructed R is nonzero and vanishes to order ≥ m at every point of S | pass: 16 of 16 constructions (p = 31, 53, 101, 151; four m each) |
+| S1 | constructed R is nonzero and vanishes to order ≥ m at every point of S | pass: 15 of 15 constructions (p = 31, 53, 101, 151; three or four m each) |
 | S2 | U-shaped error; m*/√p stable within a factor 2 | pass: m*/√p = 0.819, 0.800, 0.816, 0.816 |
 | S3 | best error / √p stable within a factor 2 | pass: 2.43, 2.47, 2.45, 2.45; fitted exponent 0.501 |
 | S4 | m³ counterfactual exponent in [0.60, 0.72] | pass: 0.667, with m* ~ p^0.35 |
