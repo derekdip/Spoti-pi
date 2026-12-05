@@ -1,0 +1,15 @@
+16069 ZERO
+16453 c = 1 2^5.0 err 0.0e+00 PASS
+16693 c = 3 2^5.0 err 0.0e+00 PASS
+16741 c = 13 2^5.0 err 0.0e+00 PASS
+16981 c = 1 2^5.0 err 0.0e+00 PASS
+17029 c = 3 2^5.0 err 0.0e+00 PASS
+17077 c = 1 2^7.0 err 0.0e+00 PASS
+17317 c = 11 2^7.0 err 0.0e+00 PASS
+17509 c = 3 2^6.0 err 0.0e+00 PASS
+17749 c = 3 2^6.0 err 0.0e+00 PASS
+17989 ZERO
+18133 c = 1 2^6.0 err 0.0e+00 PASS
+18181 c = 1 2^5.0 err 0.0e+00 PASS
+18229 c = 1 2^5.0 err 0.0e+00 PASS
+18517 c = 1 2^8.0 err 0.0e+00 PASS
