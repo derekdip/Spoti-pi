@@ -1,0 +1,74 @@
+13 13 4 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [7, 11], 3: [2, 4, 7, 8, 10, 11], 4: [9], 5: [], 6: [], 7: []} | unvalidated: 3
+37 5 8 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [1, 5], 2: [1, 5], 3: [], 4: [], 5: [], 6: [], 7: [3]} | unvalidated: 3
+61 13 11 series: {'sl': [], '1/sl': [7, 11], 'cl': [2, 4, 8, 10]} | L-zeros: {0: [2, 4, 8, 10], 1: [], 2: [], 3: [], 4: [], 5: [4, 8], 6: [], 7: [1, 5, 9]} | unvalidated: 3
+73 9 15 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [9], 2: [6], 3: [1, 5, 7, 9, 11], 4: [], 5: [], 6: [], 7: []} | unvalidated: 0
+97 1 19 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [3], 2: [1, 5, 9], 3: [], 4: [1, 5], 5: [1, 5], 6: [], 7: []} | unvalidated: 0
+109 13 23 series: {'sl': [], '1/sl': [7, 11], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [], 4: [], 5: [2, 10], 6: [7, 11], 7: [7, 11]} | unvalidated: 3
+157 13 29 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [4, 8], 3: [2, 10], 4: [], 5: [], 6: [1, 3, 4, 5, 8], 7: [1, 5]} | unvalidated: 3
+181 5 34 series: {'sl': [7, 11], '1/sl': [], 'cl': []} | L-zeros: {0: [7, 11], 1: [], 2: [], 3: [], 4: [], 5: [7, 11], 6: [9], 7: [4, 8, 9]} | unvalidated: 3
+193 1 39 series: {'sl': [], '1/sl': [], 'cl': [7, 11]} | L-zeros: {0: [7, 11], 1: [3], 2: [9], 3: [6], 4: [], 5: [], 6: [], 7: [4, 7, 8, 9, 11]} | unvalidated: 0
+229 5 46 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [7, 11], 4: [], 5: [], 6: [7, 9, 11], 7: [7, 9, 11]} | unvalidated: 3
+241 1 53 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [3, 7, 9, 11], 4: [], 5: [], 6: [], 7: []} | unvalidated: 0
+277 5 60 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [4, 8], 2: [], 3: [], 4: [3, 7, 11], 5: [], 6: [], 7: [4, 7, 8, 11]} | unvalidated: 3
+313 9 69 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [], 4: [], 5: [3], 6: [], 7: [3]} | unvalidated: 0
+337 1 78 series: {'sl': [], '1/sl': [], 'cl': [6]} | L-zeros: {0: [6], 1: [9], 2: [], 3: [2, 6, 9, 10], 4: [], 5: [6], 6: [], 7: []} | unvalidated: 0
+349 13 90 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [2, 7, 10, 11], 4: [], 5: [], 6: [6], 7: []} | unvalidated: 3
+373 5 102 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [7, 11], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [9]} | unvalidated: 3
+397 13 115 series: {'sl': [], '1/sl': [7, 11], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [], 4: [7, 11], 5: [4, 8], 6: [], 7: []} | unvalidated: 3
+409 9 126 series: {'sl': [], '1/sl': [], 'cl': [7, 11]} | L-zeros: {0: [7, 11], 1: [3], 2: [], 3: [9], 4: [], 5: [], 6: [9], 7: [7, 11]} | unvalidated: 0
+421 5 140 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [1, 2, 5, 10], 2: [1, 5], 3: [], 4: [], 5: [], 6: [], 7: []} | unvalidated: 3
+433 1 152 series: {'sl': [], '1/sl': [], 'cl': [2, 10]} | L-zeros: {0: [2, 10], 1: [], 2: [3], 3: [3], 4: [4, 8], 5: [1, 5], 6: [4, 8], 7: []} | unvalidated: 0
+457 9 166 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [9], 2: [], 3: [], 4: [], 5: [3, 7, 11], 6: [7, 11], 7: [3, 7, 11]} | unvalidated: 0
+541 13 181 series: {'sl': [], '1/sl': [7, 11], 'cl': []} | L-zeros: {0: [], 1: [2, 4, 7, 8, 10, 11], 2: [7, 11], 3: [], 4: [1, 5, 7, 9, 11], 5: [], 6: [], 7: []} | unvalidated: 3
+577 1 197 series: {'sl': [], '1/sl': [], 'cl': [6]} | L-zeros: {0: [6], 1: [], 2: [9], 3: [], 4: [], 5: [6], 6: [], 7: [6, 9]} | unvalidated: 0
+601 9 213 series: {'sl': [], '1/sl': [], 'cl': [7, 9, 11]} | L-zeros: {0: [7, 9, 11], 1: [], 2: [], 3: [9], 4: [], 5: [], 6: [4, 8], 7: [6, 9]} | unvalidated: 0
+613 5 231 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [7, 11], 2: [], 3: [], 4: [6], 5: [], 6: [9], 7: [9]} | unvalidated: 3
+661 5 250 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [1, 5], 3: [], 4: [3], 5: [], 6: [], 7: [3]} | unvalidated: 3
+673 1 270 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [3], 3: [2, 4, 6, 8, 10], 4: [], 5: [], 6: [], 7: [3]} | unvalidated: 0
+709 5 293 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [1, 5], 2: [1, 5], 3: [], 4: [9], 5: [], 6: [], 7: []} | unvalidated: 3
+733 13 315 series: {'sl': [], '1/sl': [7, 11], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [], 4: [2, 10], 5: [], 6: [], 7: [3, 7, 11]} | unvalidated: 3
+757 5 339 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [4, 7, 8, 11], 2: [], 3: [], 4: [6], 5: [], 6: [9], 7: [9]} | unvalidated: 3
+769 1 364 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [1, 3, 5, 7, 11], 2: [3], 3: [], 4: [], 5: [], 6: [], 7: [3]} | unvalidated: 0
+829 13 389 series: {'sl': [], '1/sl': [7, 11], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [], 4: [9], 5: [], 6: [], 7: [7, 11]} | unvalidated: 3
+853 5 417 series: {'sl': [7, 11], '1/sl': [], 'cl': []} | L-zeros: {0: [7, 11], 1: [7, 11], 2: [7, 11], 3: [], 4: [], 5: [], 6: [], 7: [9]} | unvalidated: 3
+877 13 447 series: {'sl': [], '1/sl': [], 'cl': [4, 8]} | L-zeros: {0: [4, 8], 1: [], 2: [1, 2, 5, 10], 3: [1, 5], 4: [1, 5, 6], 5: [], 6: [], 7: []} | unvalidated: 3
+937 9 474 series: {'sl': [], '1/sl': [], 'cl': [3]} | L-zeros: {0: [3], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [6, 9]} | unvalidated: 0
+997 5 508 series: {'sl': [7, 11], '1/sl': [], 'cl': []} | L-zeros: {0: [1, 5], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [1, 3, 5]} | unvalidated: 3
+1009 1 542 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [2, 6, 10], 2: [3], 3: [3], 4: [], 5: [], 6: [], 7: []} | unvalidated: 0
+1021 13 575 series: {'sl': [], '1/sl': [7, 11], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [2, 10], 7: []} | unvalidated: 3
+1033 9 609 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [1, 5, 9], 4: [], 5: [], 6: [], 7: []} | unvalidated: 0
+1069 13 642 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [7, 11], 7: []} | unvalidated: 3
+1093 5 672 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [1, 3, 5], 7: [3]} | unvalidated: 3
+1117 13 706 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [7, 11], 2: [], 3: [], 4: [9], 5: [], 6: [], 7: []} | unvalidated: 3
+1129 9 738 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [9], 2: [], 3: [2, 10], 4: [], 5: [], 6: [], 7: []} | unvalidated: 0
+1153 1 771 series: {'sl': [], '1/sl': [], 'cl': [6, 7, 11]} | L-zeros: {0: [1, 5, 6], 1: [3], 2: [], 3: [3, 6], 4: [], 5: [], 6: [], 7: [1, 5]} | unvalidated: 0
+1201 1 805 series: {'sl': [], '1/sl': [], 'cl': [9]} | L-zeros: {0: [9], 1: [], 2: [9], 3: [4, 8, 9], 4: [6, 9], 5: [9], 6: [], 7: [6]} | unvalidated: 0
+1213 13 839 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [1, 5], 2: [1, 5], 3: [], 4: [], 5: [], 6: [], 7: [9]} | unvalidated: 3
+1237 5 874 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: []} | unvalidated: 3
+1249 1 910 series: {'sl': [], '1/sl': [], 'cl': [6]} | L-zeros: {0: [6], 1: [], 2: [7, 11], 3: [], 4: [3, 7, 9, 11], 5: [], 6: [6, 9], 7: []} | unvalidated: 0
+1297 1 950 series: {'sl': [], '1/sl': [], 'cl': []} | L-zeros: {0: [], 1: [], 2: [9], 3: [7, 11], 4: [], 5: [], 6: [], 7: [9]} | unvalidated: 0
+H3 validated 4228 / 4312 0.9805
+cl eta# 0 agree 48 / 49 | nonempty-either 11 / 12 | unvalidated primes 0
+cl eta# 1 agree 27 / 49 | nonempty-either 0 / 22 | unvalidated primes 0
+cl eta# 2 agree 31 / 49 | nonempty-either 1 / 19 | unvalidated primes 0
+cl eta# 3 agree 27 / 49 | nonempty-either 0 / 22 | unvalidated primes 0
+cl eta# 4 agree 33 / 49 | nonempty-either 0 / 16 | unvalidated primes 0
+cl eta# 5 agree 35 / 49 | nonempty-either 3 / 17 | unvalidated primes 0
+cl eta# 6 agree 33 / 49 | nonempty-either 0 / 16 | unvalidated primes 0
+cl eta# 7 agree 31 / 49 | nonempty-either 1 / 19 | unvalidated primes 0
+sl eta# 0 agree 17 / 49 | nonempty-either 2 / 2 | unvalidated primes 11
+sl eta# 1 agree 22 / 49 | nonempty-either 1 / 7 | unvalidated primes 0
+sl eta# 2 agree 24 / 49 | nonempty-either 1 / 5 | unvalidated primes 0
+sl eta# 3 agree 23 / 49 | nonempty-either 0 / 5 | unvalidated primes 0
+sl eta# 4 agree 18 / 49 | nonempty-either 0 / 10 | unvalidated primes 0
+sl eta# 5 agree 26 / 49 | nonempty-either 1 / 3 | unvalidated primes 0
+sl eta# 6 agree 22 / 49 | nonempty-either 0 / 6 | unvalidated primes 0
+sl eta# 7 agree 17 / 49 | nonempty-either 0 / 11 | unvalidated primes 0
+1/sl eta# 0 agree 8 / 49 | nonempty-either 0 / 3 | unvalidated primes 17
+1/sl eta# 1 agree 18 / 49 | nonempty-either 1 / 11 | unvalidated primes 0
+1/sl eta# 2 agree 17 / 49 | nonempty-either 1 / 12 | unvalidated primes 0
+1/sl eta# 3 agree 19 / 49 | nonempty-either 0 / 9 | unvalidated primes 0
+1/sl eta# 4 agree 22 / 49 | nonempty-either 2 / 8 | unvalidated primes 0
+1/sl eta# 5 agree 21 / 49 | nonempty-either 0 / 7 | unvalidated primes 0
+1/sl eta# 6 agree 15 / 49 | nonempty-either 1 / 14 | unvalidated primes 0
+1/sl eta# 7 agree 16 / 49 | nonempty-either 2 / 14 | unvalidated primes 0

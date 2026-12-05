@@ -1,0 +1,7 @@
+central character = n * chi_-4(n) * (+-1) * omega^{jm}(n): max error 1.4274361808503977e-10
+cl    j=7,11 square OK (m even)  : zeros  90 /  428 positions examples [193, 409, 601, 1153, 1753, 1777, 1801, 2089]
+cl    j=7,11 NOT square (m odd)  : zeros   0 /    0 positions examples []
+sl    j=7,11 square OK (m even)  : zeros   0 /    0 positions examples []
+sl    j=7,11 NOT square (m odd)  : zeros  38 /  246 positions examples [181, 853, 997, 1429, 1669, 4357, 4789, 6277]
+1/sl  j=7,11 square OK (m even)  : zeros   0 /    0 positions examples []
+1/sl  j=7,11 NOT square (m odd)  : zeros  72 /  228 positions examples [61, 109, 397, 541, 733, 829, 1021, 1933]
