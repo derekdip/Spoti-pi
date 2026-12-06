@@ -1,0 +1,19 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 6000001024
+  ***   Warning: new maximum stack size = 4000002048 (3814.699 Mbytes).
+37 {3: ('none', 0), 9: ('none', 0)} 14 s
+157 {3: ('none', 0), 9: ('none', 0)} 46 s
+229 {3: ('none', 0), 9: ('none', 0)} 57 s
+313 {3: ('none', 0), 9: ('none', 0)} 12 s
+373 {3: ('none', 0), 9: ('none', 0)} 10 s
+421 {3: ('none', 0), 9: ('none', 0)} 11 s
+541 {3: ('none', 0), 9: ('none', 0)} 15 s
+613 {3: ('none', 0), 9: ('none', 0)} 14 s
+709 {3: ('none', 0), 9: ('none', 0)} 14 s
+769 {3: ('none', 0), 9: ('none', 0)} 14 s
+877 {3: ('none', 0), 9: ('none', 0)} 14 s
+1009 {3: ('none', 0), 9: ('none', 0)} 13 s
+1429 {3: ('none', 0), 9: ('none', 0)} 14 s
+1777 {3: ('none', 0), 9: ('none', 0)} 55 s
+2089 {3: ('none', 0), 9: ('none', 0)} 53 s
+2377 {3: ('none', 0), 9: ('none', 0)} 13 s
+2797 {3: ('none', 0), 9: ('none', 0)} 14 s
