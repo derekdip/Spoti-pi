@@ -1,0 +1,20 @@
+sl (7, 11) primes 1122 zeros 89
+1/sl (7, 11) primes 1138 zeros 177
+cl (7, 11) primes 2212 zeros 291
+cl (9,) primes 2212 zeros 227
+cl (6,) primes 4472 zeros 130
+cl (2, 10) primes 4472 zeros 61
+cl (4, 8) primes 4472 zeros 39
+forms 0
+forms 100
+forms 200
+forms 300
+forms 400
+forms 500
+('sl', (7, 11)) train-exact hits so far 0
+('1/sl', (7, 11)) train-exact hits so far 0
+('cl', (7, 11)) train-exact hits so far 0
+('cl', (9,)) train-exact hits so far 0
+('cl', (6,)) train-exact hits so far 0
+('cl', (2, 10)) train-exact hits so far 0
+('cl', (4, 8)) train-exact hits so far 0
