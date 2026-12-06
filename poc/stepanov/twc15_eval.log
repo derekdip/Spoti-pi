@@ -1,0 +1,11 @@
+test primes loaded 5857 expected 5857
+sl(7, 11)    trials  1464 observed   77 | model E   95.3 [77,115] IN  | free E   78.2 | logL model  -4.98 free  -3.10
+1/sl(7, 11)  trials  1468 observed  172 | model E  188.4 [162,216] IN  | free E  161.7 | logL model  -4.23 free  -3.81
+cl(7, 11)    trials  2925 observed  311 | model E  316.5 [282,352] IN  | free E  290.2 | logL model  -3.84 free  -4.52
+cl(2, 10)    trials  5857 observed   38 | model E   40.3 [28,53] IN  | free E   48.6 | logL model  -2.80 free  -3.98
+cl(4, 8)     trials  5857 observed   30 | model E   25.8 [16,36] IN  | free E   28.3 | logL model  -2.95 free  -2.67
+cl(9,)       trials  2925 observed  268 | model E  252.7 [222,284] IN  | free E  258.9 | logL model  -4.17 free  -3.87
+cl(6,)       trials  5857 observed  102 | model E  113.4 [93,135] IN  | free E  142.2 | logL model  -3.83 free  -9.53
+cl(3,)       trials  2925 observed   10 | model E   11.7 [5,19] IN  | free E   12.4 | logL model  -2.20 free  -2.33
+M1: 8/8 inside (need >= 7) -> PASS
+M2: summed logL model -29.00 vs free -33.82 -> PASS
