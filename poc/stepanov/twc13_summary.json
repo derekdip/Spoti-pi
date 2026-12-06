@@ -1,0 +1,65 @@
+{
+ "sl(7, 11)": {
+  "primes": 386,
+  "train_zeros": 24,
+  "test_zeros": 17,
+  "test_primes": 181,
+  "train_exact": 0,
+  "success": 0,
+  "best": []
+ },
+ "1/sl(7, 11)": {
+  "primes": 383,
+  "train_zeros": 49,
+  "test_zeros": 31,
+  "test_primes": 181,
+  "train_exact": 0,
+  "success": 0,
+  "best": []
+ },
+ "cl(7, 11)": {
+  "primes": 732,
+  "train_zeros": 74,
+  "test_zeros": 48,
+  "test_primes": 347,
+  "train_exact": 0,
+  "success": 0,
+  "best": []
+ },
+ "cl(9,)": {
+  "primes": 732,
+  "train_zeros": 46,
+  "test_zeros": 43,
+  "test_primes": 347,
+  "train_exact": 0,
+  "success": 0,
+  "best": []
+ },
+ "cl(6,)": {
+  "primes": 1501,
+  "train_zeros": 31,
+  "test_zeros": 15,
+  "test_primes": 709,
+  "train_exact": 0,
+  "success": 0,
+  "best": []
+ },
+ "cl(2, 10)": {
+  "primes": 1501,
+  "train_zeros": 15,
+  "test_zeros": 15,
+  "test_primes": 709,
+  "train_exact": 0,
+  "success": 0,
+  "best": []
+ },
+ "cl(4, 8)": {
+  "primes": 1501,
+  "train_zeros": 11,
+  "test_zeros": 8,
+  "test_primes": 709,
+  "train_exact": 0,
+  "success": 0,
+  "best": []
+ }
+}

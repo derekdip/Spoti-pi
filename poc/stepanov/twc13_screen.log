@@ -1,0 +1,13 @@
+slot 1 done 3 s
+slot 2 done 26 s
+slot 3 done 70 s
+slot 4 done 142 s
+slot s done 168 s
+features (2800, 1501)
+sl (7, 11) primes 386 train zeros 24 test zeros 17 | train-exact 0 | success 0
+1/sl (7, 11) primes 383 train zeros 49 test zeros 31 | train-exact 0 | success 0
+cl (7, 11) primes 732 train zeros 74 test zeros 48 | train-exact 0 | success 0
+cl (9,) primes 732 train zeros 46 test zeros 43 | train-exact 0 | success 0
+cl (6,) primes 1501 train zeros 31 test zeros 15 | train-exact 0 | success 0
+cl (2, 10) primes 1501 train zeros 15 test zeros 15 | train-exact 0 | success 0
+cl (4, 8) primes 1501 train zeros 11 test zeros 8 | train-exact 0 | success 0
