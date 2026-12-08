@@ -9,6 +9,15 @@ from twc7_lfun import primary
 from twc16_selmer import gm, gpow, gsub, gdivexact, val, PI, cls2, cls_l
 def local_image(clsf, pr, D, samples=8000, rng=None):
     img = {clsf(gm((-1, 0), D))}                     # T=(0,0) maps to b = -D
+    if pr == PI:                                      # deviation (post-run fix): also sample near 2-adic sqrt(D)
+        P12 = gpow(PI, 12)
+        roots = [(a, b) for a in range(64) for b in range(64) if gdivexact(gsub(gm((a, b), (a, b)), D), P12) is not None]
+        for _ in range(4000 if roots else 0):
+            t = rng.choice(roots); w = (rng.randint(-40, 40), rng.randint(-40, 40))
+            A = (t[0] + 0, t[1] + 0); A = (A[0] + gm(gpow(PI, rng.randint(4, 12)), w)[0], A[1] + gm(gpow(PI, rng.randint(4, 12)), w)[1])
+            if A == (0, 0): continue
+            f = gsub(gpow(A, 3), gm(D, A))
+            if f != (0, 0) and clsf(f) == clsf((1, 0)): img.add(clsf(A))
     for _ in range(samples):
         u = (rng.randint(-80, 80), rng.randint(-80, 80))
         if u == (0, 0) or val(u, pr)[0] > 0: continue
