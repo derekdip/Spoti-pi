@@ -40,10 +40,21 @@
    - **Outside the Asai class: v₂(a_λ) = 1 exactly** (401/401).
    - **Inside the class with egs ≠ 0: v₂(a_λ) ≥ 2** (95/95). For j = 9 the values are 2 or 3; for j = 3
      they range from 2 to 6.
-   - **Normalization caveat.** The power of 4 in Y = 4|A_λ|² is inferred: it is the choice consistent with
-     Asai's evenness and with integrality. It still needs to be pinned down by recomputing egs(λ) in
-     Ônishi–Sairaiji's exact normalization, or by comparing with Asai's tables. The *relative* statement,
-     that the valuation is strictly larger inside the class, does not depend on it.
+   - **Normalization — CONFIRMED** (`poc/stepanov/twc18_norm.py`).
+     - Analytically: Ônishi–Sairaiji's egs(λ) = Σ_{ν∈S∪iS} χ_λ(ν)·cl((1−i)ϖν/λ) runs over half the
+       residues. Our cl-series runs over all of them with the same weight χ_λ = (·/λ)₄, and cl is even
+       with χ_λ(−1) = 1. So S₉ = 2·egs. Together with λ̃⁴ = −λ this gives **Y = 4|A_λ|²**.
+     - Numerically, from their definitions (S a 1/4-set, λ̃ = γ⁻¹∏_{r∈S} sl((1−i)ϖr/λ)), on 46 primes
+       p ≡ 1 mod 8 below 3000:
+       - S₉/egs = 2 to about 1e−13;
+       - |γ⁴| = 1;
+       - after fixing their stated root-of-unity ambiguity in λ̃, A_λ/(table factor) is a real integer
+         a_λ with 4|factor|²·a_λ² = Y, in every case.
+     - This also confirms the column order of table (5.5).
+     - The statement about a_λ is in their normalization for E_λ (j = 9). For j = 3 (E_{λ³}, not treated
+       by them) it uses the same normalization by analogy.
+     - Caveat: the sign of a_λ is not determined, because of the ambiguity in λ̃. This is irrelevant for
+       v₂.
    - **Consistency.** With Remark 5.6 under BSD, (a_λ/2)² = #Ш. So v₂(a_λ) = 1 ⇔ #Ш is odd ⇔ Ш[1+i] = 0,
      which is our Selmer theorem outside the class. Inside, a_λ/2 is even, matching the forced
      Ш[1+i] ≅ Z/2.
