@@ -1,0 +1,443 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Balanced words minimize the trace for crossing pairs in $\mathrm{SL}_2(\R)$\\[4pt]
+\large Draft --- not yet reviewed by an expert}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A,B\in\mathrm{SL}_2(\R)$ be hyperbolic with crossing axes, i.e.\ Fricke invariant
+$\mu=\tr^2A+\tr^2B+\tr^2AB-\tr A\,\tr B\,\tr AB<4$. We prove that among all cyclic words in
+$A,B$ with $m$ letters $A$ and $n$ letters $B$, the Christoffel (balanced) word has the least
+trace. For $\mu<0$ this follows from hyperbolic geometry; the range $0\le\mu<4$, which contains
+cone tori and non-discrete representations, appears to be new. It is the minimizing counterpart
+of the Jørgensen--Smith theorem, which says that balanced words maximize the trace for
+co-parallel pairs.
+
+The proof has three steps. First, we write the trace exactly as a ferromagnetic Ising ring
+partition function at fixed magnetization. Second, a reflection bijection on ``cut
+configurations'' shows that every adjacent letter swap that improves balance in every window
+length lowers the trace. Third, a height-function argument shows such a swap always exists
+when $\gcd(m,n)=1$; the case $\gcd(m,n)>1$ follows by a spectral-radius limit.
+
+We also observe numerically that minimality over \emph{all} words in a homology class
+(inverses allowed) holds exactly for $\mu\le 2$, i.e.\ cone angle $\le\pi$. It fails for
+$2<\mu<4$, through an explicit commutator identity.
+\end{abstract}
+
+\section{Introduction}
+
+For a word $W=W_0W_1\cdots W_{N-1}$ over $\{A,B\}$ we write $\tr W$ for the trace of the
+product. The trace depends only on the cyclic class of $W$. Let $\mathcal W_{m,n}$ be the set
+of cyclic words with $m$ letters $A$ and $n$ letters $B$. The \emph{Christoffel word}
+$C_{m,n}\in\mathcal W_{m,n}$ is the cyclic word whose $t$-th letter is $A$ exactly when
+\[
+\Big\lfloor \tfrac{(t+1)m}{N}\Big\rfloor-\Big\lfloor\tfrac{tm}{N}\Big\rfloor=1,\qquad N=m+n .
+\]
+Up to rotation it is the unique cyclic word that is \emph{balanced}: any two windows of the
+same length differ by at most one in their number of $A$'s. If $d=\gcd(m,n)$ then
+$C_{m,n}=(C_{m/d,n/d})^d$.
+
+\begin{theorem}\label{thm:main}
+Let $A,B\in\mathrm{SL}_2(\R)$ with $\tr A,\tr B>2$ and
+$\mu=\tr^2A+\tr^2B+\tr^2AB-\tr A\tr B\tr AB<4$. Then for all $m,n\ge 0$ and all
+$W\in\mathcal W_{m,n}$,
+\[
+\tr W\ \ge\ \tr C_{m,n}.
+\]
+Equivalently, $\rho(W)\ge\rho(C_{m,n})$, where $\rho$ denotes the spectral radius.
+\end{theorem}
+
+We claim minimality only. For $\gcd(m,n)>1$ other minimizers may exist; compare the
+exceptional family in \cite{LPTV}.
+
+\paragraph{Context.}
+\begin{itemize}[leftmargin=*]
+\item The identity $\det(AB-BA)=2-\tr[A,B]=4-\mu$ shows that $\mu<4$ is the
+\emph{crossing} condition of \cite{Laskawiec}: the axes of $A$ and $B$ intersect.
+\item For \emph{co-parallel} pairs, Jørgensen and Smith \cite{JS} proved that balanced words
+\emph{maximize} the trace; see also \cite{Laskawiec}, and \cite{Gao} for an ``if and only if''
+version. For crossing pairs, the maximizers are $A$ or $B$ themselves \cite{Laskawiec,Gao}. The
+minimization problem for crossing pairs seems not to have been treated.
+\item For $\mu<0$, $\langle A,B\rangle$ is the holonomy of a hyperbolic one-holed torus. There
+Theorem~\ref{thm:main} follows from the fact that the simple closed geodesic is the shortest
+curve in its homology class \cite{McShaneRivin}.
+\item At $\mu=0$, Lagisquet, Pelantová, Tavenas and Vuillon \cite{LPTV} proved, for the Cohn
+pair, that Christoffel words minimize a matrix entry among linear words. Their proof also uses
+local $AB\leftrightarrow BA$ moves.
+\item The range $0\le\mu<4$ contains cone tori and many non-discrete representations; there
+the geometric argument is not available.
+\end{itemize}
+
+\paragraph{Method.} The proof is combinatorial:
+\begin{itemize}[leftmargin=*]
+\item \S\ref{sec:ising}: an exact Ising-ring formula for $\tr W$.
+\item \S\ref{sec:cut}: a decomposition of the domain-wall weights into uniform ``cut
+configurations''.
+\item \S\ref{sec:swap}: a reflection bijection (the swap lemma).
+\item \S\ref{sec:exist}: a height-function existence lemma.
+\item \S\ref{sec:gcd}: a limit argument for $\gcd(m,n)>1$.
+\item \S\ref{sec:geom}: geometric remarks, including a sharp threshold at cone angle $\pi$ for
+the all-words version.
+\end{itemize}
+
+\section{Normal form and the Ising formula}\label{sec:ising}
+
+\begin{lemma}[Normal form]\label{lem:normal}
+Under the hypotheses of Theorem~\ref{thm:main}, after a common conjugation in
+$\mathrm{GL}_2(\R)$,
+\[
+A=\begin{pmatrix}\lambda&0\\0&\lambda^{-1}\end{pmatrix},\qquad
+B=\begin{pmatrix}p&r\\ r&q\end{pmatrix},\qquad \lambda>1,\ r>0,\ p,q>0,\ pq-r^2=1 .
+\]
+\end{lemma}
+\begin{proof}
+Diagonalize $A=\mathrm{diag}(\lambda,\lambda^{-1})$ with $\lambda>1$, which is possible because
+$\tr A>2$. Write $B=\begin{pmatrix}p&b\\c&q\end{pmatrix}$. Then
+$AB-BA=(\lambda-\lambda^{-1})\begin{pmatrix}0&b\\-c&0\end{pmatrix}$, so
+$\det(AB-BA)=(\lambda-\lambda^{-1})^2bc$, and this equals $4-\mu>0$. Hence $bc>0$.
+
+Conjugating by $\mathrm{diag}(u,1)$ commutes with $A$ and replaces $(b,c)$ by $(ub,c/u)$. Take
+$u=\sqrt{c/b}$ to make the matrix symmetric, $b=c=r$. If needed, conjugate by
+$\mathrm{diag}(1,-1)$ to get $r>0$. Finally $pq=1+r^2>0$ and $p+q=\tr B>0$ force $p,q>0$.
+\end{proof}
+
+Every word containing $B$ is then an entrywise positive matrix of determinant 1. Every word has
+trace $\ge 2$, and $\tr W=\rho(W)+\rho(W)^{-1}$.
+
+Write a cyclic word in $\mathcal W_{m,n}$, $n\ge1$, as $W=\prod_{i\in\Z_n}A^{k_i}B$ with
+$k\in\Z_{\ge0}^n$ and $\sum k_i=m$: here $k_i$ is the length of the $A$-run preceding the $i$-th
+$B$. For $R\subseteq\Z_n$ let
+\begin{itemize}[leftmargin=*]
+\item $K_R=\sum_{i\in R}k_i$;
+\item $j(R)$ be the number of maximal cyclic intervals (\emph{arcs}) of $R$, with $j(\emptyset)=j(\Z_n)=0$.
+\end{itemize}
+
+\begin{proposition}[Ising formula]\label{prop:ising}
+In the normal form,
+\[
+\tr W=\lambda^{-m}q^n\sum_{R\subseteq\Z_n}\tau^{|R|}\,\theta^{\,j(R)}\,\rho^{K_R},\qquad
+\tau=\frac pq>0,\quad \theta=\frac{r^2}{pq}=\frac{r^2}{1+r^2}\in(0,1),\quad \rho=\lambda^2>1 .
+\]
+\end{proposition}
+\begin{proof}
+Expand the trace over index sequences $\sigma\in\{1,2\}^{\Z_n}$:
+\[
+\tr W=\sum_\sigma\prod_i (A^{k_i})_{\sigma_i\sigma_i}B_{\sigma_i\sigma_{i+1}} .
+\]
+Put $R=\{i:\sigma_i=1\}$. The diagonal factors give
+$\prod_i\lambda^{\pm k_i}=\lambda^{-m}\rho^{K_R}$.
+
+Along the cycle there are $|R|-j$ transitions $1\to1$, $n-|R|-j$ transitions $2\to2$, and $2j$
+transitions between $1$ and $2$. So the $B$-factors give
+\[
+p^{|R|-j}q^{\,n-|R|-j}r^{2j}=q^n(p/q)^{|R|}\big(r^2/pq\big)^j.
+\]
+The cases $R=\emptyset,\Z_n$ are consistent with $j=0$.
+\end{proof}
+
+The prefactor $\lambda^{-m}q^n$ depends only on $(m,n)$, and $\tau^{|R|}>0$. Hence
+Theorem~\ref{thm:main} follows if, for every $r\in\{1,\dots,n-1\}$,
+\begin{equation}\label{eq:Gtheta}
+Z_r(k):=\sum_{|R|=r}\theta^{\,j(R)}\rho^{K_R}\quad\text{is minimized at the Christoffel run vector.}
+\end{equation}
+The terms $r=0,n$ do not depend on $k$. Physically, $Z_r$ is the partition function of a
+ferromagnetic Ising ring at fixed magnetization: $\theta$ is the domain-wall fugacity and the
+site fields are $k_i\log\rho$.
+
+\section{Cut configurations}\label{sec:cut}
+
+Call the $n$ pairs $\{i,i+1\}$ of cyclically consecutive indices \emph{bonds}. The boundary
+$\partial R$ is the set of bonds joining $R$ to its complement, so $|\partial R|=2j(R)$.
+
+\begin{lemma}[Cut decomposition]\label{lem:cut}
+Let $x=\sqrt\theta/(1-\sqrt\theta)$, so that $x/(1+x)=\sqrt\theta$. For any function $\varphi$,
+\[
+(1+x)^n\sum_{|R|=r}\theta^{j(R)}\varphi(K_R)=\sum_{c=0}^n x^c H_c(\varphi),\qquad
+H_c(\varphi)=\sum_{\substack{(C,S):\ |C|=c,\ |S|=r\\ \partial S\subseteq C}}\varphi(K_S),
+\]
+where $C$ ranges over sets of bonds and $S\subseteq\Z_n$.
+\end{lemma}
+\begin{proof}
+$\sum_{C\supseteq\partial R}x^{|C|}=x^{2j}(1+x)^{n-2j}=(1+x)^n\theta^{j}$. Exchange the order of
+summation.
+\end{proof}
+
+So $H_c(\varphi)=\sum_{|R|=r}\binom{n-2j(R)}{c-2j(R)}\varphi(K_R)$: a uniform sum over pairs
+consisting of $c$ cuts and a union $S$ of the blocks they create.
+
+Every convex $\varphi$ on $\Z$, restricted to a bounded range, is an affine function plus a
+nonnegative combination of the functions $(\cdot-T)_+$ with $T\in\Z$. Hence \eqref{eq:Gtheta},
+and the same statement for every convex $\varphi$, follows from:
+\begin{itemize}[leftmargin=*]
+\item $H_c(\varphi)$ does not increase for $\varphi=(\cdot-T)_+$;
+\item $H_c(\varphi)$ is unchanged for affine $\varphi$.
+\end{itemize}
+
+\section{The swap lemma}\label{sec:swap}
+
+\begin{lemma}[Swap lemma]\label{lem:swap}
+Let $n\ge2$, $i\in\Z_n$, and $k'=k-e_i+e_{i+1}$, i.e.\ one $A$ moves from run $i$ to run $i+1$.
+Put
+\[
+D_s=\sum_{t=0}^{s-1}(k_{i-t}-k_{i+1+t})\qquad (1\le s\le n-1).
+\]
+If $D_s\ge1$ for all $1\le s\le n-1$, then for every $c$, every $r$ and every convex
+$\varphi$, $H_c(\varphi)(k')\le H_c(\varphi)(k)$. Consequently $Z_r(k')\le Z_r(k)$ for all
+$r$, and $\tr W'\le\tr W$.
+\end{lemma}
+
+\begin{proof}
+\emph{Coordinates.} Use $t=i-(\text{index})\bmod n$, so $t=0$ is run $i$ (which loses a unit) and
+$t=n-1$ is run $i+1$ (which gains one). Let $\ell_t=k_{i-t}$ and $d_t=\ell_t-\ell_{n-1-t}$;
+then $D_s=\sum_{t<s}d_t$. The reflection $\sigma(t)=n-1-t$ maps positions to positions and
+bonds to bonds; the bond $b^*=\{n-1,0\}$ is fixed by $\sigma$.
+
+\emph{Reduction.} A configuration $(C,S)$ changes value only if $S$ contains exactly one of
+$0$ and $n-1$; then $b^*\in\partial S\subseteq C$. Let
+\begin{itemize}[leftmargin=*]
+\item $\mathcal L$ be the configurations with $0\in S\not\ni n-1$, whose value $x=K_S$ drops by 1;
+\item $\mathcal R$ be those with $n-1\in S\not\ni0$, whose value rises by 1.
+\end{itemize}
+Since $\sigma$ is a bijection $\mathcal L\leftrightarrow\mathcal R$ preserving $|C|$ and $|S|$,
+affine $\varphi$ are unchanged. For $\varphi=(\cdot-T)_+$ the change equals
+$\#\{\mathcal R:x\ge T\}-\#\{\mathcal L:x\ge T+1\}$. So it suffices to construct an injection
+$\Phi:\mathcal R\to\mathcal L$ with $x(\Phi(C,S))\ge x(C,S)+1$.
+
+\emph{The map.} Call $t$ and $\sigma(t)$ \emph{partners}. For $(C,S)\in\mathcal R$, let $m$ be
+the least $t\ge1$ such that either
+\begin{enumerate}[label=(\roman*)]
+\item $t$ and $\sigma(t)$ are both in $S$ or both outside $S$ (automatic if $t=\sigma(t)$), or
+\item the bond $\{t-1,t\}$ and its mirror $\{\sigma(t),\sigma(t)+1\}$ both lie in $C$.
+\end{enumerate}
+If no $t<n/2$ qualifies ($n$ even), set $m=n/2$. Let $O=[0,m)\cup[n-m,n)$. Define $\Phi(C,S)=(C'',S'')$
+by applying $\sigma$ to $S\cap O$ and to every bond of $C$ that has an endpoint in $O$, and
+leaving everything in the middle unchanged.
+
+\emph{(a) Constant orientation.} For $t<m$ the pair $\{t,\sigma(t)\}$ meets $S$ in exactly one
+point, and that point is $\sigma(t)$. At $t=0$ this is the definition of $\mathcal R$. If the
+orientation switched between $t-1$ and $t$, then both $\{t-1,t\}$ and its mirror would be
+boundary bonds of $S$, hence in $C$, contradicting the minimality of $m$.
+
+\emph{(b) Validity.} We need $\partial S''\subseteq C''$. Inside $O$, $S$ and $C$ are reflected
+together. At the border bond $\{m-1,m\}$ and its mirror:
+\begin{itemize}[leftmargin=*]
+\item In case (ii) both bonds are in $C$, and they are swapped, so both remain in $C''$.
+\item In case (i), by (a), $\sigma(m-1)\in S$ and $m-1\notin S$. Then $S''$ has a boundary at
+$\{m-1,m\}$ iff $m\notin S$, iff $\sigma(m)\notin S$, iff $S$ has a boundary at the mirror bond.
+That bond is then in $C$, and its image $\{m-1,m\}$ is in $C''$. The other side is symmetric.
+\item If $m=n/2$ with $n$ even, the middle bond is fixed by $\sigma$ and the claim is immediate.
+\end{itemize}
+
+\emph{(c) Involution.} Conditions (i) and (ii) are invariant under $\Phi$: partner pairs keep
+their status, and the two bonds in (ii) are swapped. Hence $m$ is unchanged and $\Phi^2=\mathrm{id}$.
+By (a), $0\in S''$ and $n-1\notin S''$, so $\Phi(\mathcal R)\subseteq\mathcal L$. Also
+$|S''|=|S|$ and $|C''|=|C|$.
+
+\emph{(d) Gain.} $S''=(S\setminus\{\sigma(t):t<m\})\cup\{t:t<m\}$, so
+$x(S'')-x(S)=\sum_{t<m}(\ell_t-\ell_{n-1-t})=D_m\ge1$, since $1\le m\le n-1$.
+\end{proof}
+
+\begin{remark}
+The hypothesis is sharp in our experiments: every adjacent move violating $D_s\ge1$ for some
+$s$ increased some $H_c$. By Lemma~\ref{lem:word}, $D_s\ge1$ for all $s$ is equivalent to the
+swap being a \emph{window-majorization} move (see \S\ref{sec:exist}).
+\end{remark}
+
+\section{Existence of balancing swaps}\label{sec:exist}
+
+View $W$ as a cyclic word $W_0\cdots W_{N-1}$. For a bond $(x-1,x)$ with $W_{x-1}=A$ and
+$W_x=B$, the swap $AB\to BA$ moves the last $A$ of some run $i$ into run $i+1$. Here $W_x$ is
+the $(i+1)$-st $B$. For $1\le \ell\le N-1$ let
+\[
+P_x(\ell)=\#_A W[x-\ell,x-1]-\#_A W[x,x+\ell-1],
+\]
+the number of $A$'s in the window of length $\ell$ ending at the $A$, minus the number in the
+window of length $\ell$ starting at the $B$. The swap changes only these two windows, so it does
+not spread any window-count multiset iff $P_x(\ell)\ge1$ for all $\ell$.
+
+\begin{lemma}\label{lem:word}
+If $P_x(\ell)\ge1$ for all $1\le\ell\le N-1$, then $D_s\ge1$ for all $1\le s\le n-1$.
+\end{lemma}
+\begin{proof}
+Let $K^{+}=\sum_{t=1}^{s}k_{i+t}$. The window starting at $x$ that contains exactly the $s$ runs
+$B A^{k_{i+1}}\cdots BA^{k_{i+s}}$ has length $\ell=s+K^+\le N-1$. By hypothesis, the window of
+length $\ell$ ending at $x-1$ contains at least $K^++1$ letters $A$, hence at most $s-1$ letters $B$.
+Reading leftwards from $x-1$, it therefore lies inside $A^{k_{i-s+1}}B\cdots BA^{k_i}$. So
+$\sum_{t<s}k_{i-t}\ge K^++1$, i.e.\ $D_s\ge1$.
+\end{proof}
+
+Let $\alpha=m/N$ and define the height $h(t)=\#_A W[0,t-1]-t\alpha$, which is $N$-periodic. Then
+\[
+P_x(\ell)=2h(x)-h(x-\ell)-h(x+\ell)\in\Z .
+\]
+
+\begin{lemma}[Existence]\label{lem:exist}
+Let $\gcd(m,N)=1$. If $\max h-\min h\ge1$, then at $x=\arg\max h$ we have $W_{x-1}=A$,
+$W_x=B$, $P_x(\ell)\ge1$ for all $\ell$, and $P_x(\ell)\ge2$ for some $\ell$.
+\end{lemma}
+\begin{proof}
+Since $\gcd(m,N)=1$, the values $t\alpha$ are distinct mod 1, so $h$ is injective on $\Z_N$.
+At the strict maximum $x$, $h$ rises into $x$ and falls after it, so $W_{x-1}=A$ and $W_x=B$.
+
+For each $\ell\not\equiv0$, $P_x(\ell)=(h(x)-h(x-\ell))+(h(x)-h(x+\ell))>0$, and $P_x(\ell)$ is
+an integer, so $P_x(\ell)\ge1$.
+
+Let $y=\arg\min h$ and $\ell\equiv y-x$. Then $h(x)-h(y)\ge1$, and it is not an integer because
+$x\ne y$, so $h(x)-h(y)>1$. Hence $P_x(\ell)>1$, i.e.\ $P_x(\ell)\ge2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $\gcd(m,n)=1$]
+The cases $m=0$ or $n=0$ are trivial, so assume both are positive; then $\gcd(m,N)=\gcd(m,n)=1$.
+Let $\Psi(W)=\sum_{\ell=1}^{N-1}\sum_{s}(\#_AW[s,s+\ell-1])^2$.
+
+While $\max h-\min h\ge1$, apply the swap of Lemma~\ref{lem:exist}. By Lemmas~\ref{lem:word}
+and~\ref{lem:swap} the trace does not increase. The window of length $\ell$ with
+$P_x(\ell)\ge2$ strictly contracts, so $\Psi$ strictly decreases and the process terminates.
+
+When $\max h-\min h<1$, choose $\gamma$ with $h(t)\in(\gamma-1,\gamma]$ for all $t$. Then
+$\#_AW[0,t-1]=\lfloor t\alpha+\gamma\rfloor$ for all $t$, so $W$ is a mechanical word of slope
+$\alpha$, i.e.\ a rotation of $C_{m,n}$.
+\end{proof}
+
+\section{The case \texorpdfstring{$\gcd(m,n)>1$}{gcd(m,n)>1}}\label{sec:gcd}
+
+Here local moves alone do not suffice. There are words with $\gcd>1$ (e.g.\
+$(AABB)^3ABAB$) from which no single transfer improves balance in every window length. We
+argue through spectral radii instead.
+
+Let $d=\gcd(m,n)\ge2$, $m=dm'$, $n=dn'$, $P'=m'+n'$, $C'=C_{m',n'}$, so $C_{m,n}=C'^d$. Let
+$W\in\mathcal W_{m,n}$ and let $L$ be a positive multiple of $n$.
+
+\emph{Step 1.} $\gcd(Lm+1,Ln)=1$: a prime dividing $Ln$ but not $L$ would have to divide $n$,
+and every prime factor of $n$ divides $L$. By the coprime case,
+$\tr(W^LA)\ge\tr C_L$, where $C_L:=C_{Lm+1,Ln}$.
+
+\emph{Step 2.} $\tr(W^LA)\le\kappa_W\,\rho(W)^L$.
+
+\emph{Step 3 (structure of $C_L$).} Write $C_L$ as the mechanical word of slope
+$\beta=(Lm+1)/N_L$, $N_L=L(m+n)+1$, and let $g(t)$ be the number of $A$'s in $[t,t+P')$.
+\begin{itemize}[leftmargin=*]
+\item Since $P'\beta=m'+\varepsilon$ with $0<\varepsilon<1$, we have $g\in\{m',m'+1\}$, and
+$g(t)=m'+1$ exactly for the $t$ with $\{t\beta+\gamma\}\in[1-\varepsilon,1)$.
+\item As $\gcd(Lm+1,N_L)=1$, there are exactly
+$\varepsilon N_L=P'(Lm+1)-m'(L(m+n)+1)=P'-m'=n'$ such $t$.
+\item The letter at $t+P'$ differs from the letter at $t$ iff $g(t+1)\ne g(t)$. This happens at
+no more than $2n'$ positions.
+\item So $C_L$ is a concatenation of at most $2n'$ segments, each a power $X_j^{K_j}$ of a block of
+length $P'$ followed by a remainder of length $<P'$.
+\item A segment containing $X_j^2$ is a factor of a balanced word. Then $X_j$ is a cyclically
+balanced word with counts $(m',n')$, hence a rotation of $C'$.
+\item Finally $\sum_jK_j\ge N_L/P'-O(n')=Ld-O(1)$.
+\end{itemize}
+
+\emph{Step 4.} Every rotation $X$ of $C'$ is an entrywise positive matrix with
+$\rho(X)=\rho(C')$. Choose $K_0$ so that $X^K\ge\tfrac12\rho(C')^K\Pi_X$ entrywise for all such
+$X$ and all $K\ge K_0$, where $\Pi_X$ is the (positive) Perron projector.
+
+All remaining factors form a bounded number of products from a finite set of nonnegative
+invertible matrices. These are short blocks, remainders, and pure powers $A^k$, which are
+positive diagonal. For such a factor $Z$ and positive vectors $u,v$, $v^{\!\top}Zu>0$, and this
+is bounded below uniformly in $L$. Hence $\tr C_L\ge\kappa'\rho(C')^{\,Ld-O(1)}$.
+
+\emph{Step 5.} Steps 1--4 give
+\[
+\log\rho(W)\ \ge\ \limsup_L\tfrac1L\log\tr C_L\ \ge\ d\log\rho(C')=\log\rho(C_{m,n}).
+\]
+Since $\tr=\rho+\rho^{-1}$ is increasing for $\rho\ge1$, $\tr W\ge\tr C_{m,n}$. \qed
+
+\section{Geometric remarks and open problems}\label{sec:geom}
+
+\paragraph{Positive words versus all curves.} Theorem~\ref{thm:main} concerns the positive
+semigroup generated by $A$ and $B$. A length statement in a homology class would compare
+$C_{m,n}$ with \emph{all} cyclically reduced words with exponent sums $(m,n)$. We tested this
+for all such words of length $\le9$ at random crossing pairs with prescribed $\mu$:
+\begin{itemize}[leftmargin=*]
+\item for $\mu\in\{-1,\dots,1.99,2\}$ there were no violations in $1.4\times10^5$ comparisons per value;
+\item violations appear at $\mu=2.01$ and persist throughout $(2,4)$.
+\end{itemize}
+The threshold has a clean explanation. Let $K=A^{-1}B^{-1}AB$, with $\tr K=\mu-2$. A direct
+computation gives
+\[
+\tr(K\cdot AB)=(\mu-3)\,\tr(AB),
+\]
+and likewise for $AAB$ and $ABB$. Hence $|\tr(K\,C)|<\tr C$ exactly when $2<\mu<4$. In terms of
+the cone angle $\vartheta$ of the one-holed torus, with $\tr[A,B]=-2\cos(\vartheta/2)$, the
+threshold $\mu=2$ is $\vartheta=\pi$. That is also the angle at which the cone-surface McShane
+identity of \cite{TWZ} requires its hypothesis.
+
+\begin{conjecture}
+For crossing pairs with $\mu\le2$, $C_{m,n}$ minimizes $|\tr|$ over all cyclically reduced words
+with exponent sums $(m,n)$.
+\end{conjecture}
+
+\paragraph{Spectral radius and ergodic optimization.} Theorem~\ref{thm:main} says that, for
+crossing pairs and a fixed frequency, the balanced periodic product minimizes the spectral
+radius among positive periodic products. This complements \cite{Laskawiec,Gao}, where the
+spectrum-\emph{maximizing} products of crossing pairs are shown to be $A$ or $B$. We expect, via
+continuity of Lyapunov exponents for positive cocycles and density of periodic measures, that
+at each frequency the Lyapunov-minimizing invariant measure is Sturmian. We have not written
+this out.
+
+\paragraph{Window majorization.} Say $W'\preceq W$ if, for every $\ell$, the multiset of
+$A$-counts of length-$\ell$ windows of $W'$ is majorized by that of $W$.
+\begin{itemize}[leftmargin=*]
+\item Lemmas~\ref{lem:swap} and~\ref{lem:word} show that the trace is monotone along adjacent
+swaps that are $\preceq$-moves.
+\item Numerically, for all pairs of words with $N\le 10$, $W'\preceq W$ is \emph{equivalent} to
+$Z_r(\cdot)$ decreasing in convex order for every $r$ and $\theta$.
+\end{itemize}
+
+\begin{conjecture}
+$W'\preceq W$ implies $\tr W'\le\tr W$ for every crossing pair.
+\end{conjecture}
+
+\paragraph{Higher dimension.} For $3\times3$ symmetric positive definite pairs the analogue of
+Theorem~\ref{thm:main} is false (exact rational counterexamples exist). Random tests suggest it
+holds when $A$ is positive diagonal and $B$ is totally positive and symmetric, which is the
+natural Potts or total-positivity analogue of the Ising formula.
+
+\paragraph{Verification.} Every lemma above was also checked mechanically: the Ising formula in
+exact arithmetic; the bijection $\Phi$ exhaustively for $n\le10$; the swap lemma's conclusion by
+brute force (812{,}868 checks); the existence lemma for all coprime necklaces with $N\le24$; the
+structure of $C_L$; and the final inequality in 80--90 digit arithmetic over $\sim3\times10^5$
+comparisons with extreme parameters. Two independent adversarial readings found only
+presentational gaps, which are fixed here. The argument has not yet been reviewed by a specialist.
+
+\begin{thebibliography}{9}
+\bibitem{JS} T.~Jørgensen, K.~Smith, On certain semigroups of hyperbolic isometries,
+\emph{Duke Math.\ J.} 61 (1990) 1--10.
+\bibitem{Laskawiec} P.~Laskawiec, Partial classification of spectrum maximizing products for
+pairs of $2\times2$ matrices, \emph{Linear Algebra Appl.} (2025); arXiv:2406.16680.
+\bibitem{Gao} R.~Gao, Lyapunov maximizing measures for balanced pairs of matrices,
+arXiv:2512.07340 (2025).
+\bibitem{LPTV} A.~Lagisquet, E.~Pelantová, S.~Tavenas, L.~Vuillon, On the Markov numbers: fixed
+numerator, denominator, and sum conjectures, \emph{Adv.\ Appl.\ Math.} (2021); arXiv:2010.10335.
+\bibitem{McShaneRivin} G.~McShane, I.~Rivin, Simple curves on hyperbolic tori, \emph{C.~R.\ Acad.\
+Sci.\ Paris} 320 (1995) 1523--1528; A norm on homology of surfaces and counting simple
+geodesics, \emph{IMRN} (1995) 61--69.
+\bibitem{TWZ} S.~P.~Tan, Y.~L.~Wong, Y.~Zhang, Generalizations of McShane's identity to
+hyperbolic cone-surfaces, \emph{J.\ Differential Geom.} 72 (2006) 73--112.
+\end{thebibliography}
+
+\end{document}
