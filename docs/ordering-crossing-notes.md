@@ -12,6 +12,7 @@ What is covered where:
   Stage 0 #5 T3.
 - **Update (cont. 14): the crossing case μ < 4 is now proved for coprime letter counts** (swap lemma +
   existence lemma, see the last section). The case gcd(m, n) > 1 with non-periodic words is still open.
+- **Update (cont. 15): gcd > 1 is also proved** via a limit argument — the crossing theorem now holds for all letter counts.
 
 ## Two facts established tonight (exploratory, `poc/ordering/`)
 **1. Swap identity (algebraic, exact).**
@@ -902,3 +903,68 @@ resummation were verified symbolically and with exact rationals in earlier sessi
   move for every gcd>1 primitive unbalanced word, N ≤ 20 (≈ 42,000 words, 0 exceptions).
   Needed: a multi-swap version of the swap lemma — the reflection bijection with several
   centres (the maxima, all at equal height). Not done.
+
+## Session 2026-12-10 (cont. 15): gcd > 1 by a limit argument — THEOREM for all counts
+
+The multi-centre reflection route was not pursued: maximum sets of stuck words are irregular
+(e.g. {0, 8, 12} ⊂ Z₁₆; `mx.py`), and reflections about different maxima do not commute.
+Instead, the gcd > 1 case is derived from the coprime theorem.
+
+**Setting.** A, B ∈ SL₂(R), tr > 2, crossing (μ < 4). Normal form (cont. 5): A = diag(λ, λ⁻¹),
+B = [[p, r],[r, q]] with r > 0 (4 − μ = (λ−λ⁻¹)² r² > 0, so r ≠ 0; conjugate by diag(1,−1)
+if needed). Every word containing both letters is then a positive matrix of det 1 with
+trace > 2 (a, d > 0, ad = 1 + bc > 1 ⇒ a + d > 2), so tr = ρ + ρ⁻¹ with ρ = spectral radius > 1.
+
+Let W have counts (m, n), d = gcd(m, n), m = dm′, n = dn′, P′ = m′ + n′, C′ = C_{m′,n′},
+C = C_{m,n} = C′^d (as cyclic words).
+
+**Step 1 (coprime counts).** For L ∈ nZ_{>0}, gcd(Lm+1, Ln) = 1: a prime dividing Ln and Lm+1
+cannot divide L, so it divides n — but then it divides L. Hence, by the coprime theorem,
+tr(W^L A) ≥ tr C_L, where C_L = C_{Lm+1, Ln}.
+
+**Step 2 (left side).** W is a positive SL₂ matrix with distinct eigenvalues, so
+tr(W^L A) ≤ κ_W ρ(W)^L. Thus limsup (1/L) log tr(W^L A) ≤ log ρ(W).
+
+**Step 3 (structure lemma for C_L; proved).** Write C_L as the mechanical word
+s_t = ⌊(t+1)β + c⌋ − ⌊tβ + c⌋ with β = (Lm+1)/N_L, N_L = L(m+n)+1. Let g(t) be the number of
+A's in the window [t, t+P′). Since P′β = m′ + ε with 0 < ε < 1, g ∈ {m′, m′+1}, and
+g(t) = m′+1 iff frac(tβ + c) ∈ [1 − ε, 1). As tβ runs over all multiples of 1/N_L, the number
+of such t is ε N_L = P′(Lm+1) − m′(L(m+n)+1) = P′ − m′ = **n′**, independent of L. Since
+s_{t+P′} − s_t = g(t+1) − g(t), the word is P′-periodic except at ≤ 2n′ positions. So C_L
+splits into ≤ 2n′ segments, each a power X_j^{K_j} of a length-P′ block followed by a short
+remainder Y_j (|Y_j| < P′). A long segment's block is a cyclic word with m′ A's whose powers
+are balanced, hence a rotation of C′. Also Σ_j K_j = N_L/P′ − O(n′) = Ld + O(1).
+(Checked: the count is exactly 2n′ for every (m,n), L tested; `gcd_lim.py`.)
+
+**Step 4 (right side).** Each X_j is a positive matrix conjugate to C′ (same ρ′ = ρ(C′)), so
+X^K ≥ κ ρ′^K Π_X entrywise for all K ≥ 1, with Π_X the positive Perron projector and κ > 0.
+There are finitely many possible X_j and Y_j, and a bounded number of segments, so
+tr C_L ≥ κ′ ρ′^{Σ K_j}. Hence liminf (1/L) log tr C_L ≥ d log ρ′ = log ρ(C).
+
+**Step 5.** From steps 1–4: log ρ(W) ≥ log ρ(C), and tr = ρ + ρ⁻¹ is increasing on ρ > 1.
+So **tr W ≥ tr C**. ∎
+
+Numerical sanity (`gcd_lim.py`, W = 0011001100110101, three random crossing pairs, 60
+digits): (1/L) log tr(W^L A) and (1/L) log tr C_L converge to log ρ(W) and log ρ(C), with
+log ρ(W) > log ρ(C) throughout (e.g. 8.3465 vs 7.9552).
+
+### THEOREM (crossing case, all letter counts) — proved
+For A, B ∈ SL₂(R) with tr A, tr B > 2 and μ = tr²A + tr²B + tr²AB − trA·trB·trAB < 4,
+and any letter counts (m, n), the Christoffel word minimizes tr W over all cyclic words with
+m A's and n B's.
+
+Ingredients:
+- Coprime counts: cont. 14 (normal form, resummation, cut decomposition, swap lemma,
+  existence lemma).
+- gcd > 1: this section.
+
+The stronger statements are proved for coprime counts only (for gcd > 1, only the trace
+inequality is proved here):
+- the q^j-weighted K_R laws are convex-order minimal at C;
+- tr is monotone along chains of adjacent WM swaps.
+
+**Status / caveats.** This closes the cone-torus range 0 ≤ μ < 4 left open at the top of
+these notes (μ < 0 was already covered; it is also covered by this proof). Everything rests on
+this session's own arguments plus mechanical checks; no external review yet. The weakest links
+to re-read are the cut-decomposition bookkeeping (Lemma 2) and the border cases of the
+reflection bijection (both checked mechanically: `wm_bij.py`, `wm_Hc.py`).
