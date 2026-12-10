@@ -70,3 +70,25 @@ What remains true and usable:
   - if μ > 4, interleave evenly to *maximize* blocking.
   - Layered optical and acoustic stacks are always in the second case.
 - The rule is useful near band edges and negligible deep in the stopband.
+
+## Update: literature verified from the paper's text (HTML rendering of arXiv 2406.16680v2)
+**Confirmed.** Theorem 9.7 is attributed to Jørgensen–Smith, "On certain semigroups of hyperbolic isometries",
+*Duke Math. J.* 61 (1990) 1–10:
+- "If (A,B) is co-parallel, then for any pair of positive integers a and b, the products that maximize the
+  spectral radius in W(a,b) are cyclic permutations of the prefix…", i.e. the Christoffel word.
+- The original was for SL₂(R) with tr A, tr B > 2, maximizing the trace.
+
+**Confirmed.** Theorem 4.1: crossing ⇔ det(AB − BA) > 0. Theorem 2.2: det(AB − BA) = 2 − tr[A,B] (for
+SL₂), i.e. 4 − μ.
+
+**Not stated in that paper: any fixed-composition result for crossing pairs.** For crossing pairs it only says
+that spectrum-maximizing products are A or B alone (Theorem 1.10(a)).
+
+**So the novelty assessment is refined.**
+- Our maximization half (μ > 4) is Jørgensen–Smith 1990.
+- Our **minimization half for all crossing pairs (μ < 4)** is not in this paper.
+  - For μ < 0 it follows from known hyperbolic geometry (stable norm).
+  - For 0 ≤ μ < 4 (cone tori) we have numerical evidence only. See `docs/ordering-crossing-notes.md`: 0
+    exceptions, plus a "no spurious local minima under swaps" property.
+- A proof of the crossing-case minimization would be a small but genuine theorem, and the natural companion to
+  Jørgensen–Smith. I have not checked Jørgensen–Smith's own paper for it.
