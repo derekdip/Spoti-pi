@@ -719,3 +719,41 @@ For an adjacent swap only R separating the two swapped indices change (K moves b
 locality, plus a count of where the second arc can sit (≈ ⌊n/2⌋ − 1 positions), is the
 suggested proof route. Its scope is adjacent WM swaps; general WM pairs and the path
 existence (periodic words) would still be needed for the theorem by this route.
+
+## Session 2026-12-10 (cont. 12): WM = one-arc order; path form of adjacent swaps
+
+**Proposition A (proved; checked 1,740/1,740, `wm_path.py`).** W′ ≤_wm W ⟺ for every r the
+one-arc multiset {k_s + … + k_{s+r−1}} of W′ is convex-order below that of W.
+Proof: by Lemma 1, the one-arc tail functional at (r, T) is Σ_w ψ_r(#B(w)) over windows of
+length r+T, with ψ_r(b) = (r − b)_+. For a fixed length ℓ, every T ≥ 0 with r ≤ ℓ is
+reachable. On the attainable b-range, {(r − b)_+ : 1 ≤ r ≤ n−1} together with affine functions
+spans the convex functions, and window sums of affine functions are word-independent. ∎
+
+So the theorem is now: **the q → 0 (one-arc) order implies the q-weighted order for every
+q ∈ (0,1]**, applied to (C, W). The C-minimality of the one-arc order is trivial.
+
+**Proposition B (proved; checked 16,075/16,075).** The adjacent transfer k_i → k_i − 1,
+k_{i+1} → k_{i+1} + 1 (one A moved past B_{i+1}) is a WM move ⟺ the path D_r = Σ_{t<r} d_t,
+d_t = k_{i−t} − k_{i+1+t}, satisfies D_r ≥ 1 for 1 ≤ r ≤ n−1.
+Proof: by A, only the two windows ending at i and starting at i+1 change, and their pair is
+contracting iff D_r ≥ 1. Note d_{n−1−t} = −d_t, so D_{n−r} = D_r and D_n = 0: a strictly
+positive symmetric excursion.
+
+**Reflection pairing (proved).** σ: p ↦ 2i+1−p swaps i ↔ i+1 and preserves arcs. Every R ∋ i ∌ i+1
+pairs with σR, both have equal weight q^{j}, and the move sends (x, y) = (K_R, K_{σR}) →
+(x−1, y+1) with x − y = δ(R) = Σ_{t∈S} d_t (S = R in left coordinates t = i − p), i.e. a sum
+of increments of D over the arcs of S. Tail test: for every T,
+
+  Σ_{bad: δ≤0, x ≤ T ≤ y} q^{j} ≤ Σ_{good: δ≥2, y < T < x} q^{j}.
+
+Single arcs are always good (D_r ≥ 1); multi-arc S can be bad when D rises over S's later
+arcs, e.g. two arcs: δ = D_a + D_g − D_{g+c}.
+
+**Fail as written (`wm_abel.py`).** Cumulative "≤ J arcs, uniform" monotonicity for adjacent
+WM swaps fails 148/4,515 at J = 2 (21 at J=3, 1 at J=4), so an Abel/fewer-arcs pairing cannot
+work. The cut-count weights binom(n−2j, c−2j) (H_c, 0 failures) are essential, not just
+q^j decay.
+
+**Next target.** Prove H_c for adjacent WM swaps in the path form: bad multi-arc pairs at
+level T are covered by good pairs with multiplicities binom(n−2j, c−2j), using only
+"D positive symmetric excursion".
