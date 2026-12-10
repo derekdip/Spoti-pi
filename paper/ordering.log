@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.10)  10 DEC 2026 22:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.10)  10 DEC 2026 23:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -413,13 +413,13 @@ mr/m/n/10.95 ) = [](\OML/cmm/m/it/10.95 A[]BA[]B\OT1/cmr/m/n/10.95 ) = [][] \OM
 L/cmm/m/it/10.95 e[]B[]$\OT1/cmr/m/n/10.95 .
  []
 
-[24]
-Underfull \hbox (badness 1237) in paragraph at lines 1470--1472
+[24] [25]
+Underfull \hbox (badness 1237) in paragraph at lines 1481--1483
 []\OT1/cmr/m/n/10.95 S. Fu-ruichi, K. Kuriyama, K. Yanagi, Trace in-equal-i-tie
 s for prod-ucts of ma-tri-ces,
  []
 
-[25] [26] (./ordering.aux)
+[26] [27] (./ordering.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -428,8 +428,8 @@ Package rerunfilecheck Info: File `ordering.out' has not changed.
 (rerunfilecheck)             Checksum: 85C732458777207E6B6B13B5EC97E3D6;2235.
  ) 
 Here is how much of TeX's memory you used:
- 9908 strings out of 476182
- 149673 string characters out of 5795594
+ 9909 strings out of 476182
+ 149680 string characters out of 5795594
  1942975 words of memory out of 5000000
  31695 multiletter control sequences out of 15000+600000
  572702 words of font info for 92 fonts, out of 8000000 for 9000
@@ -459,10 +459,10 @@ ts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
 msy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.p
 fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on ordering.pdf (26 pages, 451672 bytes).
+Output written on ordering.pdf (27 pages, 453638 bytes).
 PDF statistics:
- 545 PDF objects out of 1000 (max. 8388607)
- 460 compressed objects within 5 object streams
- 118 named destinations out of 1000 (max. 500000)
+ 549 PDF objects out of 1000 (max. 8388607)
+ 463 compressed objects within 5 object streams
+ 119 named destinations out of 1000 (max. 500000)
  89 words of extra memory for PDF output out of 10000 (max. 10000000)
 

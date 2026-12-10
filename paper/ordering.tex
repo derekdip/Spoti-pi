@@ -1443,8 +1443,19 @@ The smallest unexplained case is three isolated $A$'s:
 $\tr(AB^{l_1}AB^{l_2}AB^{l_3})\ge\tr$ at the balanced vector. It holds in class~(a) with no violation among
 $1.3\times10^6$ ill-conditioned comparisons. It fails for general positive definite pairs ($48$ violations, consistent with
 Hillar--Johnson). It is not Schur-convexity: transfers across a run of length $0$, where $A^2$ appears, can increase the trace.
-Numerically, $t\mapsto\tr(AB^tAB^{s-t}AB^c)$ is convex on $[0,s]$ for $c\ge1$ but not for $c=0$
-(\texttt{poc/ordering/dim3/jrp\_lp.py}, \texttt{dual.py}, \texttt{crp.py}, \texttt{dpos2.py}, \texttt{refine.py}, \texttt{m3hard.py}, \texttt{m3rh.py}).
+Writing $X_t=A^{1/2}B^tA^{1/2}$ gives $\tr(AB^{a}AB^{b}AB^{c})=\tr(X_aX_bX_c)$, a fully symmetric
+function of $(a,b,c)$. The three-$A$ case in class~(a) \emph{reduces} to the following weak transfer inequality:
+\[
+\tr(X_cX_pX_{s-p})\ \ge\ \tr(X_cX_{\lfloor s/2\rfloor}X_{\lceil s/2\rceil})\qquad(0\le p\le c\le s-p,\ c\ge1).
+\]
+The reduction goes as follows. Repeatedly fix the middle coordinate and replace the largest and smallest coordinates
+by their balanced split. The middle coordinate is $\ge1$ unless the word is $A^3B^n$. For that word one valid $A$-run Jensen step gives
+$\tr(A^2BAB^{n-1})\le\tr(A^3B^n)$, and $A^2BAB^{n-1}$ has middle coordinate $1$. The weak inequality has no violation
+among $2.8\times10^5$ class-(a) pairs ($d=3,4$, $c\le6$, $s\le12$, candidates rechecked in $60$-digit arithmetic). It fails for general positive definite pairs:
+$55$ confirmed violations, mostly at $(c,p,s)=(1,0,4)$. The stronger statement, discrete convexity of $p\mapsto\tr(X_cX_pX_{s-p})$,
+is \emph{false} in class~(a): $38$ cases are confirmed in $60$ digits, all at the centre of lines with $c=1$ and $s\ge8$.
+Numerically, $t\mapsto\tr(AB^tAB^{s-t}AB^c)$ is convex on $[0,s]$ for $c\ge1$ and small $s$ but not for $c=0$
+(\texttt{poc/ordering/dim3/jrp\_lp.py}, \texttt{dual.py}, \texttt{crp.py}, \texttt{dpos2.py}, \texttt{refine.py}, \texttt{m3hard.py}, \texttt{m3rh.py}, \texttt{sub\_mid.py}, \texttt{sub\_mp.py}).
 
 \paragraph{Verification.} Every lemma above was also checked mechanically: the Ising formula in
 exact arithmetic; the bijection $\Phi$ exhaustively for $n\le10$; the swap lemma's conclusion by

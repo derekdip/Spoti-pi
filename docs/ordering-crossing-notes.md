@@ -1602,3 +1602,20 @@ Request: find an all-N pattern of Jensen + reflection-positivity (RP) steps. Sta
 - **Sub-lemma candidate (class a):** for integer c ≥ 1, t ↦ tr(A B^t A B^{s−t} A B^c) is convex on [0,s].
   - Together with the separate A²-word comparisons, this would give the three-A case.
   - The mechanism is open. It is not three-lines interpolation: |F(l+iy)| ≤ F(l) fails 36/3000 for general PD.
+
+### Three-A case in class a: reduction to a weak transfer inequality
+
+- **Notation.** With X_t = A^{1/2} B^t A^{1/2}, F(a,b,c) = tr(A B^a A B^b A B^c) = tr(X_a X_b X_c). This is fully S₃-symmetric.
+- **H is signed.** H_c = (M D^c M)∘M in B's eigenbasis has negative entries in 15–20% of class-a pairs (`hpos.py`), so the direct Cauchy–Schwarz proof fails.
+- **Discrete log-convexity** F(c,u+1,v+1)² ≤ F(c,u+2,v)·F(c,u,v+2):
+  - small range (c ≤ 3, s ≤ 7): 0 violations for c ≥ 1 in class a, 275 for c = 0 (`hpos.py`). At scale: 0 / 526,650 class-a pairs, versus 83 / 73,239 general-PD pairs (`sub_big.py`).
+  - indefinite entrywise-positive B: fails about 29% (`sublemma_hyp.py`).
+  - **Larger range (c ≤ 6, s ≤ 12): FALSE in class a.** There are 38 + 61 float candidates (`sub_big2.py`). The 38 checked are all confirmed in 60 digits (`sub_mp.py`). All lie at the centre of a line with c = 1, s ∈ {8, 10, 12}, with relative size 1e-9 to 2e-7, e.g. F(1,5,7) < F(1,6,6). This does not contradict the conjecture, since (1,6,6) is not balanced.
+- **Weak transfer inequality (what the reduction needs):** for 0 ≤ p ≤ c ≤ s−p and c ≥ 1, F(c, p, s−p) ≥ F(c, ⌊s/2⌋, ⌈s/2⌉) (`sub_mid.py`).
+  - class a: 0 float candidates among 280,893 pairs (d = 3, 4; c ≤ 6, s ≤ 12).
+  - general PD: 55 violations, confirmed in 60 digits, mostly at (c,p,s) = (1,0,4).
+- **Reduction (proved, modulo the weak inequality).**
+  1. Sort l. If l = (0,0,n), i.e. the word A³Bⁿ, apply A-run Jensen: (2,1,0,…) is in the dihedral hull of (3,0,…). This step is valid in class a and gives tr(A²BABⁿ⁻¹) ≤ tr(A³Bⁿ). The new l = (0,1,n−1) has middle coordinate 1.
+  2. Otherwise fix the middle coordinate c ≥ 1. Then min ≤ c ≤ max, and the weak inequality lets us replace (min, max) by its balanced split.
+  3. The sum of squares strictly decreases while max − min ≥ 2. The process stops at the balanced vector, which is the Christoffel word.
+- **Open.** A proof of the weak inequality. It is false for general PD, so any proof must use B ≥ 0 in A's eigenbasis.
