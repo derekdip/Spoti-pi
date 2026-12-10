@@ -1552,3 +1552,28 @@ So any proof in d ≥ 3 must be global.
 1. A positive diagonal, B symmetric ≥ 0 (no PD needed): the Christoffel word minimizes tr whenever n | m or n ≤ 3 (n = number of B's), and whenever c lies in the dihedral hull of k. Proof: log-convexity + Jensen; for n ≤ 3, D_n = S_n gives Schur-convexity.
 2. A PD, B ANY symmetric matrix, n = 2: tr(AˣBA^{m−x}B) = Σ e^{xα_i+(m−x)α_j}B_ij² is convex and symmetric, so the Christoffel word minimizes.
 - Sanity check (`partial_check.py`): 0/5100 violations for item 1 in the positive non-PD class, where the full conjecture fails, with violations only at n ≥ 4 and n ∤ m (n = 4: 218, n = 5: 310, …). Item 2: 0/1500 violations with B indefinite.
+
+### General certificate search (Jensen + RP): works for N ≤ 12, provably fails at N = 13
+
+Request: find an all-N pattern of Jensen + reflection-positivity (RP) steps. Status: **fails as written.**
+
+- **Dual certificates** (`dual.py`, env NN, TG) for words that Jensen chains miss are tiny.
+  - BBABABBAA: one RP inequality on C itself, 2·x_C ≤ x_C + x_W.
+  - BBBABABBBAA: two steps, C → V=BBBABABBABA → W.
+- **Pattern: C-anchored RP.** If tr C ≤ tr V is known and an axis reflects V into (C, W), then tr C² ≤ tr V² ≤ tr C·tr W, so tr C ≤ tr W. (The "half-RP" rule V → (V, W) is valid for every PD pair but is weak on its own: `halfrp.py`.)
+- **Jensen + C-anchored RP closure** (`crp.py`):
+
+  | N ≤ | 12 | 13 | 14 | 15 |
+  |---|---|---|---|---|
+  | classes not reaching C | 0 / 468 | 4 / 834 | 4 / 1506 | 26 / 2714 |
+
+  - C-anchored RP alone misses 716/834 at N ≤ 13.
+- **Full LP (all Jensen + all single-axis RP) at N = 13 is UNBOUNDED** for exactly those 4 classes:
+  - BBBABAABBAABA, BBABABABBABAA (m=6);
+  - BBABAABABABAA, BBABAAABABBAA (m=7).
+  - So no certificate of this type exists for all N.
+- **The conjecture survives.** For those 4 words, in 2×10⁴ random entrywise-positive pairs (d = 3–5), the minimum of tr W / tr C was 1.00000001.
+- **Next candidates** for a stronger certificate family (not tried):
+  - multi-axis chessboard estimates;
+  - RP/Jensen on words of length 2N or kN (tr W^k), which adds variables that may close the gap;
+  - Jensen with respect to non-tree substitutions.

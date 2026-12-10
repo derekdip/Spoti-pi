@@ -1413,13 +1413,24 @@ We tested the two ingredients as an LP over the unknowns $x_W=\log\tr W$. The co
 \item Jensen in $A$-runs and in $B$-runs at every level of the Christoffel tree;
 \item all reflection-positivity inequalities.
 \end{itemize}
-These constraints imply $x_W\ge x_{C}$ for \emph{every} cyclic word of length $N=9,10,11$.
-Reflection positivity alone, or with Jensen in $A$-runs only, misses some words. So we
+These constraints imply $x_W\ge x_{C}$ for \emph{every} cyclic word of length $N\le12$.
+Reflection positivity alone, or with Jensen in $A$-runs only, misses some words. The LP
+derivations have a simple shape: Jensen moves, plus \emph{$C$-anchored} reflection steps. If
+$\tr C\le\tr V$ is already known and some axis reflects $V$ into the pair $(C,W)$, then
+$\tr C^2\le\tr V^2\le\tr C\,\tr W$, so $\tr C\le\tr W$. Starting from $V=C$, Jensen moves and
+$C$-anchored steps alone reach every class with $N\le12$. \emph{The certificate does not extend
+to all $N$, however.} At $N=13$ the LP is unbounded for four classes, so no combination of
+these inequalities proves $\tr C\le\tr W$ for $W=B^3AB A^2B^2A^2BA$, $B^2ABABAB^2ABA^2$,
+$B^2ABA^2BABABA^2$, $B^2ABA^3BAB^2A^2$. The inequality itself still holds numerically for all
+four: over $2\times10^4$ random entrywise-positive pairs with $d=3,4,5$, the smallest ratio
+$\tr W/\tr C$ was $1+10^{-8}$. A proof for all $N$ therefore needs a stronger family of
+inequalities (for example chessboard estimates across several axes, or words of length $2N$).
+So we
 conjecture: if a pair of positive definite matrices is ``doubly positive'' at every level of the
 Christoffel tree, meaning each letter is entrywise $\ge0$ in an eigenbasis of the other, then
 Christoffel words minimize the trace. Every $2\times2$ crossing pair qualifies at the first level,
 and the positivity classes above fit the pattern
-(\texttt{poc/ordering/dim3/jrp\_lp.py}).
+(\texttt{poc/ordering/dim3/jrp\_lp.py}, \texttt{dual.py}, \texttt{crp.py}).
 
 \paragraph{Verification.} Every lemma above was also checked mechanically: the Ising formula in
 exact arithmetic; the bijection $\Phi$ exhaustively for $n\le10$; the swap lemma's conclusion by
