@@ -813,6 +813,23 @@ $p/q$ with $q\le12$.
 \cite{Laskawiec,Gao}, where the spectrum-\emph{maximizing} products of crossing pairs are shown to
 be $A$ or $B$. Its ergodic form is Theorem~\ref{thm:erg}.
 
+\paragraph{Non-crossing pairs ($\mu>4$).} These are exploratory numerics, not theorems. Use the
+normal form $A=\mathrm{diag}(\lambda,\lambda^{-1})$, $B=\begin{pmatrix}p&s\\-s&q\end{pmatrix}$, and
+call a pair \emph{co-parallel} if $\tr AB>\tfrac12\tr A\tr B$.
+\begin{itemize}[leftmargin=*]
+\item For co-parallel pairs the inequality of Proposition~\ref{prop:star} reverses in all
+$3508$ nondegenerate random tests, and $\rho(XY)>\rho(X)\rho(Y)$ for Farey-neighbour Christoffel
+words.
+\item Running the argument of \S\ref{sec:sub} with maximization would then give a submodularity
+proof of the Jørgensen--Smith theorem, with uniqueness of the maximizer.
+\item In the same tests the \emph{minimizer} was always the clustered word $A^mB^n$ ($2755$
+classes, $N\le12$).
+\item For anti-parallel pairs some products are elliptic, and there is no clean pattern.
+\item Sturmian Schrödinger transfer matrices
+$T_V=\begin{pmatrix}E-V&-1\\1&0\end{pmatrix}$, at energies where both are hyperbolic with traces of
+the same sign, form co-parallel pairs with $\mu=4+(V_a-V_b)^2$.
+\end{itemize}
+
 \paragraph{Window majorization.} Say $W'\preceq W$ if, for every $\ell$, the multiset of
 $A$-counts of length-$\ell$ windows of $W'$ is majorized by that of $W$.
 \begin{itemize}[leftmargin=*]

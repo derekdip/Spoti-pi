@@ -1327,3 +1327,42 @@ Numerics (`poc/ordering/erg/`), 12 random crossing pairs:
   - Markov chains: minimum χ − L(actual frequency) = +9e−6.
   - Perturbed Christoffel words: never below L.
   - Bernoulli: an apparent −0.009 came from evaluating L at the nominal α instead of the sample's actual frequency. Corrected, it is +9.0e−4 ± 0.3e−4.
+
+## Uniqueness and a second proof (exploratory work, then proved)
+
+- **L strictly convex (proved).**
+  - Take Farey-neighbour Christoffel words X, Y; then XY is a basis completion, so x²+y²+z²−xyz = μ.
+  - With s = ρ(X)ρ(Y) + 1/(ρ(X)ρ(Y)), we get s² − xys + x² + y² − μ = 4 − μ > 0 and s > xy/2.
+  - So tr XY < s, i.e. ρ(XY) < ρ(X)ρ(Y). The defect is tiny, which is why L looked nearly piecewise linear.
+  - Checked at 40 digits (`erg/strict.py`).
+- **Local inequality (★) (proved by computer algebra, `erg/star_sym2.py`).**
+  - Statement: tr(P·BA·Q·BA)·tr(P·AB·Q·AB) < tr(P·AB·Q·BA)·tr(P·BA·Q·AB).
+  - RHS − LHS = (4−μ)·Π/(λ²p²p₂₂²q₂₂²), where Π has 61 monomials, all with positive coefficients, each containing det P or det Q.
+  - Strict: the restriction to diagonal P, Q is a nonzero positive sum.
+- **Strict submodularity of log tr on height functions (proved).** Diamonds are exactly (★); the standard induction on finite distributive lattices does the rest.
+  - Numerics: 100k random tests including translates, 0 violations (`erg/submod*.py`).
+  - Note: tr itself is NOT submodular (4/3000 violations). log tr is.
+- **Uniqueness theorem (proved).** tr W > tr C_{m,n} unless W is a rotation of C_{m,n}, for **all** (m,n), including gcd > 1.
+  - Argument (Aubry crossing): a non-balanced minimizer crosses one of its own translates, which contradicts strict submodularity.
+  - This is a second proof of the main theorem that bypasses the Ising, swap and existence lemmas and the gcd limit argument.
+  - Float64 showed 25 "ties". At 60 digits there are 0 ties in 1589 classes; the minimum relative gap is 5e−34, so the gaps are genuinely tiny (`erg/uniq_mp.py`).
+- **Still open:** uniqueness among all invariant measures. The route is an infinite-volume Aubry–Mather argument.
+
+## Stage 0: non-crossing pairs μ > 4 (exploratory)
+
+Normal form: A = diag(λ, 1/λ), B = [[p, s], [−s, q]]. Co-parallel means tr AB > tr A·tr B/2.
+Scripts are in `poc/ordering/noncrossing/`. Words with N ≤ 12; classes with m or n = 1 are
+excluded.
+
+| | min of ρ | max of ρ | (★) direction | Farey |
+|---|---|---|---|---|
+| crossing (control) | balanced | clustered or balanced | submodular (proved) | submult |
+| co-parallel | **clustered A^mB^n**, 2755/2755 | **balanced**, 2755/2755 (= Jørgensen–Smith) | **supermodular**, 3508/3508 nondegenerate | supermult, 1381/1381 |
+| anti-parallel | elliptic words in 562 classes; else mostly clustered, 272 "other" (clustered plus a defect) | mostly balanced | mixed; 713 tests had nonpositive traces | mixed |
+
+**Verdict.** GO for co-parallel:
+- The submodularity method reverses there and would give a new proof of Jørgensen–Smith with uniqueness.
+- "Clustered minimizes" is a clean new-looking conjecture; literature not yet checked.
+- It connects to Sturmian Schrödinger operators: same-side hyperbolic energies give co-parallel pairs with μ = 4 + V².
+
+NO-GO for anti-parallel as a clean theorem: elliptic products appear, and there is no pattern.
