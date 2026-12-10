@@ -680,3 +680,42 @@ The first open case is 4 blocks with S = {1,3} (two separated arcs).
 
 Status: WM ⇐ block lemma, with the endpoints q→0 (leading order) and q=1 proved, and
 patterns with ≤ 3 blocks proved. Fail-as-written record: per-j monotonicity is false.
+
+## Session 2026-12-10 (cont. 11): the 4-block case — block lemma fails; cut-count lemma
+
+**Block lemma: fails as written.** The 0/22,294 above was a small-grid artifact. Findings:
+- In the dense view (n > m) pure two-arc patterns fail even at N ≤ 11 (`wm_4b.py`); the
+  sparse view has no pure two-arc patterns until n ≥ 8.
+- Sampling sparse words, N = 14–20, n = 6–10, adjacent WM swaps (`wm_4c.py`):
+  - pure S={1,3} orbits fail 420/1,762;
+  - block lemma (≤ 6 blocks) fails 7,669/214,957 (e.g. β = (1,2,2,3), r = 3).
+- WM itself on the same kind of pairs (G_q directly, q ∈ {.02,.05,.1,.3,.6,.9}; `wm_big.py`):
+  **0 / 59,850**. So WM survives; the per-pattern split is too fine.
+
+**Cut-count lemma (conjecture), H_c.** Group Lemma 2 by |C| = c instead of by pattern:
+
+  H_c(φ) = Σ_{|R|=r} binom(n − 2j(R), c − 2j(R)) · φ(K_R),   G_q ∝ Σ_c x^c H_c.
+
+Each H_c monotone under WM ⇒ WM at every q.
+
+| c | content | status |
+|---|---|---|
+| 2 | windows | proved (Lemma 1) |
+| 3 | (n−2)·windows | **proved** (Lemma 1) |
+| 4 | binom(n−2,2)·windows + two-arc sets | open — the real "4-block case" |
+| n | all subsets with weight 1 | proved (corollary 3) |
+
+Test (`wm_Hc.py`, 2,042 WM swap pairs, N = 10–20): **0 failures for every c = 2…10**
+(≈47k checks).
+
+**Two-arc domination (empirical, `wm_dom.py`).** With F_j(T) = Σ_{|R|=r, j(R)=j} (K_R − T)_+ and
+Δ = W′ − W for a WM adjacent swap: in 94,603 threshold checks, ΔF_2 > 0 never occurs with
+ΔF_1 = 0, and
+
+  max ΔF_2 / (−ΔF_1) = ⌊n/2⌋ − 1   (n = 4..10: 1,1,2,2,3,3,4),
+
+far below the binom(n−2,2) H_4 supplies. Conjecture: ΔF_2(T) ≤ (⌊n/2⌋ − 1)(−ΔF_1(T)).
+For an adjacent swap only R separating the two swapped indices change (K moves by ±1). That
+locality, plus a count of where the second arc can sit (≈ ⌊n/2⌋ − 1 positions), is the
+suggested proof route. Its scope is adjacent WM swaps; general WM pairs and the path
+existence (periodic words) would still be needed for the theorem by this route.
