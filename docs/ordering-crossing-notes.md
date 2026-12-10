@@ -1510,3 +1510,11 @@ NO-GO for anti-parallel as a clean theorem: elliptic products appear, and there 
 - The clustered word AᵐBⁿ was the maximizer in every general-PD case (0 / 5780). This is the Ando–Hiai–Okubo / Plevnik direction.
 - **The local inequality (★) FAILS for d ≥ 3**: 4992 / 200k for general PD, and 127 / 3000 even in the positive class (all at d = 5). So the submodularity proof does not transfer. Words in ≥ 3×3 PD matrices can also have negative trace (32 / 200k).
 - **Conjecture (d ≥ 3, open):** if A, B are PD and entrywise positive in a common basis, Christoffel words minimize the trace and the spectral radius. Failed: the version for all PD pairs (counterexamples above).
+
+**Literature for the PD reformulation** (agents; abstracts + HTML):
+- [Hillar–Johnson](https://arxiv.org/abs/math/0511411): an explicit 3×3 PD pair with tr(ABA²B²) < 0 < tr((AB)³). So "balanced minimizes tr" is known to be false for general PD pairs at d = 3, consistent with our ill-conditioned counterexamples. They also give a trace-positivity conjecture for words.
+- [Carlen–Lieb](https://arxiv.org/abs/2203.06136): counterexamples to Ando–Hiai–Okubo in 3×3. They prove AHO (two-block, real exponents) for all s, t under the hypothesis "−log X has nonpositive off-diagonal entries in an eigenbasis of Y" (Thm 2.7). This is close in spirit to our positivity classes.
+- [Furuichi–Kuriyama–Yanagi](https://arxiv.org/abs/1001.1384) Thm 2.2: for 2×2 PSD, equal spacing (real exponents) minimizes and clustering maximizes. They conjecture it for n×n (Conj 2.8), which is false by the above.
+- AHO 2000: the 2×2 case and two-block words.
+- **Not found anywhere:** the integer-word statement "Christoffel minimizes among all words with given counts", even for 2×2. So paper Cor "pd" (2×2 PD ⇒ Christoffel minimizes, uniquely unless AB = BA) appears new. It refines Araki–Lieb–Thirring at the word level.
+- The higher-dimension conjecture is now stated for positivity classes only (see the table above).

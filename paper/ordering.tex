@@ -29,7 +29,9 @@
 Let $A,B\in\mathrm{SL}_2(\R)$ be hyperbolic with crossing axes, i.e.\ Fricke invariant
 $\mu=\tr^2A+\tr^2B+\tr^2AB-\tr A\,\tr B\,\tr AB<4$. We prove that among all cyclic words in
 $A,B$ with $m$ letters $A$ and $n$ letters $B$, the Christoffel (balanced) word has the least
-trace. For $\mu<0$ this follows from hyperbolic geometry; the range $0\le\mu<4$, which contains
+trace. Equivalently, Christoffel words minimize the trace of words in two $2\times2$ positive
+definite matrices. This is a word-level refinement of the Araki--Lieb--Thirring inequality, and
+it fails for general positive definite matrices in dimension $3$. For $\mu<0$ this follows from hyperbolic geometry; the range $0\le\mu<4$, which contains
 cone tori and non-discrete representations, appears to be new. It is the minimizing counterpart
 of the Jørgensen--Smith theorem, which says that balanced words maximize the trace for
 co-parallel pairs.
@@ -80,6 +82,26 @@ Equivalently, $\rho(W)\ge\rho(C_{m,n})$, where $\rho$ denotes the spectral radiu
 Moreover the minimizer is unique: $\tr W=\tr C_{m,n}$ only if $W$ is a rotation of $C_{m,n}$,
 also when $\gcd(m,n)>1$ (Theorem~\ref{thm:uniq}). The differences can be extremely small: in
 exhaustive tests the relative gap to the second-best word went down to $5\times10^{-34}$.
+
+\begin{corollary}[positive definite letters]\label{cor:pd}
+Let $A,B$ be real $2\times2$ positive definite matrices. For all $m,n$ and $W\in\mathcal W_{m,n}$,
+$\tr W\ge\tr C_{m,n}$. Equality holds only if $W$ is a rotation of $C_{m,n}$ or $AB=BA$.
+\end{corollary}
+
+\begin{proof}
+Scale to determinant $1$; this multiplies every word in $\mathcal W_{m,n}$ by the same factor. If
+$A$ or $B$ is scalar, or $AB=BA$, all words have the same trace. Otherwise, diagonalize $A$
+orthogonally. Then $B$ is symmetric positive definite with $r\ne0$, and conjugating by
+$\mathrm{diag}(1,-1)$ gives $r>0$. This is the normal form of Lemma~\ref{lem:normal}, so the pair is
+crossing, with $4-\mu=r^2(\lambda-\lambda^{-1})^2>0$. Apply Theorems~\ref{thm:main}
+and~\ref{thm:uniq}. Conversely, every crossing pair is conjugate to such a pair.
+\end{proof}
+
+So Theorem~\ref{thm:main} is a word-level refinement of the Araki--Lieb--Thirring inequality
+$\tr((AB)^k)\le\tr(A^kB^k)$ for $2\times2$ matrices. For real exponents and $2\times2$
+matrices, related ``equal spacing minimizes'' statements are due to Ando--Hiai--Okubo
+\cite{AHO} and Furuichi--Kuriyama--Yanagi \cite[Thm.~2.2]{FKY}. They do not cover integer words
+with unequal run lengths, which is where the Christoffel arrangement matters.
 
 \paragraph{Context.}
 \begin{itemize}[leftmargin=*]
@@ -1324,10 +1346,27 @@ $Z_r(\cdot)$ decreasing in convex order for every $r$ and $\theta$.
 $W'\preceq W$ implies $\tr W'\le\tr W$ for every crossing pair.
 \end{conjecture}
 
-\paragraph{Higher dimension.} For $3\times3$ symmetric positive definite pairs the analogue of
-Theorem~\ref{thm:main} is false (exact rational counterexamples exist). Random tests suggest it
-holds when $A$ is positive diagonal and $B$ is totally positive and symmetric, which is the
-natural Potts or total-positivity analogue of the Ising formula.
+\paragraph{Higher dimension.} By Corollary~\ref{cor:pd}, Theorem~\ref{thm:main} is a statement about
+two positive definite letters. For $d\ge3$ it fails for general positive definite pairs. Indeed
+Hillar and Johnson give a real $3\times3$ pair with $\tr(ABA^2B^2)<0<\tr((AB)^3)$ \cite{HJ}, and
+Carlen and Lieb give further sign changes in the Ando--Hiai--Okubo setting \cite{CL}. We also
+found ill-conditioned $3\times3$ counterexamples for the \emph{spectral-radius} version.
+The extreme comparison $\tr((AB)^k)\le\tr(A^kB^k)$ does hold in every dimension
+(Araki--Lieb--Thirring).
+
+Exhaustive tests ($N\le11$, $d=3,4$, about $10^4$ letter classes, including ill-conditioned
+pairs) found no violation in any of three positivity classes:
+\begin{itemize}[leftmargin=*]
+\item $A$ positive diagonal, $B$ positive definite with positive entries;
+\item $A$ positive diagonal, $B$ symmetric and $\mathrm{TP}_2$;
+\item $A,B$ both positive definite and entrywise positive.
+\end{itemize}
+Positivity of $B$ alone, without definiteness, is not enough: that version fails in $5$ of $12$
+random pairs. This is in the spirit of the extra positivity hypothesis (nonpositive
+off-diagonal entries of $-\log X$ in an eigenbasis of $Y$) under which Carlen--Lieb prove the
+Ando--Hiai--Okubo inequalities in all dimensions \cite{CL}. The local inequality of
+Proposition~\ref{prop:star} fails for $d\ge3$, even in these classes. So a proof would need a new
+idea.
 
 \paragraph{Verification.} Every lemma above was also checked mechanically: the Ising formula in
 exact arithmetic; the bijection $\Phi$ exhaustively for $n\le10$; the swap lemma's conclusion by
@@ -1344,6 +1383,14 @@ conjecture, \emph{Ergodic Theory Dynam.\ Systems} (2018); arXiv:1501.03419.
 \bibitem{BreuillardSert} E.~Breuillard, C.~Sert, The joint spectrum, arXiv:1809.02404.
 \bibitem{MorrisLR} I.~D.~Morris, Generic properties of the lower spectral radius for some low-rank
 pairs of matrices, arXiv:1510.00209.
+\bibitem{HJ} C.~J.~Hillar, C.~R.~Johnson, Eigenvalues of words in two positive definite letters,
+\emph{SIAM J.\ Matrix Anal.\ Appl.}; arXiv:math/0511411.
+\bibitem{CL} E.~A.~Carlen, E.~H.~Lieb, A trace inequality of Ando, Hiai and Okubo and a monotonicity
+property of the Golden--Thompson inequality, \emph{J.\ Math.\ Phys.} 63 (2022); arXiv:2203.06136.
+\bibitem{AHO} T.~Ando, F.~Hiai, K.~Okubo, Trace inequalities for multiple products of two matrices,
+\emph{Math.\ Inequal.\ Appl.} 3 (2000), 307--318.
+\bibitem{FKY} S.~Furuichi, K.~Kuriyama, K.~Yanagi, Trace inequalities for products of matrices,
+arXiv:1001.1384.
 \bibitem{Goldman} W.~M.~Goldman, The modular group action on real $SL(2)$-characters of a
 one-holed torus, \emph{Geom.\ Topol.} 7 (2003) 443--486.
 \bibitem{KMS} A.~Karrass, W.~Magnus, D.~Solitar, Elements of finite order in groups with a
