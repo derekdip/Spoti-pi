@@ -258,3 +258,57 @@ tr(A^{kᵢ−t} P A^{kⱼ+t} Q) = const + P₁₂Q₂₁·λ^{d} + P₂₁Q₁�
 - Crossing-case theorem: proved for words with ≤ 3 of either letter.
 - In general, it is equivalent to TL. TL has 0 failures in every test so far: about 205k random-parameter
   cases, about 128k extreme cases, and 88k at n+m ≤ 17.
+
+## Session 2026-12-10 (cont. 3): applications framing, three more routes tested
+Code: `poc/ordering/` — `avg_tl.py`, `pooled_major.py`, `abel.py`, `psi.py`.
+
+### Framing: a discrete, order-resolved Golden–Thompson inequality (2×2)
+- For Hermitian 2×2 matrices H_A and H_B, the slices e^{−τH_A} and e^{−τH_B} form a positive-definite
+  (crossing) pair.
+- The theorem says that among all orderings of m A-slices and n B-slices:
+  - the evenly interleaved (Christoffel) ordering minimizes the trace;
+  - the clustered ordering maximizes it.
+- **Relation to known results.**
+  - Golden–Thompson, tr e^{A+B} ≤ tr e^A e^B, compares only the Trotter limit with full clustering.
+  - The maximum half is consistent with the known bound |tr W| ≤ tr(A^m B^n) for positive matrices.
+  - The ordering-resolved minimum was not found in the literature. Sources searched:
+    [Golden–Thompson overview](https://en.wikipedia.org/wiki/Golden%E2%80%93Thompson_inequality),
+    [arXiv 1408.2008](https://arxiv.org/pdf/1408.2008),
+    [arXiv 1406.5686](https://arxiv.org/pdf/1406.5686),
+    [Carlen–Lieb 2203.06136](https://arxiv.org/pdf/2203.06136).
+
+### Normal form (proved)
+- A diagonal matrix that commutes with A can absorb the asymmetry p ≠ q of B as a uniform field shift c.
+- So WLOG B ∝ I + τX, where X is the swap matrix and 0 < τ = r/p < 1 (ferromagnetic).
+
+**Exact expansions.**
+1. In τ:
+   Z = const + pⁿ Σ_{j≥1} τ^{2j} Σ_{|T|=2j cut sets} 2cosh(a Σᵢ εᵢ^T (kᵢ + c)).
+2. Around the rank-one end τ = 1:
+   Z ∝ Πᵢ cosh(a(kᵢ+c)) · Ψ, with Ψ = Σ_σ u^{#−} Π_{switch sites} tanh(a(kᵢ+c)) and u = (1−τ)/(1+τ).
+   - Numerical factorization check: constants 5.37824 and 5.37824.
+   - At τ = 1 the theorem is proved: Z ∝ Πᵢ 2cosh(a(kᵢ+c)), which is Schur-convex, so it is minimized at the
+     balanced k.
+
+### Routes tested this round (all fail; recorded)
+| route | tests | failures |
+|---|---|---|
+| Averaged transfer: sum over all largest→smallest moves | 15,796 per setting | 16–22 per bad setting |
+| Pooled majorization per (number of domains j, size s) | 1,265,169 | 11,702 |
+| Abel summation in τ: partial sums Δ₁ + … + Δ_J ≥ 0 | 447,520 | 1,498 |
+| Ψ separately minimal at the balanced k | 450,756 | 405,023 |
+
+Notes on the failures:
+- **Pooled majorization** fails only for j ≥ 2; j = 1 is proved. So multi-domain terms with the wrong sign must
+  be offset across different j. This requires τ < 1, i.e. the ferromagnetic condition, which is genuinely used.
+- **Abel summation** fails e.g. at k = (0,0,0,1,0,1): Δ₁ ≥ 0 but Δ₁ + Δ₂ < 0, and later terms compensate.
+- **The factorization** competes: Π cosh is minimized at the balanced k, but Ψ usually is not.
+
+### Status
+Unchanged:
+- proved for ≤ 3 of either letter;
+- proved for all words at τ → 0 (first order, from j = 1 majorization) and at τ = 1 (Schur convexity);
+- the full crossing case is equivalent to TL, which has no counterexamples in any test.
+
+Most promising remaining idea: interpolate between the two proved endpoints, τ → 0 and τ = 1, with a
+monotonicity argument in τ.
