@@ -38,7 +38,9 @@ The proof has three steps. First, we write the trace exactly as a ferromagnetic 
 partition function at fixed magnetization. Second, a reflection bijection on ``cut
 configurations'' shows that every adjacent letter swap that improves balance in every window
 length lowers the trace. Third, a height-function argument shows such a swap always exists
-when $\gcd(m,n)=1$; the case $\gcd(m,n)>1$ follows by a spectral-radius limit. As a
+when $\gcd(m,n)=1$; the case $\gcd(m,n)>1$ follows by a spectral-radius limit. A second,
+shorter proof shows that $\log\tr$ is strictly submodular on height functions. This gives
+uniqueness of the minimizer for all $(m,n)$. As a
 consequence, at each letter frequency the Sturmian measure minimizes the Lyapunov exponent
 among all invariant measures.
 
@@ -72,8 +74,9 @@ $W\in\mathcal W_{m,n}$,
 Equivalently, $\rho(W)\ge\rho(C_{m,n})$, where $\rho$ denotes the spectral radius.
 \end{theorem}
 
-We claim minimality only. For $\gcd(m,n)>1$ other minimizers may exist; compare the
-exceptional family in \cite{LPTV}.
+Moreover the minimizer is unique: $\tr W=\tr C_{m,n}$ only if $W$ is a rotation of $C_{m,n}$,
+also when $\gcd(m,n)>1$ (Theorem~\ref{thm:uniq}). The differences can be extremely small: in
+exhaustive tests the relative gap to the second-best word went down to $5\times10^{-34}$.
 
 \paragraph{Context.}
 \begin{itemize}[leftmargin=*]
@@ -101,6 +104,8 @@ configurations''.
 \item \S\ref{sec:swap}: a reflection bijection (the swap lemma).
 \item \S\ref{sec:exist}: a height-function existence lemma.
 \item \S\ref{sec:gcd}: a limit argument for $\gcd(m,n)>1$.
+\item \S\ref{sec:sub}: a second proof via strict submodularity of $\log\tr$ on height functions, which
+also gives uniqueness of the minimizer.
 \item \S\ref{sec:erg}: the ergodic version (Sturmian measures minimize the Lyapunov exponent).
 \item \S\ref{sec:geom}: words with inverses. Minimality over a whole homology class holds iff
 the cone angle is $2\pi/k$ or $\mu\le0$ (Theorem~\ref{thm:discrete}, Corollary~\ref{cor:iff}).
@@ -371,6 +376,93 @@ is bounded below uniformly in $L$. Hence $\tr C_L\ge\kappa'\rho(C')^{\,Ld-O(1)}$
 \]
 Since $\tr=\rho+\rho^{-1}$ is increasing for $\rho\ge1$, $\tr W\ge\tr C_{m,n}$. \qed
 
+\section{Submodularity, a second proof, and uniqueness}\label{sec:sub}
+
+Encode a cyclic word $W\in\mathcal W_{m,n}$, $N=m+n$, by a \emph{height function}
+$h\colon\Z\to\Z$ with $h(i+1)-h(i)\in\{0,1\}$ (step $1$ for the letter $A$) and $h(i+N)=h(i)+m$.
+Height functions of slope $m/N$ form a distributive lattice $\mathcal H_{m,N}$ under pointwise
+$\min$ and $\max$, written $\wedge$ and $\vee$. Put $F(h)=\log\tr W(h)$. This is invariant under
+$h\mapsto h+1$ and under translation $h\mapsto h(\cdot+k)$.
+
+\begin{proposition}[local inequality]\label{prop:star}
+Let $(A,B)$ be a crossing pair and let $P,Q$ be products of $A$ and $B$ (possibly empty). Then
+\[
+\tr(P\,BA\,Q\,BA)\cdot\tr(P\,AB\,Q\,AB)\ <\ \tr(P\,AB\,Q\,BA)\cdot\tr(P\,BA\,Q\,AB).
+\]
+\end{proposition}
+
+\begin{proof}
+Use the normal form, and write $P=(p_{ij})$, $Q=(q_{ij})$; their entries are $\ge0$, $\det P=\det
+Q=1$, and $p_{22},q_{22}>0$. Expanding,
+\[
+\mathrm{RHS}-\mathrm{LHS}=\frac{4-\mu}{\lambda^{2}p^{2}\,p_{22}^{2}\,q_{22}^{2}}\;
+\Pi\big(\det P,\det Q,\,p_{12},p_{21},p_{22},\,q_{12},q_{21},q_{22},\,\lambda,p,r\big).
+\]
+Here $\Pi$ is a polynomial with $61$ monomials, all with positive coefficients, and each monomial
+contains $\det P$ or $\det Q$. Setting $p_{12}=p_{21}=q_{12}=q_{21}=0$ leaves a nonzero sum of
+positive terms. Hence $\Pi>0$. (The expansion is a routine computer-algebra calculation; the
+script is in the repository, \texttt{poc/ordering/erg/star\_sym2.py}.)
+\end{proof}
+
+The factor $4-\mu$ is the same quantity as in $\det(AB-BA)=4-\mu$. For non-crossing pairs the
+inequality need not hold; see \S\ref{sec:geom}.
+
+\begin{lemma}[local-to-global]\label{lem:l2g}
+$F$ is strictly submodular on $\mathcal H_{m,N}$: for incomparable $h,h'$,
+\[
+F(h\wedge h')+F(h\vee h')<F(h)+F(h').
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Covers.} The elements covering $g$ are $g+e_i$, where $e_i$ raises $g$ by one at the
+positions $i+N\Z$. Such a raise is allowed exactly when the letters at $(i,i+1)$ are $BA$, and it
+turns them into $AB$. Two distinct covers $g+e_i$ and $g+e_j$ sit at non-adjacent positions, and
+their join is $g+e_i+e_j$. For this ``diamond'' the claimed inequality is
+Proposition~\ref{prop:star}, with $P$ and $Q$ the two arcs between the positions.
+
+\emph{Induction.} The interval $[h\wedge h',h\vee h']$ is a finite graded distributive lattice.
+Induct on $s(x,y)=\operatorname{rk}x+\operatorname{rk}y-2\operatorname{rk}(x\wedge y)$. Let
+$m=x\wedge y$, with $x,y$ incomparable. If both cover $m$, use the diamond. Otherwise, say
+$m<x'<x$ with $x'$ covering $m$.
+\begin{itemize}[leftmargin=*]
+\item Then $x'\wedge y=m$, and by distributivity $x\wedge(x'\vee y)=x'$ and $x\vee(x'\vee y)=x\vee
+y$.
+\item Both pairs $(x',y)$ and $(x,x'\vee y)$ are incomparable, and they have smaller $s$ (by
+modularity of rank).
+\item So the induction gives $F(m)+F(x'\vee y)<F(x')+F(y)$ and $F(x')+F(x\vee y)<F(x)+F(x'\vee y)$.
+Adding them proves the claim.
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[uniqueness]\label{thm:uniq}
+Let $(A,B)$ be a crossing pair. For every $W\in\mathcal W_{m,n}$ that is not a rotation of
+$C_{m,n}$, $\tr W>\tr C_{m,n}$.
+\end{theorem}
+
+\begin{proof}
+Let $h$ minimize $F$ over $\mathcal H_{m,N}$; it exists because $\mathcal W_{m,n}$ is finite.
+\begin{itemize}[leftmargin=*]
+\item Suppose $W(h)$ is not balanced. Then for some $k$ the length-$k$ windows contain $c-1$ and
+$c+1$ letters $A$, for some $c$.
+\item The translate $h'(i)=h(i+k)-c$ satisfies $h'(i)-h(i)=\#_A(\text{window at }i)-c$, which
+takes both signs. So $h$ and $h'$ are incomparable, while $F(h')=F(h)$.
+\item Lemma~\ref{lem:l2g} gives $F(h\wedge h')+F(h\vee h')<2F(h)$, contradicting minimality.
+\end{itemize}
+So every minimizer is balanced, and the balanced cyclic words in $\mathcal W_{m,n}$ are exactly
+the rotations of $C_{m,n}$.
+\end{proof}
+
+This is a second, independent proof of Theorem~\ref{thm:main}, and it also covers
+$\gcd(m,n)>1$ directly. It is the 1D ``Aubry crossing'' mechanism: a minimizer cannot cross its
+own translates. Numerically:
+\begin{itemize}[leftmargin=*]
+\item Lemma~\ref{lem:l2g} held in $10^5$ random tests with $N\le40$ and $\mu\in(-30,4)$, and in
+particular for crossing translates.
+\item Theorem~\ref{thm:uniq} held in exhaustive tests at $60$ digits for $1589$ classes with
+$N\le14$ (many with $\gcd>1$).
+\end{itemize}
+
 \section{Lyapunov-minimizing measures}\label{sec:erg}
 
 Let $\Sigma=\{A,B\}^{\Z}$ with the shift $\sigma$, and for $x\in\Sigma$ write
@@ -467,9 +559,21 @@ Taking $\nu_i=S_{\alpha_i}$ gives $L(f(\nu))\le\chi(\nu)=tL(\alpha_1)+(1-t)L(\al
 over words $W$ whose $A$-frequency tends to $\alpha$. Its maximizing counterpart for nested
 (non-crossing) pairs is the Sturmian theorem of \cite{Gao}; see also
 \cite{BousschMairesse,Jenkinson}.
-\item The ergodic components of a minimizer all have frequency $\alpha$ wherever $L$ is strictly
-convex. Uniqueness of the minimizer, i.e.\ that $S_\alpha$ is the only one, is open. For coprime
-$(m,n)$ the swap lemma gives strict inequality among periodic words, which suggests uniqueness.
+\item $L$ is \emph{strictly} convex. Let $X,Y$ be the Christoffel words of Farey neighbours, so
+that $XY$ is the Christoffel word of the mediant and $(X,Y)$ is a basis of $F(a,b)$. Write
+$x,y,z$ for $\tr X,\tr Y,\tr XY$. Then $x^2+y^2+z^2-xyz=\mu$. Put $s=\rho(X)\rho(Y)+(\rho(X)\rho(Y))^{-1}$;
+a direct computation gives
+\[
+s^2-xys+x^2+y^2-\mu=4-\mu>0,\qquad s>xy/2,
+\]
+so $z<s$, i.e.\ $\rho(XY)<\rho(X)\rho(Y)$. Hence $L$ lies strictly below each chord at the mediant,
+and so it is affine on no interval. (The defect is tiny, about $(4-\mu)/(\tr X\,\tr Y)^2$, so $L$
+looks almost piecewise linear numerically.) Consequently every minimizer at frequency $\alpha$ has
+almost every ergodic component a minimizer at frequency $\alpha$.
+\item Among \emph{periodic} measures the minimizer is unique (Theorem~\ref{thm:uniq}). Uniqueness
+among all invariant measures is open. The natural route is an infinite-volume version of the
+crossing argument of \S\ref{sec:sub}, as in Aubry--Mather theory for ferromagnetic lattice
+systems.
 \item Numerically, for 12 random crossing pairs, Bernoulli and Markov measures of frequencies
 $0.2$--$0.71$ never beat $L$ beyond Monte-Carlo error, and $L$ is convex on a $49$-point grid.
 \end{itemize}
