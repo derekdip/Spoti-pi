@@ -517,3 +517,28 @@ Prove G_q. Equivalent lattice-path form:
 
 For first-level-balanced k (values {q₀, q₀+1}), the multiset is the same at q = 1, so only the arrangement
 matters. So it suffices to prove G_q for binary words, if a reduction to that case can be made rigorous.
+
+## Session 2026-12-10 (cont. 7): reduction paths for G_q (exploratory, post-hoc)
+
+Goal: prove G_q by induction along a path of local moves from any run vector k to the
+Christoffel one, each move weakly reducing the q^j-weighted K_R distribution in convex order
+(per r, q). Grid: n ≤ 10, n+m ≤ 15, q ∈ {0.05, 0.3, 0.6, 0.9}. Scripts: `poc/ordering/gq_paths*.py`.
+
+| step tested | result |
+|---|---|
+| (a) uneven k (spread ≥ 2): some single max→min unit transfer reduces | **fails as written**: 268/715,508 |
+| (a′) … or two successive max→min transfers | 246 of the 268 fixed; 22 left |
+| (a″) the 22 left: all periodic (e.g. (0,2,0,2,0,2), r=2,4, q≤0.3); same transfer applied in every period copy | 22/22 fixed |
+| (b) binary non-Christoffel: some single swap lowering V = Σ_windows (W−ℓα)² reduces | **fails as written**: 9/44,316 (r,q) cases; 14 word-cases incl. m≥n/2 |
+| (b′) the failures: all periodic (gcd(m,n) > 1), all at q = 0.05; two swaps with net V decrease | 14/14 fixed |
+
+Reading: every obstruction to a one-step local path is a **periodic word**. For primitive
+(gcd = 1 relative to its period) words, one local move always sufficed on this grid. The
+natural repaired conjecture:
+
+**Path conjecture (P).** If k is not Christoffel, there is a move — a single unit transfer
+(max→min for uneven k; V-decreasing swap for 0/1 k), applied simultaneously in every copy of
+k's minimal period — that weakly reduces the q^j-weighted K_R distribution for every r.
+
+(P) for (a) is supported by (a)+(a″); for (b) the periodic failures were fixed by two swaps,
+the periodic-symmetric version for (b) is not yet tested. (P) ⇒ G_q ⇒ theorem. Not proved.
