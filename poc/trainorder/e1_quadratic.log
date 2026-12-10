@@ -1,0 +1,6 @@
+E1a plain GD: interleaved is the fastest order in 11493/13200 = 87.0682%
+E1b heavy ball, overdamped: interleaved is the SLOWEST order in 13200/13200 = 100.0000%
+E1c heavy ball underdamped (one direction): interleaved is {'min': 6502, 'max': 1917, 'neither': 581}
+E1c heavy ball on 2-D quadratics (4x4, outside theorem): interleaved is {'min': 2807, 'max': 719, 'neither': 74}
+E2 heavy ball overdamped (4,4): steps saved by best order vs interleaved: median 0.133%, 90th pct 1.149%, max 4.133%
+E2 heavy ball overdamped (6,2): steps saved by best order vs interleaved: median 0.059%, 90th pct 0.652%, max 2.812%

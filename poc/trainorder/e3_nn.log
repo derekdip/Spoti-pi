@@ -1,0 +1,19 @@
+0 sgd interleaved nan
+0 sgd blocked k=25 nan
+0 sgd blocked k=250 nan
+0 momentum interleaved 0.0033475
+0 momentum blocked k=25 0.18187
+0 momentum blocked k=250 0.013681
+1 sgd interleaved nan
+1 sgd blocked k=25 nan
+1 sgd blocked k=250 nan
+1 momentum interleaved 0.0039894
+1 momentum blocked k=25 0.11211
+1 momentum blocked k=250 0.035804
+2 sgd interleaved nan
+2 sgd blocked k=25 nan
+2 sgd blocked k=250 nan
+2 momentum interleaved 0.0049428
+2 momentum blocked k=25 0.015006
+2 momentum blocked k=250 0.036504
+E3: momentum blocked >=5% better than interleaved in 0/3 seeds; SGD interleaved better than all blocked in 0/3 seeds

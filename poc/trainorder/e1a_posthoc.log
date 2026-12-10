@@ -1,0 +1,2 @@
+PD steps (eta*lmax < 1): interleaved fastest in 13200/13200 = 100.0000%
+indefinite steps (1 < eta*lmax < 1.9): interleaved fastest in 9226/13200 = 69.8939%
