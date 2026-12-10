@@ -1138,7 +1138,7 @@ Then for every integer j,
 
 Proof sketch: K is elliptic with rotation angle θ/2 at the cone point. In the eigenbasis of K,
 AB has a fixed relation to K (from tr(K·AB) = (μ−3)tr(AB), proved earlier). The sequence
-t_j = tr(K^j AB) satisfies t_{j+1} = κ t_j − t_{j−1}, with t_0 = tr AB and |t_{−1}| = tr AB (checked numerically; the j = −1 case of the formula).
+t_j = tr(K^j AB) satisfies t_{j+1} = κ t_j − t_{j−1}, with t_0 = tr AB and t_{−1} = tr(K⁻¹AB) = tr AB (checked numerically). The signs alternate as (−1)^j, so the formula is stated for |t_j|.
 So t_j = tr AB · sin((2j+1)δ')/sin δ' with 2cos(2δ') = κ. Checked numerically: max error 1.2e−47 over
 40 random pairs, j = −6..6 (`kpow.py`).
 

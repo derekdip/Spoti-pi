@@ -15,7 +15,8 @@ def odd_part(Y):
             err = abs(c - r) / c
             if best is None or err < best[2]: best = (k, r, err)
     return best
-lo, hi = int(sys.argv[1]), int(sys.argv[2]); out = []
+if __name__ != "__main__": pass
+lo, hi = (int(sys.argv[1]), int(sys.argv[2])) if __name__ == "__main__" else (0, 0); out = []
 twc9_egs.FUNC = sys.argv[3] if len(sys.argv) > 3 else "sl"
 ONLY = int(sys.argv[4]) if len(sys.argv) > 4 else None
 for p in sp.primerange(lo, hi):
