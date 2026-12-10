@@ -462,3 +462,58 @@ I₁, …, I_L in cyclic order, where neighbouring intervals may touch. Then K_R
 - A unit transfer of one A between runs changes δ by ±(the indicator of an interval).
 - The partial sums of a boundary pattern over any interval lie in {−1, 0, 1}.
 - So each transfer moves every value of the multiset by at most 1.
+
+## Session 2026-12-10 (cont. 6): the cleanest form — the arc-weighted convex-order lemma G_q
+Code: `poc/ordering/` — `cml_struct*.py`, `h_lemma.py`, `gq_lemma.py`.
+
+### Exact resummation (proved)
+Summing the segment expansion over L gives, for every crossing pair in normal form,
+
+  tr W ∝ Σ_{R ⊂ Z_n} τ^{|R|} · q^{j(R)} · ρ^{K_R(k)},  with q = s/(1+s) ∈ (0, 1), τ = t(1+s) > 0, ρ = λ² > 1.
+
+Here j(R) is the number of arcs of R and K_R = Σ_{i∈R} kᵢ.
+- This uses Σ_L s^L binom(r−j, L−j) = s^j (1+s)^{r−j}.
+- Physically, q is the domain-wall fugacity, and **q < 1 ⇔ ferromagnetic ⇔ crossing**.
+
+So the crossing theorem is exactly the statement that, for every r, τ, ρ and q ∈ (0,1),
+Σ_{|R|=r} q^{j(R)} ρ^{K_R} is minimized by the Christoffel word.
+
+### Lemma G_q (conjecture; implies the theorem; weaker than CML)
+> For each r and each q ∈ (0, 1], and every convex φ:
+> Σ_{|R|=r} q^{j(R)} φ(K_R(k)) ≥ Σ_{|R|=r} q^{j(R)} φ(K_R(C)).
+
+- The weighted totals Σ q^j K_R are equal for all k, by rotation invariance.
+- So G_q is a convex-order (weighted majorization) statement.
+
+**Relations to other statements.**
+- CML implies G_q: the weights q^j are positive combinations of the CML weights binom(r−j, L−j).
+- G_q with φ = ρ^K *is* the theorem.
+
+**Endpoints (proved).**
+- q → 0: single windows, where balanced window sums take two adjacent values.
+- q = 1: all r-subsets. The multiset depends only on the values of k, not their order, so Schur convexity applies.
+
+**Evidence.** n ≤ 11, n + m ≤ 17, all r, q ∈ {0.02, 0.1, 0.3, 0.5, 0.7, 0.9, 0.99}, all thresholds:
+**6,124,776 checks, 0 failures**.
+
+### Routes ruled out this round
+| route | failures |
+|---|---|
+| Single global max→min transfer reducing every multiset at once | 26 / 3,271 |
+| Same, per-(L, r) (local paths) | 34 / 62,560 |
+| Single-crossing CDFs | 28 / 73,722 |
+| "At most J arcs" with uniform weights (layer-cake decomposition of CML), e.g. k = (0,0,0,1,0,1), r = 3, J = 2 | 2,690 / 3,552,964 |
+
+- Hence the geometric weights q^j matter: few-arc sets, where the balanced word is perfectly flat, must
+  dominate.
+- Per-shape and per-(j, r) pooling also fail (earlier sessions). So G_q genuinely needs cross-j cancellation
+  with weights decreasing geometrically in j.
+
+### Remaining target
+Prove G_q. Equivalent lattice-path form:
+- k is a staircase; K over a union of j horizontal intervals is the total rise over them;
+- sets are weighted by q^{#intervals};
+- claim: the staircase hugging the line of slope m/n has the least spread total-rise distribution.
+
+For first-level-balanced k (values {q₀, q₀+1}), the multiset is the same at q = 1, so only the arrangement
+matters. So it suffices to prove G_q for binary words, if a reduction to that case can be made rigorous.
