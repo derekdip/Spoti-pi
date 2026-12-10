@@ -398,11 +398,133 @@ $\theta=2\pi/k$ the minimum over $j$ is exactly $1$. Numerically (all cyclically
 words of length $\le13$) we found no violation at $\mu=2-2\cos(\pi/k)$, $k=2,\dots,6$, nor for
 $\mu\le0$, and many at generic $\mu\in(0,2)$.
 
-\begin{conjecture}
-For a crossing pair, $C_{m,n}$ minimizes $|\tr|$ over all cyclically reduced words with exponent
-sums $(m,n)$ if and only if the pair generates a discrete group (we expect: exactly when $\mu\le0$ or
-$\mu=2-2\cos(\pi/k)$ for some integer $k\ge2$).
-\end{conjecture}
+The orbifold values are exactly where minimality holds (Corollary~\ref{cor:iff}).
+
+\begin{theorem}\label{thm:discrete}
+Let $(A,B)$ be a crossing pair with $\mu\le0$, or with $\mu=2-2\cos(\pi/k)$ for an integer
+$k\ge2$. Let $w$ be any element of the free group $F(a,b)$ whose image in $\Z^2$ is $(m,n)$, with
+$m,n\ge0$ and $(m,n)\neq(0,0)$. Then $|\tr w(A,B)|\ge\tr C_{m,n}$.
+\end{theorem}
+
+The proof is the classical cut-and-paste argument for the one-holed torus. Its only
+non-standard input is Lemma~\ref{lem:quad}, which says that every crossing pair with $0<\mu<4$ is
+the holonomy of a torus with one cone point. Write $\theta\in(0,2\pi)$ for the angle with
+$\tr K=\mu-2=-2\cos(\theta/2)$, and $H_Z$ for the half-turn about a point $Z\in\mathbb H^2$.
+
+\begin{lemma}\label{lem:quad}
+Let $(A,B)$ be a crossing pair with $0<\mu<4$ and let $P$ be the fixed point of the elliptic
+element $K$. Then $Q=(P,\,AP,\,ABP,\,BP)$ is a convex, nondegenerate geodesic quadrilateral.
+Its sides are paired by $A\colon[P,BP]\to[AP,ABP]$ and $B\colon[P,AP]\to[BP,ABP]$, and its angle
+sum is $\theta$. Gluing $Q$ by these pairings gives a hyperbolic torus $S$ with one cone point
+of angle $\theta$, whose holonomy on $\pi_1(S\setminus\{\mathrm{pt}\})=F(a,b)$ is
+$a\mapsto A$, $b\mapsto B$.
+\end{lemma}
+
+\begin{proof}
+Let $O$ be the crossing point of the axes. Write $A=H_XH_O$ and $B=H_OH_Y$, where $X$ lies on
+the axis of $A$ and $Y$ on the axis of $B$, at distances $\tfrac12\ell(A)$ and $\tfrac12\ell(B)$
+from $O$. Then $K=E^2$ with $E=H_OH_XH_Y$. So $E$ is elliptic with fixed point $P$, which gives
+$H_YP=H_XH_OP=AP$ and $ABP=H_XH_YP=H_OP$. Hence $Q=(P,\,H_YP,\,H_OP,\,H_OH_YP)$.
+\begin{itemize}[leftmargin=*]
+\item Both diagonals $[P,H_OP]$ and $[AP,H_O AP]$ have midpoint $O$. They are not collinear:
+otherwise the side midpoints $Y$ (of $[P,AP]$) and $X$ (of $[AP,ABP]$) would lie on one line
+through $O$, forcing the two axes to coincide.
+\item Two geodesic segments that cross at an interior point bound a convex quadrilateral (in the
+Klein model this is the Euclidean statement). Also $P\ne O$, since $P=O$ would force $X=Y$.
+\item $ABP=BAP$ because $KP=P$, so the stated maps are side pairings. They reverse the boundary
+orientation, so the glued space is a surface. All four vertices form one cycle, which gives a
+torus with one cone point. Its angle $\alpha$ is the angle sum of $Q$, and its holonomy is
+$\rho$.
+\item The holonomy around the cone point is $K$, so $\alpha\in\{\theta,2\pi-\theta\}$. Both
+$\alpha$ and $\theta$ depend continuously on the pair. On each of the connected sets
+$\{0<\mu<2\}$ and $\{2<\mu<4\}$ of crossing pairs, the two options are different, so
+$\alpha-\theta$ is constant there. A single evaluation in each set gives $\alpha=\theta$, and the
+case $\mu=2$ is trivial. (Numerically $|\alpha-\theta|<10^{-7}$ for all but $14$ of $2\times10^4$
+random pairs. In those $14$, $\lambda<1.003$ and the vertices lie within $10^{-10}$ of the ideal
+boundary; the largest error there is $1.1\times10^{-4}$.)
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:discrete}]
+\emph{Structure.}
+\begin{itemize}[leftmargin=*]
+\item If $\mu\le0$, the pair is the holonomy of a complete hyperbolic one-holed (or once-punctured)
+torus $S$, and $\rho\colon F(a,b)\to\Gamma=\langle A,B\rangle$ is a discrete faithful
+representation. This is classical; see \cite{Goldman}.
+\item If $\mu=2-2\cos(\pi/k)$, Lemma~\ref{lem:quad} gives a closed cone torus $S$ with angle
+$2\pi/k$, which is a hyperbolic orbifold. Its developing map is therefore an isometry from the
+universal orbifold cover to $\mathbb H^2$. Hence $\Gamma$ is discrete, $S=\mathbb H^2/\Gamma$, and
+$\ker\rho$ is the normal closure of $[a,b]^k$.
+\end{itemize}
+In both cases $\rho(w)$ is hyperbolic whenever $w$ has nonzero homology class. In the one-relator
+group $\langle a,b\mid[a,b]^k\rangle$, torsion is conjugate into $\langle[a,b]\rangle$
+\cite{KMS}. Parabolics occur only for $\mu=0$, and are then conjugate into $\langle K\rangle$.
+Put $\tau(g)=2\operatorname{arccosh}(|\tr g|/2)$ and $S^\circ=S\setminus\{\text{cone point}\}$.
+
+\emph{Step 1 (lower bound).} Every closed curve $c\subset S^\circ$ in the free homotopy class
+of $v\in F(a,b)$ has length $\ell(c)\ge\tau(\rho(v))$. Indeed, develop a lift of $c$: it becomes
+a path from a point $y$ to $\rho(v)y$. This step does not use discreteness.
+
+\emph{Step 2 (realization).} Let $(m,n)=d\,h_0$ with $h_0$ primitive, and let $\Sigma\subset\mathbb H^2$
+be the discrete set of fixed points of elliptic elements of $\Gamma$ (empty if $\mu\le0$).
+The restriction of the developing map gives a covering $\mathbb H^2\setminus\Sigma\to S^\circ$.
+Its deck group is $\Gamma$, and the induced map $\pi_1(S^\circ)\to\Gamma$ is $\rho$. Take a point
+$y$ on the axis of $\rho(w)$ and perturb the segment $[y,\rho(w)y]$ to a path from $y'\notin\Sigma$
+to $\rho(w)y'$ that avoids $\Sigma$. Make it of length $\le\tau(\rho(w))+\varepsilon$, and in general
+position after projection. Its projection is a closed curve $c\subset S^\circ$ whose class
+$w'\in F(a,b)$ satisfies $\rho(w')=\rho(w)$. Since $\ker\rho\subseteq\langle\!\langle[a,b]\rangle\!\rangle$,
+$w'$ also has class $d\,h_0$. This is the only place discreteness is used.
+
+\emph{Step 3 (cut and paste).} Resolve every double point of $c$ in the orientation-preserving
+way. This gives disjoint oriented simple closed curves $c_1,\dots,c_N\subset S^\circ$ with
+$\sum\ell(c_i)=\ell(c)$ and $\sum[c_i]=d\,h_0$ in $H_1(S)=\Z^2$.
+\begin{itemize}[leftmargin=*]
+\item A component that bounds a disc, or a disc containing the cone point (or hole), has class
+$0$.
+\item Disjoint nonseparating simple closed curves on a one-holed torus are isotopic. So the
+other components all have class $\pm g$ for one primitive $g$. Since the classes sum to
+$d\,h_0\ne0$, we get $g=\pm h_0$, and at least $d$ components have class $+h_0$.
+\item A simple closed curve in $S^\circ$ of class $h_0$ represents a primitive element of $F(a,b)$
+with abelianization $h_0$. By Nielsen's theorem that element is conjugate to $C_{h_0}$, which is
+primitive \cite{OZ}. By Step 1, each such component has length at least $\tau(\rho(C_{h_0}))$.
+\end{itemize}
+Hence $\tau(\rho(w))+\varepsilon\ge d\,\tau(\rho(C_{h_0}))=\tau(\rho(C_{m,n}))$, using
+$C_{m,n}=C_{h_0}^{\,d}$. Letting $\varepsilon\to0$ and noting that $\tr C_{m,n}>2$ gives the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:iff}
+For a crossing pair, $C_{m,n}$ minimizes $|\tr|$ over all elements of $F(a,b)$ of class $(m,n)$,
+for every $(m,n)\in\Z_{\ge0}^2\setminus\{0\}$, if and only if $\mu\le0$ or $\mu=2-2\cos(\pi/k)$ for an
+integer $k\ge2$, i.e.\ exactly when the associated surface (Lemma~\ref{lem:quad} or \cite{Goldman})
+is a hyperbolic one-holed torus or a hyperbolic orbifold.
+\end{corollary}
+
+\begin{proof}
+``If'' is Theorem~\ref{thm:discrete}. For ``only if'', take $0<\mu<4$ with $\theta/2\pi$ not of the
+form $1/k$. Set $\delta=\theta/4$, so that $|\tr(K^jAB)|/\tr AB=|\sin((2j+1)\delta)|/\sin\delta$.
+\begin{itemize}[leftmargin=*]
+\item If $\theta/2\pi$ is irrational, the values $(2j+1)\delta$ mod $\pi$ are dense, so the ratio
+can be made $<1$.
+\item Otherwise $\theta/2\pi=p/q$ in lowest terms with $1<p<q$, and $\delta=p\pi/2q$. If $p$ is
+odd, it is invertible mod $2q$. Choose $j$ with $(2j+1)p\equiv1\pmod{2q}$; the ratio is then
+$\sin(\pi/2q)/\sin(p\pi/2q)<1$.
+\item If $p$ is even, then $q$ is odd. Take $2j+1=q$; then $(2j+1)\delta=p\pi/2\in\pi\Z$, and
+$\tr(K^jAB)=0$.
+\end{itemize}
+In each case $C_{1,1}=AB$ is not minimal. (We do not claim that $\langle A,B\rangle$ is
+non-discrete at the rational angles $p/q$ with $p>1$: there $K$ has finite order, and exotic
+discrete examples are not excluded. The dichotomy is between orbifold and non-orbifold cone
+angle.)
+\end{proof}
+
+\begin{remark}
+Steps 1 and 3 hold for every crossing pair; only Step 2 needs discreteness. For non-discrete
+cone tori the translation length of $\rho(K^jAB)$ is not realized by any curve in $S^\circ$, and
+the formula shows it can be arbitrarily small. Numerically, all cyclically reduced words of
+length $\le15$ satisfy Theorem~\ref{thm:discrete} at $k=7$, and all of length $\le13$ do so for
+$\mu\in[-1.5,0)$. The rational-angle computation was checked with explicit matrices for all
+$p/q$ with $q\le12$.
+\end{remark}
 
 \paragraph{Spectral radius and ergodic optimization.} Theorem~\ref{thm:main} says that, for
 crossing pairs and a fixed frequency, the balanced periodic product minimizes the spectral
@@ -438,6 +560,12 @@ comparisons with extreme parameters. Two independent adversarial readings found 
 presentational gaps, which are fixed here. The argument has not yet been reviewed by a specialist.
 
 \begin{thebibliography}{9}
+\bibitem{Goldman} W.~M.~Goldman, The modular group action on real $SL(2)$-characters of a
+one-holed torus, \emph{Geom.\ Topol.} 7 (2003) 443--486.
+\bibitem{KMS} A.~Karrass, W.~Magnus, D.~Solitar, Elements of finite order in groups with a
+single defining relation, \emph{Comm.\ Pure Appl.\ Math.} 13 (1960) 57--66.
+\bibitem{OZ} R.~P.~Osborne, H.~Zieschang, Primitives in the free group on two generators,
+\emph{Invent.\ Math.} 63 (1981) 17--24.
 \bibitem{JS} T.~Jørgensen, K.~Smith, On certain semigroups of hyperbolic isometries,
 \emph{Duke Math.\ J.} 61 (1990) 1--10.
 \bibitem{Laskawiec} P.~Laskawiec, Partial classification of spectrum maximizing products for

@@ -1173,3 +1173,73 @@ Status:
 
 Unaffected: the positive-word theorem holds for all crossing pairs (0 < … μ < 4), proved above. That is
 the uniform statement.
+
+## Discrete case: proved (all-words minimality ⇔ orbifold or μ ≤ 0)
+
+**Theorem.** Let (A,B) be a crossing pair with μ ≤ 0 or μ = 2 − 2cos(π/k), k ≥ 2. Then every
+w ∈ F(a,b) of class (m,n) (m,n ≥ 0, not both 0) has |tr w(A,B)| ≥ tr C_{m,n}.
+
+**Corollary (iff).** For a crossing pair, all-words minimality holds in every class iff μ ≤ 0 or
+μ = 2 − 2cos(π/k). Equivalently, the cone torus is an orbifold (cone angle 2π/k), or the pair is
+a Fuchsian one-holed or punctured torus. The full write-up is in paper/ordering.tex (Theorem
+"discrete", Lemma "quad", Corollary "iff").
+
+### Lemma (new, proved): every crossing pair with 0<μ<4 is a cone-torus holonomy
+
+- Let O be the crossing point of the axes. Write A = H_X H_O and B = H_O H_Y (half-turns), so that
+  K = E² with E = H_O H_X H_Y.
+- Let P = Fix(E) = Fix(K). Then AP = H_Y P and ABP = H_O P.
+- Q = (P, AP, ABP, BP) has both diagonals with midpoint O, and they are not collinear (that would
+  force the axes to coincide). So Q is a convex, nondegenerate quadrilateral.
+- The side pairings A: [P,BP]→[AP,ABP] and B: [P,AP]→[BP,ABP] reverse orientation. The
+  four vertices form one cycle.
+- The angle sum α is in {θ, 2π−θ}. By continuity, α − θ is constant on each of {μ<2} and {μ>2},
+  and one evaluation in each gives α = θ.
+- Numerics (`geo/quad.py`): Q is convex for all 2×10⁴ random pairs. |α−θ| < 1e−7 except in 14
+  floating-point-degenerate cases (λ < 1.003, max error 1.1e−4).
+
+### Proof of the theorem (cut-and-paste)
+
+1. **Structure.**
+   - μ ≤ 0: the pair is a Fuchsian one-holed or punctured torus (cited: Goldman 2003).
+   - Orbifold μ: the lemma gives a closed cone torus of angle 2π/k. That is an orbifold, so
+     Γ is discrete, S = H²/Γ, and ker ρ = ⟨⟨[a,b]^k⟩⟩.
+   - Classes h ≠ 0 are hyperbolic: torsion in a one-relator group is conjugate into the
+     relator's root (Karrass–Magnus–Solitar), and parabolics only occur for μ = 0, as powers of K.
+2. **Lower bound (no discreteness needed).** Any curve c in S° = S∖{cone point} freely homotopic to
+   v has ℓ(c) ≥ τ(ρ(v)). Proof: develop it.
+3. **Realization (the only use of discreteness).** H² minus the elliptic fixed points covers S°
+   with deck group Γ. Perturb the axis segment [y, ρ(w)y] off those points. Its projection is a
+   curve c ⊂ S° of length ≤ τ(ρ(w)) + ε, with ρ(w') = ρ(w). Since ker ρ ⊆ ⟨⟨[a,b]⟩⟩, w' has the
+   same class.
+4. **Cut and paste.** Resolve the double points of c, preserving orientation. This gives
+   disjoint simple curves.
+   - Inessential and peripheral components have class 0.
+   - Disjoint nonseparating curves are isotopic, so at least d components have class h₀ (where
+     (m,n) = d·h₀).
+   - Each of these is conjugate to the Christoffel word C_{h₀} (Nielsen; Osborne–Zieschang), so
+     its length is ≥ τ(C_{h₀}) by step 2.
+   - Total: τ(w) ≥ d·τ(C_{h₀}) = τ(C_{m,n}).
+
+Non-discrete cone tori break exactly step 3: τ(ρ(K^j AB)) is not realized by a curve in S°.
+
+### Converse (proved)
+
+The commutator formula |tr(K^jAB)|/tr AB = |sin((2j+1)δ)|/sin δ, with δ = θ/4, gives violations
+in every non-orbifold case:
+- θ/2π irrational: (2j+1)δ mod π is dense, so the ratio can be pushed below 1.
+- θ/2π = p/q in lowest terms with p > 1, p odd: choose (2j+1)p ≡ 1 mod 2q. The ratio is
+  sin(π/2q)/sin(pπ/2q) < 1.
+- p even: q is odd. Take 2j+1 = q; then the trace is exactly 0.
+
+Checked with explicit matrices for all p/q with q ≤ 12 (`geo/rational.py`): min ratio ≥ 1 iff p = 1.
+
+### Caveat and numerics
+
+- We do **not** claim that ⟨A,B⟩ is non-discrete at angles 2πp/q with p > 1. K has finite order
+  there, and exotic discrete groups are not excluded. The clean dichotomy is between orbifold and
+  non-orbifold cone angle.
+- Exhaustive all-words checks: 0 violations at k = 7 (length ≤ 15, 1.3×10⁷ words) and for
+  μ ∈ [−1.5, 0) (length ≤ 13).
+- At μ = 0.3 (non-orbifold) there are also 0 violations up to length 15. That is consistent: the
+  first commutator violation there is K⁵AB, which has length 22.
