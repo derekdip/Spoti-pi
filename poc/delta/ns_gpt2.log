@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2431.15it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (284614 > 1024). Running this sequence through the model will result in indexing errors
+openai-community/gpt2 dense ppl 38.9992 (53s)
+C0 M tau=0: ppl 30.064458 vs dense(window 1) 30.064450 rel 2.62e-07
+C0 P tau=0: ppl 30.064454 vs dense(window 1) 30.064450 rel 1.08e-07
+M tau=0.02: ppl 39.011 (+0.03%) density 0.973 by kind c_attn 0.97, c_proj 0.97, c_fc 0.98
+M tau=0.05: ppl 39.079 (+0.20%) density 0.933 by kind c_attn 0.93, c_proj 0.92, c_fc 0.95
+M tau=0.1: ppl 39.304 (+0.78%) density 0.867 by kind c_attn 0.87, c_proj 0.84, c_fc 0.90
+M tau=0.2: ppl 40.876 (+4.81%) density 0.737 by kind c_attn 0.74, c_proj 0.68, c_fc 0.80
+M tau=0.35: ppl 56.207 (+44.12%) density 0.546 by kind c_attn 0.57, c_proj 0.45, c_fc 0.65
+M tau=0.5: ppl 334.438 (+757.55%) density 0.368 by kind c_attn 0.39, c_proj 0.27, c_fc 0.48
+M tau=0.75: ppl 2209.135 (+5564.57%) density 0.134 by kind c_attn 0.12, c_proj 0.09, c_fc 0.19
+M tau=1.0: ppl 2893.656 (+7319.79%) density 0.046 by kind c_attn 0.04, c_proj 0.03, c_fc 0.07
+P tau=0.02: ppl 38.864 (+-0.35%) density 0.966 by kind c_attn 0.97, c_proj 0.95, c_fc 0.98
+P tau=0.05: ppl 38.448 (+-1.41%) density 0.917 by kind c_attn 0.93, c_proj 0.89, c_fc 0.94
+P tau=0.1: ppl 38.518 (+-1.23%) density 0.838 by kind c_attn 0.86, c_proj 0.78, c_fc 0.89
+P tau=0.2: ppl 39.519 (+1.33%) density 0.692 by kind c_attn 0.74, c_proj 0.59, c_fc 0.78
+P tau=0.35: ppl 56.120 (+43.90%) density 0.493 by kind c_attn 0.56, c_proj 0.35, c_fc 0.62
+P tau=0.5: ppl 554.112 (+1320.83%) density 0.271 by kind c_attn 0.33, c_proj 0.14, c_fc 0.39
+P tau=0.75: ppl 3142.126 (+7956.91%) density 0.078 by kind c_attn 0.08, c_proj 0.03, c_fc 0.13
+P tau=1.0: ppl 4311.110 (+10954.37%) density 0.025 by kind c_attn 0.03, c_proj 0.01, c_fc 0.04
