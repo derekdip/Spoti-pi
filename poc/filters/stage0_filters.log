@@ -1,0 +1,33 @@
+C0b closed form: mu - 4 = omega**4*(C_A**2*C_B*L_A**2*L_B*omega**2 - C_A**2*C_B*L_A*L_B**2*omega**2 + C_A**2*L_B**2 - C_A*C_B**2*L_A**2*L_B*omega**2 + C_A*C_B**2*L_A*L_B**2*omega**2 - 2*C_A*C_B*L_A*L_B + C_B**2*L_A**2)
+C0a worst relative Fricke deviation over 20 random filters: 1.51e-55 | min mu: -1987.1397
+
+C1a: all-escape regime
+ params (1.0, 1.0, 1.7, 0.6) w=2.6 min|tr| depth15 = 4.76
+   alpha0=1/2 c=19.40835 mu=-28.93225 kink=0.0846766113158 g=0.0846766113158 rel=2.5e-59 | gamma' jump=0.1693532226 (nA+nB)g=0.1693532226 rel=2.5e-59
+   alpha0=1/3 c=87.48856 mu=-28.93225 kink=0.00429549120148 g=0.00429549120148 rel=4.5e-57 | gamma' jump=0.0128864736 (nA+nB)g=0.0128864736 rel=4.5e-57
+   alpha0=2/5 c=1693.249 mu=-28.93225 kink=1.14862434845e-5 g=1.14862434845e-5 rel=7.6e-54 | gamma' jump=5.743121742e-5 (nA+nB)g=5.743121742e-5 rel=7.6e-54
+ params (1.0, 1.0, 1.7, 0.6) w=3.3 min|tr| depth15 = 8.89
+   alpha0=1/2 c=75.91914 mu=-221.3468 kink=0.0383786649484 g=0.0383786649484 rel=1.1e-57 | gamma' jump=0.0767573299 (nA+nB)g=0.0767573299 rel=1.1e-57
+   alpha0=1/3 c=665.8134 mu=-221.3468 kink=0.000508206187163 g=0.000508206187163 rel=2.9e-56 | gamma' jump=0.001524618561 (nA+nB)g=0.001524618561 rel=2.8e-56
+   alpha0=2/5 c=50539.09 mu=-221.3468 kink=8.82259945918e-8 g=8.82259945918e-8 rel=3.4e-52 | gamma' jump=4.41129973e-7 (nA+nB)g=4.41129973e-7 rel=3.4e-52
+ params (0.8, 1.5, 2.0, 1.1) w=2.6 min|tr| depth15 = 6.112
+   alpha0=1/2 c=73.42886 mu=-182.0748 kink=0.0339533370503 g=0.0339533370503 rel=2.2e-58 | gamma' jump=0.0679066741 (nA+nB)g=0.0679066741 rel=2.2e-58
+   alpha0=1/3 c=435.9252 mu=-182.0748 kink=0.000978723738602 g=0.000978723738602 rel=6.3e-56 | gamma' jump=0.002936171216 (nA+nB)g=0.002936171216 rel=6.3e-56
+   alpha0=2/5 c=32003.38 mu=-182.0748 kink=1.81675237046e-7 g=1.81675237046e-7 rel=1.7e-52 | gamma' jump=9.083761852e-7 (nA+nB)g=9.083761852e-7 rel=1.7e-52
+ params (0.8, 1.5, 2.0, 1.1) w=3.3 min|tr| depth15 = 11.068
+   alpha0=1/2 c=235.8039 mu=-1099.548 kink=0.0196537553047 g=0.0196537553047 rel=3.0e-57 | gamma' jump=0.03930751061 (nA+nB)g=0.03930751061 rel=3.0e-57
+   alpha0=1/3 c=2587.92 mu=-1099.548 kink=0.000164760821776 g=0.000164760821776 rel=4.1e-55 | gamma' jump=0.0004942824653 (nA+nB)g=0.0004942824653 rel=4.1e-55
+   alpha0=2/5 c=610230.7 mu=-1099.548 kink=2.96348744457e-9 g=2.96348744457e-9 rel=5.0e-51 | gamma' jump=1.481743722e-8 (nA+nB)g=1.481743722e-8 rel=4.8e-51
+C1a: 12/12 within 1e-4
+
+C1b: direct Lyapunov (2e6 sections) 1.48784900 | N from Fibonacci words 1.487848754, 1.487848754 | rel 1.64e-07
+
+C2a: mixed regime
+ params (1.0, 1.0, 1.7, 0.6): first mixed w = 1.69, min|tr| depth10 = 0.009106
+   alpha0=1/2 c=-2.017899 mu=7.216409 kink=3.77792386998 g=nan rel=+inf | gamma' jump=7.55584774 (nA+nB)g=nan rel=+inf
+   alpha0=1/3 c=-2.640745 mu=7.216409 kink=-2.50496252047 g=nan rel=+inf | gamma' jump=7.514887561 (nA+nB)g=nan rel=+inf
+   alpha0=2/5 c=4.472656 mu=7.216409 kink=-0.224353196446 g=-0.224353196446 rel=7.6e-59 | gamma' jump=1.121765982 (nA+nB)g=-1.121765982 rel=2.0
+ params (0.8, 1.5, 2.0, 1.1): first mixed w = 1.82, min|tr| depth10 = 1.975
+   alpha0=1/2 c=6.851792 mu=7.257878 kink=-0.078889565156 g=-0.078889565156 rel=5.4e-58 | gamma' jump=0.1577791303 (nA+nB)g=-0.1577791303 rel=2.0
+   alpha0=1/3 c=8.244186 mu=7.257878 kink=-0.0522736930348 g=-0.0522736930348 rel=4.7e-58 | gamma' jump=0.1568210791 (nA+nB)g=-0.1568210791 rel=2.0
+   alpha0=2/5 c=54.51256 mu=7.257878 kink=-0.00109841154872 g=-0.00109841154872 rel=7.6e-57 | gamma' jump=0.005492057744 (nA+nB)g=-0.005492057744 rel=2.0
