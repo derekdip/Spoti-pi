@@ -757,3 +757,85 @@ q^j decay.
 **Next target.** Prove H_c for adjacent WM swaps in the path form: bad multi-arc pairs at
 level T are covered by good pairs with multiplicities binom(n−2j, c−2j), using only
 "D positive symmetric excursion".
+
+## Session 2026-12-10 (cont. 13): the swap lemma (proved) and the coprime reduction
+
+### Swap lemma (proved)
+
+**Statement.** Let a single adjacent move (one A moved from run i to run i+1) be a WM move,
+i.e. (Prop. B) D_r ≥ 1 for 1 ≤ r ≤ n−1. Then for every c, every r and every convex φ, H_c
+weakly decreases. Hence (Lemma 2) the q^j-weighted K_R law decreases in convex order for every
+q ∈ (0,1] and every r, and tr W decreases for every crossing pair.
+
+**Proof.**
+
+*Reduction.* Use left coordinates t = i − p (mod n): t = 0 is the run losing a unit,
+t = n−1 the run gaining it, ℓ_t = k_{i−t}, d_t = ℓ_t − ℓ_{n−1−t}. H_c is a uniform sum over
+configurations (C, S): C a c-set of bonds ((t,t+1) and the special bond b* = (n−1,0)), S a
+union of C-blocks, |S| = r. Only two classes change:
+- L (0 ∈ S, n−1 ∉ S): x = Σ_S ℓ drops by 1;
+- R (n−1 ∈ S, 0 ∉ S): x rises by 1.
+
+Both classes force b* ∈ C. For ψ_T = (· − T)_+ the change is #{R : x ≥ T} − #{L : x ≥ T+1}.
+Means are preserved (the reflection σ: t ↦ n−1−t is a bijection L ↔ R). So it suffices to
+give an injection Φ: R → L with x(Φ) ≥ x + 1.
+
+*The map.* Pair t with n−1−t. For (C, S) ∈ R let m be the least t ≥ 1 such that
+- pair t is symmetric (t, n−1−t both in S or both out — automatic at the self-paired
+  middle when n is odd), or
+- both bond (t−1,t) and its mirror (n−1−t, n−t) lie in C,
+
+or m = n/2 if neither happens before the middle (n even). Φ reflects S and C on the outer
+region O = [0,m) ∪ [n−m, n): t ↦ n−1−t on positions, (t,t+1) ↦ (n−2−t, n−1−t) on bonds inside
+O and on the two border bonds (which are swapped). S and C are fixed in the middle.
+
+*Facts.*
+1. For t < m all pairs are "anti" with the same orientation (0 ∉ S ∋ n−1 at t = 0). An
+   orientation switch between t−1 and t would make both (t−1,t) and its mirror boundaries of
+   S, hence both in C, contradicting minimality of m.
+2. Φ(C,S) is a configuration. Inside O, boundaries and cuts are mirrored together. At the
+   borders: if pair m is symmetric, S″ has a boundary at (m−1,m) iff S had one at the mirror
+   bond, which is then in C, and its image (m−1,m) is in C″ (same on the other side). If both
+   border bonds are cuts, they remain cuts.
+3. |S| and |C| are preserved, b* stays a cut, and Φ(C,S) ∈ L.
+4. m is unchanged by Φ (symmetric pairs and "both mirror bonds cut" are reflection-invariant),
+   so Φ is an involution R ↔ L.
+5. x(Φ) − x = Σ_{t<m} (ℓ_t − ℓ_{n−1−t}) = D_m ≥ 1. ∎
+
+Mechanical check (`wm_bij.py`): 27,233 random R-configurations — validity, |C|, |S|,
+involution and gain = D_m: 0 violations.
+
+**Corollary (proved).** If W′ is obtained from W by a chain of adjacent letter swaps, each a
+WM move, then tr W′ ≤ tr W for every crossing pair (μ < 4), and the q^j-weighted K_R laws
+decrease in convex order.
+
+### Existence of WM swaps (empirical; `wm_exist.c`, all primitive necklaces N ≤ 22)
+
+| N | primitive unbalanced | with no adjacent WM swap |
+|---|---|---|
+| 3–15, 17, 19, 21 | all | **0** |
+| 16 / 18 / 20 / 22 | 4,072 / 14,526 / 52,369 / 190,547 | 6 / 8 / 43 / 64 |
+
+All stuck words have gcd(#1, N) > 1, where the Christoffel target C = C′^d is periodic.
+
+**Coprime case.** If gcd(#A, #B) = 1, every word with those counts is primitive, and WM moves
+strictly lower Σ squares of window counts, so chains terminate at C. Thus
+
+  **ordering theorem (μ < 4), coprime letter counts ⇐ Existence lemma:** every unbalanced
+  cyclic word with coprime letter counts has an adjacent swap "10" → "01" whose left reading
+  beats its right reading strictly at every length 1..N−1 (Prop. B in word form).
+
+The lemma is verified for all N ≤ 22. **Not proved.** It is a pure combinatorics-on-words
+statement.
+
+### gcd > 1 (open; fail-as-written records)
+- Non-adjacent σ-dominant transfers (`wm_gen.py`): transfer a→b with every arc ∋ a ∌ b
+  having K ≥ K(mirror) + 1. The bijection is expected to extend with two growth fronts —
+  this is **not** checked. These transfers rescue 49 of the 57 stuck words (N ≤ 20).
+- 8 words are **local minima of WM under every single transfer**, in both views
+  (`wm_gen2.py`), e.g. (0011)³0101, (0011)⁴0101 and (00011)³00101: of the form
+  U^{d−1}·C′ with U another block of the same content. So no chain of WM single moves reaches
+  C from them.
+- The theorem still holds for all 8 (G_q(C) ≤ G_q(W), 7 values of q, both views:
+  0 failures, `wm_hard.py`). A gcd > 1 proof needs a block-level argument (e.g. treat U and
+  C′ as two letters X, Y and compare tr X^{d−1}Y with tr Y^d) or a direct proof of WM.
