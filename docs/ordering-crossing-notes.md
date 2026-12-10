@@ -390,7 +390,7 @@ Code: `poc/ordering/` — `coefpos.py`, `sc_test.py`, `spos.py`, `segform.py`, `
 ### Step A: normal form for every crossing pair (proved)
 Start from A = diag(λ, λ⁻¹) and B = [[p, r],[r, q]] with pq − r² = 1.
 1. Conjugating by a diagonal matrix gives B ≅ [[p, r²],[1, q]].
-2. That equals q·diag(q⁻², 1)·B′_s, with B′_s := [[1+s, s],[1, 1]] and **s = r²**.
+2. That is diagonally conjugate to q·diag(q⁻², 1)·B′_s *(corrected after review: not equal — the off-diagonals differ; the diagonal conjugation commutes with A, so traces are unaffected)*, with B′_s := [[1+s, s],[1, 1]] and **s = r²**.
    - Check: t′ = q⁻² and γ = q give det = 1, the right off-diagonal product, and t′γ(1+s) = (1+r²)/q = p.
 3. The scalar q and the factor λ^{−kᵢ} are common to all words of a given composition, so they cancel in
    comparisons.
@@ -846,6 +846,10 @@ statement.
 ## Session 2026-12-10 (cont. 14): existence lemma proved — THEOREM for coprime letter counts
 
 ### Existence lemma (proved)
+*(Convention, added after review: letter 1 = A, so "10"→"01" is "A B_{i+1}" → "B_{i+1} A", the
+transfer i → i+1 of the swap lemma. The other labeling reduces to this by word reversal:
+tr(rev W) = tr(Wᵀ) = tr W, since A is diagonal and B symmetric.)*
+
 Let W be a cyclic binary word of length N with m ones, α = m/N, and
 h(t) = #{ones in W_0..W_{t−1}} − tα (periodic, since h(N) = 0).
 
@@ -936,8 +940,16 @@ remainder Y_j (|Y_j| < P′). A long segment's block is a cyclic word with m′ 
 are balanced, hence a rotation of C′. Also Σ_j K_j = N_L/P′ − O(n′) = Ld + O(1).
 (Checked: the count is exactly 2n′ for every (m,n), L tested; `gcd_lim.py`.)
 
-**Step 4 (right side).** Each X_j is a positive matrix conjugate to C′ (same ρ′ = ρ(C′)), so
-X^K ≥ κ ρ′^K Π_X entrywise for all K ≥ 1, with Π_X the positive Perron projector and κ > 0.
+**Step 4 (right side).** *(Corrected after review: the original text claimed every X_j is
+conjugate to C′; that holds only for blocks with K_j ≥ 2.)* Fix K₀ such that
+X^K ≥ ½ ρ′^K Π_X entrywise for every rotation X of C′ and every K ≥ K₀. Here ρ′ = ρ(C′), and
+Π_X is the Perron projector, strictly positive because every block containing a B is a strictly
+positive matrix (A positive diagonal, B > 0). Every segment with K_j ≥ K₀ is X_j^{K_j}·Y_j with
+X_j a rotation of C′. All other material — short blocks, remainders, and all-A pieces A^k,
+which are positive diagonal — is lumped into bounded products Z drawn from a finite set of
+nonnegative invertible matrices. Every row and column of such a Z has a positive entry, so
+vᵀZu > 0 for positive v, u, uniformly in L. At most 2n′ segments occur, and the K_j with
+K_j < K₀ cost O(1) total length.
 There are finitely many possible X_j and Y_j, and a bounded number of segments, so
 tr C_L ≥ κ′ ρ′^{Σ K_j}. Hence liminf (1/L) log tr C_L ≥ d log ρ′ = log ρ(C).
 
@@ -968,3 +980,36 @@ these notes (μ < 0 was already covered; it is also covered by this proof). Ever
 this session's own arguments plus mechanical checks; no external review yet. The weakest links
 to re-read are the cut-decomposition bookkeeping (Lemma 2) and the border cases of the
 reflection bijection (both checked mechanically: `wm_bij.py`, `wm_Hc.py`).
+
+## Adversarial review (2026-12-10)
+
+Two independent reviewers were each given the claim and these notes, told to assume the
+proof may be wrong, and asked to build their own checks rather than rerun the scripts here.
+
+**Reviewer 1 — normal form, resummation, cut decomposition, swap lemma: all SOUND.**
+- Re-derived the resummation independently: transfer matrix over σ ∈ {±}ⁿ, with
+  #(+−) = j and #(++) = |R| − j. Checked exactly with rationals on 400 cases.
+- Re-implemented Φ and enumerated all 14,757 R-configurations for n = 2..10: 0 violations.
+- Brute-forced the swap lemma's conclusion: 812,868 H_c checks, 0 violations. The hypothesis
+  is tight: all 3,828 moves violating D_r ≥ 1 break some H_c.
+- Wording fix: Step A item 2 said "equals" where it should say "diagonally conjugate"
+  (applied above).
+- Also noted: the chain only needs "word form ⇒ run form" of Prop. B, which has a direct
+  proof. Take the right window of r full runs (length ℓ = r + K_right); P(ℓ) ≥ 1 forces the
+  left window of length ℓ inside r runs, so K_left ≥ K_right + 1.
+
+**Reviewer 2 — Props A/B, existence lemma, gcd > 1 limit, coverage: all SOUND, two gaps fixed.**
+- Gap: Step 4 of cont. 15 wrongly called every block a rotation of C′ — fixed above.
+- Gap: the letter convention 1 = A was unstated — fixed above.
+- Brute force (own code):
+  - argmax-h swap strict WM: 1,338/1,338 coprime necklaces;
+  - C_L structure: m, n ≤ 8, L ≤ 12n, 0 failures;
+  - three forms of the WM condition agree: 8,286/8,286.
+
+**Direct attacks on the theorem** (90- and 80-digit arithmetic, random SL₂ conjugation, λ from
+1+10⁻⁸ to 10⁴, r from 10⁻⁸ (μ → 4) to 10⁵ (μ → −∞), gcd > 1 included):
+279,396 + 5,573 comparisons, **0 violations**.
+
+Verdict: no logical errors found; all gaps were presentational and have been patched. Still
+pending: review by a human expert and a literature check (the result may be known in some form,
+e.g. in work on cone tori / Bowditch conditions or ergodic optimization).
