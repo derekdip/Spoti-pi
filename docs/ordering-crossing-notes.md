@@ -441,3 +441,24 @@ analysis.
 Natural proof attempts:
 - induction along the Christoffel tree, using the Sturmian morphisms;
 - a direct transport (Hall-marriage) construction pairing the sums for k with those for the balanced word.
+
+### CML: larger rings and a cleaner form
+**More evidence.** n ∈ {9, 10}, n + m ≤ 16: **935,694 per-(L, r) checks, 0 failures** (`seg_major_big.py`). The
+total is now about 1.09M checks with no failure.
+
+**Interval form (equivalent).** A valid (M, R) is the same thing as L nonempty, pairwise disjoint intervals
+I₁, …, I_L in cyclic order, where neighbouring intervals may touch. Then K_R = Σᵢ (window sum over Iᵢ).
+
+**Discrepancy form.**
+- Write prefix sums as P(x−1) = xα − δ(x), with α = m/n.
+- Then K_R − rα = Σᵢ ( δ(startᵢ) − δ(endᵢ + 1) ), an alternating sum of δ at the 2L interval boundaries.
+- Christoffel: δ_C(x) = {xα + const}. Its values are equally spaced, and its range is < 1.
+- Any other word: δ_k = δ_C + h, with h integer-valued and δ(x+1) − δ(x) ∈ α − Z_{≥0}.
+
+**CML in this form.** Among all admissible discrepancy functions, the one with range < 1 gives the least spread
+(in majorization order) multiset of alternating boundary sums, for every (L, r).
+
+**Useful facts for a proof.**
+- A unit transfer of one A between runs changes δ by ±(the indicator of an interval).
+- The partial sums of a boundary pattern over any interval lie in {−1, 0, 1}.
+- So each transfer moves every value of the multiset by at most 1.
