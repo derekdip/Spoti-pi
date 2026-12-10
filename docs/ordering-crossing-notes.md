@@ -212,3 +212,49 @@ magnetization-comparison lemma (TL)**:
 - the reduction is proved;
 - TL is verified extensively;
 - TL itself is unproved.
+
+## Session 2026-12-10 (cont. 2): exact transfer criterion, small cases, choosing the pair
+Code: `poc/ordering/` — `pq_criterion.py`, `rules.py`, `rule_stress.py`, `asym.py`, `tl_check17.py`.
+
+### Exact criterion (proved; numerical agreement 183,680/183,680)
+Split the ring at sites i and j:
+- P = B A^{k_{i+1}} B ⋯ A^{k_{j−1}} B, the stretch from i to j;
+- Q = B A^{k_{j+1}} B ⋯ A^{k_{i−1}} B, the stretch from j back to i.
+
+With D = kᵢ − kⱼ ≥ 2:
+
+  Z(k − eᵢ + eⱼ) ≤ Z(k) ⇔ P₂₁·Q₁₂ ≤ λ^{2(D−1)}·P₁₂·Q₂₁ ⇔ α(Q) − α(P) ≤ 2(D − 1),
+
+where α(W) := log_λ(W₁₂/W₂₁) is the lopsidedness of a stretch.
+
+**Derivation.** With A = diag(λ, λ⁻¹),
+tr(A^{kᵢ−t} P A^{kⱼ+t} Q) = const + P₁₂Q₂₁·λ^{d} + P₂₁Q₁₂·λ^{−d}, where d = kᵢ − kⱼ − 2t.
+
+**Basic facts.**
+- B is symmetric, so W^T = W reversed. Hence α(reversed W) = −α(W), and **α(palindrome) = 0**.
+
+### Consequences (proved)
+- **TL holds for n ≤ 3 B's.** Every pair is adjacent, so the stretches are B, or B A^c B; both are palindromes.
+  Hence the crossing-case theorem holds for every word with at most 3 B's (or at most 3 A's), for all μ < 4.
+- **TL holds for n = 4 when some largest and smallest run are opposite.** Then both stretches are B A^c B.
+
+### Obstacles
+- **α is not bounded by the spread of the runs.** |α|/(max c − min c) reaches 2.26 when λ is near 1. That is
+  an entropy effect from the number of possible domain-wall positions. So TL needs a joint argument about the
+  two stretches, not a bound for each one separately.
+- **Selection rules tested.**
+
+  | rule | tests | failures |
+  |---|---|---|
+  | closest pair | 78,980 | 32 |
+  | farthest pair | 78,980 | 73 |
+  | "most-sandwiched max → least-sandwiched min, ties to the closest" | 78,980 | 0 |
+  | same rule, 10 extreme parameter sets, n+m ≤ 17, 40 digits | 88,320 each | 27, all at one setting (A ≈ B ≈ I, λ = e^0.01) |
+
+  At that setting, TL itself (some largest→smallest pair) still has **0 failures** (`tl_check17.py`). The
+  correct selection rule depends on the parameters.
+
+### Status
+- Crossing-case theorem: proved for words with ≤ 3 of either letter.
+- In general, it is equivalent to TL. TL has 0 failures in every test so far: about 205k random-parameter
+  cases, about 128k extreme cases, and 88k at n+m ≤ 17.
