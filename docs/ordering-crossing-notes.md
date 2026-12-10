@@ -1491,3 +1491,22 @@ NO-GO for anti-parallel as a clean theorem: elliptic products appear, and there 
 - **Morris 1510.00209:** now cited.
 
 **Correction to an earlier "applications" claim.** 1D Schrödinger transfer matrices T_v = [[E−v, −1],[1, 0]] with two values a, b have μ = 4 + (a−b)² ≥ 4 (sympy). They are NEVER crossing; in common gaps they are co-parallel. So the crossing theorem does not apply to diagonal-disorder Schrödinger operators. What applies is Thm cop: at fixed density the segregated arrangement minimizes ρ, while Jørgensen–Smith says the balanced one maximizes. Crossing pairs need a different model (e.g. hopping disorder); not checked.
+
+## Higher dimension: Stage 0 (EXPLORATORY, post-hoc classes)
+
+**Reformulation.** In 2×2, crossing pairs (μ < 4) are exactly the non-commuting pairs that can be conjugated together to positive definite matrices. Orthogonally diagonalize A; then B is symmetric PD, and conjugating by a sign makes r > 0. So the main theorem says: *for 2×2 PD A, B, Christoffel words minimize the trace.* Our matching (all-word) case of Araki–Lieb–Thirring is tr((AB)^n) ≤ tr(AⁿBⁿ).
+
+**Does it extend to d ≥ 3?** Exhaustive search over cyclic words, N ≤ 11–14 (`poc/ordering/dim3/`):
+
+| class (d = 3..5) | Christoffel minimizes tr | Christoffel minimizes ρ |
+|---|---|---|
+| general PD, moderate conditioning | 0 violations / 5780 | 0 / 2597 |
+| general PD, ill-conditioned | **FALSE**: 7 classes (negative traces, e.g. tr = −4e12 vs +2e10) | **FALSE**: 3 classes |
+| A positive diagonal, B PD with positive entries | 0 / 2597 + 0 / 2200 (ill-conditioned) | 0 / 2597 |
+| A positive diagonal, B TP2 | 0 / 2200 | — |
+| A, B both PD and entrywise positive | 0 / 3300 | — |
+| A positive diagonal, B positive but NOT PD | fails in 5 / 12 pairs | — |
+
+- The clustered word AᵐBⁿ was the maximizer in every general-PD case (0 / 5780). This is the Ando–Hiai–Okubo / Plevnik direction.
+- **The local inequality (★) FAILS for d ≥ 3**: 4992 / 200k for general PD, and 127 / 3000 even in the positive class (all at d = 5). So the submodularity proof does not transfer. Words in ≥ 3×3 PD matrices can also have negative trace (32 / 200k).
+- **Conjecture (d ≥ 3, open):** if A, B are PD and entrywise positive in a common basis, Christoffel words minimize the trace and the spectral radius. Failed: the version for all PD pairs (counterexamples above).
