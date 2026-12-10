@@ -1366,3 +1366,43 @@ excluded.
 - It connects to Sturmian Schrödinger operators: same-side hyperbolic energies give co-parallel pairs with μ = 4 + V².
 
 NO-GO for anti-parallel as a clean theorem: elliptic products appear, and there is no pattern.
+
+## Third review (submodularity / uniqueness section): SOUND, minor fixes applied
+
+- The reviewer re-ran the certificate. It has 61 terms, no negative coefficients, and every term contains dP or dQ.
+- They confirmed the identity r²(λ²−1)² = (4−μ)λ² and that p² divides the raw numerator.
+- They confirmed that p₂₂, q₂₂ > 0 for words.
+- Covers / induction / modularity were proved independently; uniqueness was checked exhaustively at 60 digits; the Farey identity reduces to s² − xys + x² + y² = 4.
+- Fixes applied:
+  - off-by-one labelling of the raise;
+  - the symbol m is no longer reused for the meet;
+  - the lemma statement now says "crossing pair";
+  - the defect asymptotic is stated as holding only for large traces;
+  - the origin of the denominator is now spelled out.
+
+## Co-parallel pairs: clustered words minimize (PROVED; paper Thm "cop")
+
+**Normal form.** Use the cone [att_B, rep_A]. Then A = [[λ,0],[u,1/λ]] and B = [[κ,w],[0,1/κ]], with λ, κ > 1 and u, w > 0. Every such pair is co-parallel: μ − 4 = uw·(positive).
+
+**Expansion.** tr W = Σ_j (uw)^j S_j(W), where S_j sums over alternating choices b < a < b < a … of positions.
+- S_0 is the same for every word.
+- For j ≥ 2, S_j(A^mB^n) = 0, since an alternating choice needs two A-runs.
+- S_1 = λ^{m−1}κ^{n−1} Σ_{(b,a)} λ^{−2α} κ^{−2β}.
+
+**Key lemma.** N(i,j) := #{(b,a): α ≥ i, β ≥ j} ≥ (m−i)(n−j).
+- Write N(i,j) = Σ_b (m − max(i, g_b)), where g_b is a sum of j consecutive A-gaps.
+- (g_b) is majorized by the clustered vector, and m − max(i, ·) is concave, so Karamata gives the bound.
+- Abel summation finishes the proof.
+
+**Checks.**
+- The lemma held in 68,688 cases (N ≤ 14).
+- The S_1 formula matches the exact w-coefficient.
+- Coefficientwise domination held in 784/784 cases.
+
+**Failed route (recorded).** A co-parallel analogue of the local inequality (★):
+- It holds for words (20k/20k).
+- It is FALSE for general nonnegative P, Q in the triangular form (4919/20000 fail).
+- It is also false for matrices preserving both extreme invariant cones (149/756 fail).
+- There is no certificate in any of the 4 natural cone coordinates (mixed signs).
+- The μ = 4 surface does not divide the difference.
+- So a submodularity proof of Jørgensen–Smith needs more of the semigroup structure. Open.

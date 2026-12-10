@@ -106,6 +106,7 @@ configurations''.
 \item \S\ref{sec:gcd}: a limit argument for $\gcd(m,n)>1$.
 \item \S\ref{sec:sub}: a second proof via strict submodularity of $\log\tr$ on height functions, which
 also gives uniqueness of the minimizer.
+\item \S\ref{sec:cop}: co-parallel pairs, where the clustered word $A^mB^n$ minimizes.
 \item \S\ref{sec:erg}: the ergodic version (Sturmian measures minimize the Lyapunov exponent).
 \item \S\ref{sec:geom}: words with inverses. Minimality over a whole homology class holds iff
 the cone angle is $2\pi/k$ or $\mu\le0$ (Theorem~\ref{thm:discrete}, Corollary~\ref{cor:iff}).
@@ -400,7 +401,9 @@ Q=1$, and $p_{22},q_{22}>0$. Expanding,
 \]
 Here $\Pi$ is a polynomial with $61$ monomials, all with positive coefficients, and each monomial
 contains $\det P$ or $\det Q$. Setting $p_{12}=p_{21}=q_{12}=q_{21}=0$ leaves a nonzero sum of
-positive terms. Hence $\Pi>0$. (The expansion is a routine computer-algebra calculation; the
+positive terms. Hence $\Pi>0$. (The prefactor comes from $r^2(\lambda^2-1)^2=(4-\mu)\lambda^2$, which follows from
+$4-\mu=\det(AB-BA)=r^2(\lambda-\lambda^{-1})^2$, and from a factor $p^2$ dividing the raw numerator.
+The expansion is a routine computer-algebra calculation; the
 script is in the repository, \texttt{poc/ordering/erg/star\_sym2.py}.)
 \end{proof}
 
@@ -408,7 +411,7 @@ The factor $4-\mu$ is the same quantity as in $\det(AB-BA)=4-\mu$. For non-cross
 inequality need not hold; see \S\ref{sec:geom}.
 
 \begin{lemma}[local-to-global]\label{lem:l2g}
-$F$ is strictly submodular on $\mathcal H_{m,N}$: for incomparable $h,h'$,
+For a crossing pair, $F$ is strictly submodular on $\mathcal H_{m,N}$: for incomparable $h,h'$,
 \[
 F(h\wedge h')+F(h\vee h')<F(h)+F(h').
 \]
@@ -416,21 +419,21 @@ F(h\wedge h')+F(h\vee h')<F(h)+F(h').
 
 \begin{proof}
 \emph{Covers.} The elements covering $g$ are $g+e_i$, where $e_i$ raises $g$ by one at the
-positions $i+N\Z$. Such a raise is allowed exactly when the letters at $(i,i+1)$ are $BA$, and it
-turns them into $AB$. Two distinct covers $g+e_i$ and $g+e_j$ sit at non-adjacent positions, and
+positions $i+N\Z$. Such a raise is allowed exactly when the two steps of $g$ into and out of position $i$ read $BA$,
+and it turns them into $AB$. Two distinct covers $g+e_i$ and $g+e_j$ sit at non-adjacent positions, and
 their join is $g+e_i+e_j$. For this ``diamond'' the claimed inequality is
 Proposition~\ref{prop:star}, with $P$ and $Q$ the two arcs between the positions.
 
 \emph{Induction.} The interval $[h\wedge h',h\vee h']$ is a finite graded distributive lattice.
 Induct on $s(x,y)=\operatorname{rk}x+\operatorname{rk}y-2\operatorname{rk}(x\wedge y)$. Let
-$m=x\wedge y$, with $x,y$ incomparable. If both cover $m$, use the diamond. Otherwise, say
-$m<x'<x$ with $x'$ covering $m$.
+$g=x\wedge y$, with $x,y$ incomparable. If both cover $g$, use the diamond. Otherwise, say
+$g<x'<x$ with $x'$ covering $g$.
 \begin{itemize}[leftmargin=*]
-\item Then $x'\wedge y=m$, and by distributivity $x\wedge(x'\vee y)=x'$ and $x\vee(x'\vee y)=x\vee
+\item Then $x'\wedge y=g$, and by distributivity $x\wedge(x'\vee y)=x'$ and $x\vee(x'\vee y)=x\vee
 y$.
 \item Both pairs $(x',y)$ and $(x,x'\vee y)$ are incomparable, and they have smaller $s$ (by
 modularity of rank).
-\item So the induction gives $F(m)+F(x'\vee y)<F(x')+F(y)$ and $F(x')+F(x\vee y)<F(x)+F(x'\vee y)$.
+\item So the induction gives $F(g)+F(x'\vee y)<F(x')+F(y)$ and $F(x')+F(x\vee y)<F(x)+F(x'\vee y)$.
 Adding them proves the claim.
 \end{itemize}
 \end{proof}
@@ -462,6 +465,80 @@ particular for crossing translates.
 \item Theorem~\ref{thm:uniq} held in exhaustive tests at $60$ digits for $1589$ classes with
 $N\le14$ (many with $\gcd>1$).
 \end{itemize}
+
+\section{Co-parallel pairs: clustered words minimize}\label{sec:cop}
+
+Let $A,B\in SL_2(\R)$ be hyperbolic with disjoint, \emph{co-parallel} axes, i.e.\ $\mu>4$ and
+$\tr AB>\tfrac12\tr A\tr B$ (with $\tr A,\tr B>2$). For these pairs Jørgensen and Smith showed that
+balanced words \emph{maximize} the trace \cite{JS}. The minimization side has a short answer.
+
+\begin{theorem}\label{thm:cop}
+For a co-parallel pair and all $m,n\ge1$, every $W\in\mathcal W_{m,n}$ satisfies
+$\tr W\ge\tr(A^mB^n)$, with equality only if $W$ is a rotation of $A^mB^n$.
+\end{theorem}
+
+\begin{proof}
+\emph{Normal form.} On $\mathbb{RP}^1$ the fixed points of a co-parallel pair occur in the order
+$\mathrm{att}_B,\mathrm{att}_A,\mathrm{rep}_A,\mathrm{rep}_B$. Taking the attracting direction of
+$B$ and the repelling direction of $A$ as basis vectors, and then rescaling diagonally, gives
+\[
+A=\begin{pmatrix}\lambda&0\\u&\lambda^{-1}\end{pmatrix},\qquad
+B=\begin{pmatrix}\kappa&w\\0&\kappa^{-1}\end{pmatrix},\qquad \lambda,\kappa>1,\ u,w>0 .
+\]
+Conversely every such pair is co-parallel, since $\mu-4=uw\cdot(\text{positive})$ and
+$\tr AB-\tfrac12\tr A\tr B>0$.
+
+\emph{Expansion.} Write $A=\mathrm{diag}(\lambda,\lambda^{-1})+uE_{21}$ and
+$B=\mathrm{diag}(\kappa,\kappa^{-1})+wE_{12}$, and expand $\tr W$ over index paths. An off-diagonal
+factor at a $B$ switches the index from $1$ to $2$, and one at an $A$ switches it back. So the
+chosen positions alternate cyclically, $b_1<a_1<b_2<a_2<\cdots$, and
+\[
+\tr W=\sum_{j\ge0}(uw)^jS_j(W),\qquad S_j\ge0 .
+\]
+\begin{itemize}[leftmargin=*]
+\item $S_0=\lambda^m\kappa^n+\lambda^{-m}\kappa^{-n}$ for every $W$.
+\item For $j\ge2$ an alternating choice needs at least two runs of $A$. So
+$S_j(A^mB^n)=0\le S_j(W)$, with strict inequality for $j=2$ when $W$ is not a rotation of
+$A^mB^n$.
+\item For $j=1$, each pair $(b,a)$ is admissible. With $\alpha,\beta$ the numbers of $A$'s and $B$'s
+strictly between $b$ and $a$ (reading forward from $b$),
+\[
+S_1(W)=\lambda^{m-1}\kappa^{n-1}\sum_{(b,a)}x^{\alpha}y^{\beta},\qquad x=\lambda^{-2},\ y=\kappa^{-2}\in(0,1).
+\]
+\end{itemize}
+
+\emph{The $j=1$ term.} Let $N(i,j)=\#\{(b,a):\alpha\ge i,\beta\ge j\}$. For each $b$, $\alpha$ takes
+each value $0,\dots,m-1$ once, and for each $a$, $\beta$ takes each value $0,\dots,n-1$ once. So
+$N(i,0)$ and $N(0,j)$ do not depend on $W$. Two-dimensional Abel summation then gives
+\[
+\sum x^\alpha y^\beta=C+\sum_{i,j\ge1}N(i,j)\,(x^i-x^{i-1})(y^j-y^{j-1}),
+\]
+with $C$ independent of $W$ and all coefficients of $N(i,j)$ nonnegative. It remains to show
+$N(i,j)\ge(m-i)(n-j)$, which is the value for $A^mB^n$.
+
+Let $c_1,\dots,c_n$ be the numbers of $A$'s in the cyclic gaps after the successive $B$'s, and let
+$g_b$ be the sum of $j$ consecutive gaps starting at $b$. Then
+\[
+N(i,j)=\sum_b\big(m-\max(i,g_b)\big).
+\]
+The vector $(g_b)$ has sum $jm$ and entries in $[0,m]$, so it is majorized by the vector with $j$
+entries equal to $m$ and the rest $0$, which is the clustered case. The function
+$g\mapsto m-\max(i,g)$ is concave, so Karamata's inequality gives
+$N(i,j)\ge(n-j)(m-i)$.
+\end{proof}
+
+Hence, for co-parallel pairs, the trace on $\mathcal W_{m,n}$ is minimized by the clustered word
+and maximized by the balanced word \cite{JS}: the reverse of the crossing case. Checks:
+\begin{itemize}[leftmargin=*]
+\item the inequality $N(i,j)\ge(m-i)(n-j)$ for all cyclic words with $N\le14$ ($68{,}688$ cases);
+\item coefficientwise domination $S_j(W)\ge S_j(A^mB^n)$ in $784$ exact comparisons;
+\item the minimizer was $A^mB^n$ in $2755/2755$ random classes.
+\end{itemize}
+The co-parallel analogue of Proposition~\ref{prop:star} (with the inequality reversed) held for
+every word in $20{,}000$ tests. Unlike in the crossing case, it is \emph{false} for general
+nonnegative $P,Q$ in this normal form (about $25\%$ failures), and also for matrices preserving
+both extreme invariant cones. A submodularity proof of the Jørgensen--Smith theorem would
+therefore need more of the semigroup structure.
 
 \section{Lyapunov-minimizing measures}\label{sec:erg}
 
@@ -567,7 +644,7 @@ a direct computation gives
 s^2-xys+x^2+y^2-\mu=4-\mu>0,\qquad s>xy/2,
 \]
 so $z<s$, i.e.\ $\rho(XY)<\rho(X)\rho(Y)$. Hence $L$ lies strictly below each chord at the mediant,
-and so it is affine on no interval. (The defect is tiny, about $(4-\mu)/(\tr X\,\tr Y)^2$, so $L$
+and so it is affine on no interval. (For large traces the defect is about $(4-\mu)/(\tr X\,\tr Y)^2$, so $L$
 looks almost piecewise linear numerically.) Consequently every minimizer at frequency $\alpha$ has
 almost every ergodic component a minimizer at frequency $\alpha$.
 \item Among \emph{periodic} measures the minimizer is unique (Theorem~\ref{thm:uniq}). Uniqueness
@@ -822,8 +899,7 @@ $3508$ nondegenerate random tests, and $\rho(XY)>\rho(X)\rho(Y)$ for Farey-neigh
 words.
 \item Running the argument of \S\ref{sec:sub} with maximization would then give a submodularity
 proof of the Jørgensen--Smith theorem, with uniqueness of the maximizer.
-\item In the same tests the \emph{minimizer} was always the clustered word $A^mB^n$ ($2755$
-classes, $N\le12$).
+\item The minimizer is the clustered word $A^mB^n$; this is proved in Theorem~\ref{thm:cop}.
 \item For anti-parallel pairs some products are elliptic, and there is no clean pattern.
 \item Sturmian Schrödinger transfer matrices
 $T_V=\begin{pmatrix}E-V&-1\\1&0\end{pmatrix}$, at energies where both are hyperbolic with traces of
