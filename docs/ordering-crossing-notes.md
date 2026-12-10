@@ -559,3 +559,39 @@ every K_R by r·⌊m/n⌋ and changes nothing). Binary moves strictly lower V an
 (P) gives a move at every non-Christoffel word, so the chain ends at the Christoffel word.
 Hence (P) ⇒ G_q ⇒ ordering theorem (crossing case). Open: prove (P), and in particular why
 period-symmetric moves are needed (single moves fail only on periodic words).
+
+## Session 2026-12-10 (cont. 8): exact single-move criterion; uniform moves
+
+**Pairing lemma (proved).** Move one unit i→j with D = k_i − k_j ≥ 1. Subsets containing
+both or neither of i, j keep their K. Pair R ∋ i ∌ j with R' = R − i + j; then
+K_{R'} = K_R − D, the move sends (K_R, K_{R'}) → (K_R − 1, K_{R'} + 1), and the weighted mean
+is preserved (the dihedral reflection swapping i, j preserves arc counts). Testing against
+(x−T)_+ for integer T gives: the move weakly reduces the q^j-weighted K_R law iff for all T
+
+  Σ_{R∋i∌j, K_R ≥ T+D} q^{arcs(R−i+j)}  ≤  Σ_{R∋i∌j, K_R ≥ T+1} q^{arcs(R)}.
+
+Agreed with the direct convex-order test on 159/159 random cases (`gq_rule.py`). D = 1
+(binary swap) and D ≥ 2 are the same formula. At q = 1 it holds trivially for D ≥ 1.
+
+**Adjacent swap (j = i+1, binary).** arcs(R−i+j) − arcs(R) = +1 if i−1 ∈ R, i+2 ∉ R (class A);
+−1 if i−1 ∉ R, i+2 ∈ R (class B); else 0. The criterion becomes
+
+  Σ_{R∈B, K_R ≥ T+1} q^{arcs(R)−1}  ≤  Σ_{R∈A, K_R ≥ T+1} q^{arcs(R)}   for all T.
+
+The natural injection B → A, R ↦ R − (i+2) + (i−1), raises K by k_{i−1} − k_{i+2} and lowers arcs
+by [i−2 ∈ R] + [i+3 ∉ R]; it is weight-sufficient except when i−2 ∉ R and i+3 ∈ R. So it is
+not a proof as it stands.
+
+**Uniform moves (empirical, n ≤ 11 binary / n+m ≤ 14 uneven, q ∈ {.05,.3,.6,.9}).**
+
+| claim | result |
+|---|---|
+| some single period-symmetric move works for **all r and q at once** | 0 failures / 2,312 rotation classes |
+| primitive binary non-C: some **adjacent** V-decreasing swap works for all r, q | 0 / 369 |
+| adjacent swap patterns x10y→x01y, good/total | 1100: 456/468; 0100: 204/206; 1101: 204/206; 0101: 0/18 |
+| primitive uneven: some **nearest** max→min pair works | fails 16/2,213 (e.g. (0,1,2,0,2,1)) |
+
+Strengthened conjecture (P*): for every primitive non-Christoffel word, one move works
+uniformly in (r, q); for binary words an adjacent swap with pattern ≠ 0101 works. No local
+pattern works alone, so a proof must pick the swap using the word's global (Rauzy /
+continued-fraction) structure.
