@@ -380,3 +380,64 @@ The d = 2 case is the crossing half of the ordering theorem.
 **Possible proof tools.**
 - The k-th compound of a TP chain pair is again such a pair (diagonal × TP).
 - This suggests reducing d×d to the 2×2 structure via compounds and Karlin's variation-diminishing theory.
+
+## Session 2026-12-10 (cont. 5): the crossing case reduced to a combinatorial majorization lemma
+Code: `poc/ordering/` — `coefpos.py`, `sc_test.py`, `spos.py`, `segform.py`, `seg_major*.py`.
+
+### Step A: normal form for every crossing pair (proved)
+Start from A = diag(λ, λ⁻¹) and B = [[p, r],[r, q]] with pq − r² = 1.
+1. Conjugating by a diagonal matrix gives B ≅ [[p, r²],[1, q]].
+2. That equals q·diag(q⁻², 1)·B′_s, with B′_s := [[1+s, s],[1, 1]] and **s = r²**.
+   - Check: t′ = q⁻² and γ = q give det = 1, the right off-diagonal product, and t′γ(1+s) = (1+r²)/q = p.
+3. The scalar q and the factor λ^{−kᵢ} are common to all words of a given composition, so they cancel in
+   comparisons.
+4. Hence, up to such common factors, tr W = tr Πᵢ (diag(zᵢ, 1)·B′_s), with zᵢ = t·ρ^{kᵢ}, ρ = λ², t > 0.
+5. Also 4 − μ = (λ − λ⁻¹)²·s.
+
+### Step B: segment formula (proved; checked exactly with rational z)
+tr W = Σ_{L=0}^{n} s^L e_L(z), where
+
+  e_L(z) = Σ_{M ⊂ bonds, |M| = L} Π_{segments σ of M} ( Σ_{nonempty suffixes R ⊆ σ} Π_{i∈R} zᵢ ).
+
+- *Proof.* Expand every (1+s) on a ++ bond. A configuration contributes s^{#(+→−) + #chosen ++ bonds}. Mark
+  those bonds: inside each segment between marked bonds, the + sites form a nonempty suffix.
+- Equivalently, e_L = Σ_R binom(|R| − j(R), L − j(R)) Π_{i∈R} zᵢ, summed over sets R with j(R) arcs.
+
+### Step C: from a majorization lemma to the theorem (proved, given CML)
+Fix L and r. Define the multiset
+
+  𝓜_{L,r}(k) := { K_R(k) = Σ_{i∈R} kᵢ : (M, R) valid, |M| = L, |R| = r }.
+
+- Its size does not depend on k.
+- Its total Σ K_R does not depend on k either: the structure is rotation-invariant, so each site lies in equally
+  many R.
+- The coefficient of t^r in e_L is Σ_{K ∈ 𝓜_{L,r}} ρ^K.
+
+> **Combinatorial Majorization Lemma (CML).** For every L and r, 𝓜_{L,r}(Christoffel) is majorized by
+> 𝓜_{L,r}(k), for every k with the same composition.
+
+**CML implies the crossing theorem.**
+1. ρ^K is convex, so Karamata's inequality gives coefficientwise e_L(k) ≥ e_L(C), for every t > 0 and ρ > 0.
+2. Hence tr W − tr C = Σ_L s^L (e_L(k) − e_L(C)) ≥ 0 for all s > 0, i.e. for all crossing pairs, all μ < 4.
+3. Bonus: every coefficient in s = sinh²θ is nonnegative, so the det-1 gap is increasing in the coupling. That
+   is the monotonicity conjecture.
+
+### Evidence
+| statement | checks | failures |
+|---|---|---|
+| Taylor coefficients of D in x = tanh²θ are ≥ 0 | 1,252,500 | 0 |
+| Coefficients of E(s), s = sinh²θ, are ≥ 0 | 2,699,275 | 0 |
+| Segment inequality e_L(k) ≥ e_L(C) | 2,482,800 | 0 |
+| **CML** per (L, r), n ≤ 8, n + m ≤ 13 | **151,470** | **0** |
+
+The single-sign-change property of Δ_j fails (33,354 / 2,699,275, pattern + − +, e.g. Δ ∝ (1, −2, 1)). That
+is why the argument goes through coefficient positivity rather than sign patterns.
+
+### Status
+**The crossing case, all μ < 4, is now equivalent to CML, given Steps A–C.** CML is a finite combinatorial
+statement about Christoffel words: suffix-unions over L-segmentations of the ring. It involves no
+analysis.
+
+Natural proof attempts:
+- induction along the Christoffel tree, using the Sturmian morphisms;
+- a direct transport (Hall-marriage) construction pairing the sums for k with those for the balanced word.
