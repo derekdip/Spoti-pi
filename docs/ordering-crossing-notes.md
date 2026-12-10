@@ -1304,3 +1304,26 @@ Numerics (`poc/ordering/erg/`), 12 random crossing pairs:
 - Bernoulli and Markov measures at frequencies 0.2–0.71 never fall below L beyond Monte-Carlo error.
 - An initial −0.009 "violation" was noise: re-estimated as −0.0014 ± 0.0024 at λ = 1.08, where B dominates.
 - L is convex on a 49-point grid. The second differences reach ~0 somewhere, so L is locally flat there (not yet explained).
+
+### Second adversarial review (Lemma trunc, ergodic section): fixes applied
+
+- **Lemma sturm, GAP (real).** "Balanced with f = α" was ambiguous. The measure ½δ_{A^∞} + ½δ_{B^∞} is carried by balanced sequences and has f = ½, so uniqueness fails without the slope condition.
+  - Fixed by defining 𝓑_α through the closed condition |#_A(window of length n) − nα| ≤ 1.
+  - This condition passes to weak* limits, which repairs the continuity proof.
+- **Lemma trunc, minor gaps.**
+  - Added: the side pairings reverse the boundary orientation, so the octagon and its image lie on opposite sides of the paired edge.
+  - Added: a citation for Poincaré's theorem with free sides (Ratcliffe §11.2).
+- **Lemma uh.**
+  - Wording: the attractors must be in the *interior* of the arc.
+  - The cyclic order needs only B symmetric and positive.
+  - Cited Avila–Bochi–Yoccoz for the cone estimate.
+- **Checked SOUND:**
+  - the open–closed argument and the example λ=2, p=1, μ=−1. 5000 random pairs: 3 double-precision failures, all of which pass at 60 digits;
+  - index conventions for u(x);
+  - the Morse–Hedlund step;
+  - the periodic-density step;
+  - convexity.
+- **Reviewer numerics, 8 pairs with μ ∈ [−4.4, 3.9]:**
+  - Markov chains: minimum χ − L(actual frequency) = +9e−6.
+  - Perturbed Christoffel words: never below L.
+  - Bernoulli: an apparent −0.009 came from evaluating L at the nominal α instead of the sample's actual frequency. Corrected, it is +9.0e−4 ± 0.3e−4.

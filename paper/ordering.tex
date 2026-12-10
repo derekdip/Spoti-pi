@@ -409,19 +409,23 @@ In the normal form, the attracting and repelling points of $A$ on $\mathbb{RP}^1
 $e_2$. Those of $B$ are its Perron direction $v_+$ (positive quadrant) and $v_-$ (second
 quadrant). In angular coordinate mod $\pi$ they lie in the cyclic order $e_1=0<v_+<e_2=\pi/2<v_-$.
 So a closed arc $I$ from just after $v_-$, through $0$, to just before $\pi/2$ contains both
-attractors and neither repeller. An orientation-preserving hyperbolic projective map sends any
-arc that contains its attractor but not its repeller into its own interior. Both maps therefore
+attractors in its interior and neither repeller. (This uses only that $B$ is symmetric and
+positive, so $v_-=v_++\pi/2$.) A hyperbolic projective map sends any closed arc that contains its
+attractor in its interior, but not its repeller, into its own interior. Both maps therefore
 contract $I$ uniformly in the Hilbert metric of $I$ (Birkhoff).
 
 Set $u(x)=\lim_n x_{-1}x_{-2}\cdots x_{-n}(I)$, a nested intersection that shrinks to a
 point, uniformly in $x$. This gives the continuous equivariant direction. For $v\in I$ the ratio
-$\|M_n(x)v\|/\|M_n(x)\|$ is bounded below uniformly, so the integral formula follows. Affinity
+$\|M_n(x)v\|/\|M_n(x)\|$ is bounded below uniformly, by the standard cone estimate \cite{ABY}. So
+the integral formula follows. Affinity
 is immediate, and continuity holds because $\varphi$ is continuous.
 \end{proof}
 
 \begin{lemma}\label{lem:sturm}
-For each $\alpha\in[0,1]$ there is exactly one invariant probability measure carried by the
-closed set $\mathcal B\subset\Sigma$ of balanced sequences with $f=\alpha$. Call it $S_\alpha$.
+For $\alpha\in[0,1]$ let $\mathcal B_\alpha\subset\Sigma$ be the set of $x$ with
+$\big|\#_A(x_i\cdots x_{i+n-1})-n\alpha\big|\le1$ for all $i\in\Z$, $n\ge1$. This set is closed and
+consists of the balanced sequences of slope $\alpha$. There is exactly one invariant probability
+measure carried by $\mathcal B_\alpha$. Call it $S_\alpha$.
 The map $\alpha\mapsto S_\alpha$ is weak$^*$-continuous.
 \end{lemma}
 
@@ -430,9 +434,12 @@ Bi-infinite balanced sequences have a uniform letter frequency (their slope). By
 \cite{MH,Lothaire}, those of irrational slope form the uniquely ergodic Sturmian subshift. Those of
 rational slope $m/N$ are the shifts of $(C_{m,N-m})^{\infty}$, together with ``skew''
 sequences that contain a single defect and are not recurrent. An invariant measure is carried
-by recurrent points, which gives uniqueness. For continuity, let $\alpha_k\to\alpha$. Any weak$^*$
-limit of $S_{\alpha_k}$ is invariant, carried by the closed set $\mathcal B$, and has $f=\alpha$,
-because $f$ is continuous. By uniqueness it equals $S_\alpha$.
+by recurrent points, which gives uniqueness. For continuity, let $\alpha_k\to\alpha$. Let $\nu$ be any weak$^*$ limit of $S_{\alpha_k}$. Each $S_{\alpha_k}$ gives full mass to every
+cylinder condition $|\#_A(x_i\cdots x_{i+n-1})-n\alpha_k|\le1$. These conditions are finitely
+many cylinders for fixed $(i,n)$, so in the limit $\nu$ satisfies them with $\alpha$, i.e.\
+$\nu(\mathcal B_\alpha)=1$. By uniqueness $\nu=S_\alpha$. (Without the slope condition uniqueness
+fails: $\tfrac12\delta_{A^\infty}+\tfrac12\delta_{B^\infty}$ is carried by balanced sequences and has
+$f=\tfrac12$.)
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:erg}]
@@ -605,9 +612,12 @@ angles at all corners, so it can only degenerate in one of three ways.
 \item The crossing pairs with $\mu<0$ form a connected set ($\lambda>1$, $p>0$, $\mu<0$), and the
 property holds at one point (e.g.\ $\lambda=2$, $p=1$, $\mu=-1$). So it holds throughout.
 \end{itemize}
-The pairings map truncated sides to truncated sides, the right angles make the four truncation
-arcs close up into a smooth closed geodesic, and the standard argument for surfaces with
-geodesic boundary applies. (Numerically, the octagon test passes for $2\times10^4$ random pairs in
+The pairings map truncated sides to truncated sides, since $A$ maps the polars of $P$ and $BP$
+to those of $AP$ and $ABP$. As in Lemma~\ref{lem:quad}, they reverse the boundary orientation, so
+$A(\mathrm{Oct})$ and $\mathrm{Oct}$ lie on opposite sides of the paired edge. Each glued corner has
+angle $\pi/2+\pi/2=\pi$, so the four truncation arcs close up into a smooth closed geodesic, the
+first arc lying on $\mathrm{polar}(P)=\mathrm{axis}(K)$. Poincaré's theorem for polygons with free
+sides \cite[\S11.2]{Ratcliffe} applies. (Numerically, the octagon test passes for $2\times10^4$ random pairs in
 double precision, except $63$ with $\lambda<1.015$, all of which pass at $60$ digits.)
 \end{proof}
 
@@ -731,6 +741,10 @@ one-holed torus, \emph{Geom.\ Topol.} 7 (2003) 443--486.
 single defining relation, \emph{Comm.\ Pure Appl.\ Math.} 13 (1960) 57--66.
 \bibitem{OZ} R.~P.~Osborne, H.~Zieschang, Primitives in the free group on two generators,
 \emph{Invent.\ Math.} 63 (1981) 17--24.
+\bibitem{ABY} A.~Avila, J.~Bochi, J.-C.~Yoccoz, Uniformly hyperbolic finite-valued
+$SL(2,\R)$-cocycles, \emph{Comment.\ Math.\ Helv.} 85 (2010) 813--884.
+\bibitem{Ratcliffe} J.~G.~Ratcliffe, \emph{Foundations of Hyperbolic Manifolds}, 3rd ed., Springer
+GTM 149 (2019).
 \bibitem{BousschMairesse} T.~Bousch, J.~Mairesse, Asymptotic height optimization for topical IFS,
 Tetris heaps, and the finiteness conjecture, \emph{J.\ Amer.\ Math.\ Soc.} 15 (2002) 77--111.
 \bibitem{Jenkinson} O.~Jenkinson, Ergodic optimization in dynamical systems, \emph{Ergodic Theory
