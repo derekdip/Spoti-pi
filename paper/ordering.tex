@@ -43,7 +43,9 @@ shorter proof shows that $\log\tr$ is strictly submodular on height functions. T
 uniqueness of the minimizer for all $(m,n)$. As a
 consequence, at each letter frequency the Sturmian measure minimizes the Lyapunov exponent
 among all invariant measures. An infinite-volume version of the crossing argument shows that it
-is the \emph{unique} minimizer.
+is the \emph{unique} minimizer. For the lower spectral radius of $\{A,tB\}$ this gives a complete
+devil's staircase with plateau lengths $q\log\frac{z^2-\mu}{z^2-4}$, $z=\tr C_{p/q}$. The lower
+finiteness property fails for an uncountable, Lebesgue-null set of $t$.
 
 We also determine when minimality extends to \emph{all} words in a homology class
 (inverses allowed). This happens exactly when $\mu\le0$ or the cone angle is $2\pi/k$, i.e.\ when
@@ -109,6 +111,9 @@ configurations''.
 also gives uniqueness of the minimizer.
 \item \S\ref{sec:cop}: co-parallel pairs, where the clustered word $A^mB^n$ minimizes.
 \item \S\ref{sec:erg}: the ergodic version. Sturmian measures are the unique minimizers of the Lyapunov exponent at each letter frequency (Theorems~\ref{thm:erg} and~\ref{thm:muniq}).
+\item \S\ref{sec:lsr}: the lower spectral radius of $\{A,tB\}$. The optimal frequency is a complete
+devil's staircase in $t$ with explicit plateaus, and lower finiteness fails exactly on an
+uncountable null set (Theorem~\ref{thm:lsr}).
 \item \S\ref{sec:geom}: words with inverses. Minimality over a whole homology class holds iff
 the cone angle is $2\pi/k$ or $\mu\le0$ (Theorem~\ref{thm:discrete}, Corollary~\ref{cor:iff}).
 \end{itemize}
@@ -805,6 +810,191 @@ $0.2$--$0.71$ never beat $L$ beyond Monte-Carlo error, and $L$ is convex on a $4
 \end{itemize}
 \end{remark}
 
+\section{The lower spectral radius: a complete devil's staircase}\label{sec:lsr}
+
+For a finite set $\mathsf A$ of matrices, the \emph{lower spectral radius} is
+\[
+\check\rho(\mathsf A)=\lim_{n\to\infty}\min_{|W|=n}\|W\|^{1/n}=\inf_{W}\rho(W)^{1/|W|},
+\]
+the infimum over all nonempty products \cite{BochiMorris}. $\mathsf A$ has the \emph{(lower) finiteness property}
+if the infimum is attained by some product. For the \emph{joint} (upper) spectral radius, the
+finiteness conjecture of Lagarias and Wang was disproved by Bousch and Mairesse
+\cite{BousschMairesse}, and Jenkinson--Pollicott gave an open class of positive pairs
+$(A_0,tA_1)$ with uncountably many counterexamples in $t$ \cite{JP}. For the lower spectral radius,
+Bochi and Morris \cite{BochiMorris} found open sets of pairs in $\mathrm{GL}_2^+(\R)$ on which
+finiteness fails on a residual set. Their mechanism needs the pair \emph{not} to be dominated.
+A crossing pair is dominated (Lemma~\ref{lem:uh}), so it lies outside their construction.
+
+Fix a crossing pair $(A,B)$ and $t>0$, and let $\mathsf A_t=\{A,tB\}$. A product with $m$ letters
+$A$ and $n$ letters $tB$ has spectral radius $t^n\rho(W(A,B))\ge t^n\rho(C_{m,n})$ by
+Theorem~\ref{thm:main}. Hence, with $L$ as in \S\ref{sec:erg},
+\[
+\log\check\rho(\mathsf A_t)=\min_{\alpha\in[0,1]}\Psi_t(\alpha),\qquad
+\Psi_t(\alpha)=L(\alpha)+(1-\alpha)\log t .
+\]
+$\Psi_t$ is strictly convex (Lemma~\ref{lem:strict}), so it has a unique minimizer $\alpha^*(t)$.
+Its value is $0$ if $\log t\le L'(0^+)$ and $1$ if $\log t\ge L'(1^-)$; otherwise $\alpha^*(t)$ is
+the unique $\alpha$ with $\log t\in\partial L(\alpha)=[L'(\alpha^-),L'(\alpha^+)]$.
+
+\begin{lemma}\label{lem:lsrfin}
+$\mathsf A_t$ has the finiteness property if and only if $\alpha^*(t)$ is rational. If
+$\alpha^*(t)=p/q$ then $\check\rho(\mathsf A_t)$ is attained exactly by the rotations of the
+Christoffel word of slope $p/q$ and its powers. If $\alpha^*(t)$ is irrational then
+$\rho(W)^{1/|W|}>\check\rho(\mathsf A_t)$ for every product $W$, and $S_{\alpha^*(t)}$ is the unique
+invariant measure minimizing $\chi_t(\nu)=\chi(\nu)+(1-f(\nu))\log t$.
+\end{lemma}
+
+\begin{proof}
+A product with letter frequency $m/N$ has $\frac1N\log\rho\ge\Psi_t(m/N)$, with equality only for
+Christoffel words (Theorem~\ref{thm:uniq}). The minimum of the strictly convex $\Psi_t$ over the
+rationals is attained iff $\alpha^*(t)$ is rational. For the last claim, $\chi_t(\nu)\ge
+\Psi_t(f(\nu))\ge\Psi_t(\alpha^*)$; equality forces $f(\nu)=\alpha^*$ and then $\nu=S_{\alpha^*}$
+by Theorem~\ref{thm:muniq}.
+\end{proof}
+
+So everything hinges on the plateaus $\partial L(p/q)$. They can be computed exactly.
+
+\begin{proposition}[plateaus]\label{prop:kink}
+Let $(A,B)$ be a crossing pair with invariant $\mu<4$.
+\begin{enumerate}[leftmargin=*]
+\item For $p/q\in(0,1)$ in lowest terms, let $z=\tr C_{p,q-p}$. Then
+\[
+L'(p/q^+)-L'(p/q^-)=q\log\frac{z^2-\mu}{z^2-4}>0 .
+\]
+\item $L'(0^+)=\log\dfrac{\tr AB-\tr A/\rho_B}{\rho_B^2-1}$ with $\rho_B=\rho(B)$, and
+$L'(1^-)=\log(\lambda/p)$ in the normal form.
+\item \emph{(complete locking)} $\displaystyle\sum_{p/q\in(0,1)}q\log\frac{(\tr
+C_{p,q-p})^2-\mu}{(\tr C_{p,q-p})^2-4}=L'(1^-)-L'(0^+)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{One-sided derivatives.} Let $X,Y$ be Christoffel words of Farey neighbours $a/b<c/d$, so
+$cb-ad=1$. For a word $X$ with $\rho=\rho(X)$, the Perron projector is
+$\Pi_X=(X-\rho^{-1}I)/(\rho-\rho^{-1})$, and $\tr(X^kY)=\rho^k\tr(\Pi_XY)+\rho^{-k}\tr((I-\Pi_X)Y)$.
+Put
+\[
+g^X_Y=\tr(\Pi_XY)=\frac{\tr XY-\tr Y/\rho_X}{\rho_X-\rho_X^{-1}} .
+\]
+The words $X^kY$ are the Christoffel words of slopes $(ka+c)/(kb+d)\downarrow a/b$ (the Christoffel
+tree \cite{Lothaire}). $L$ is convex, so its right derivative is the limit of difference
+quotients along this sequence. Since $\log\rho(X^kY)=k\log\rho_X+\log g^X_Y+o(1)$, a short
+computation gives
+\[
+L'(a/b^+)=b\log g^X_Y-d\log\rho_X,\qquad\text{and symmetrically}\qquad
+L'(c/d^-)=b\log\rho_Y-d\log g^Y_X ,
+\]
+the latter along $XY^k$.
+
+\emph{(1)} Let $C=XY$ be the mediant word, $q=b+d$, $\rho=\rho(C)$, $z=\tr C$, $x=\tr X$,
+$y=\tr Y$. Apply the formulas to the neighbour pairs $(C,Y)$ and $(X,C)$:
+\[
+L'(p/q^+)-L'(p/q^-)=q\log\frac{g^C_Xg^C_Y}{\rho}.
+\]
+Now $\tr(XC)=\tr(X^2Y)=xz-y$ and $z-\rho^{-1}=\rho$, so $g^C_X=(x\rho-y)/(\rho-\rho^{-1})$ and
+$g^C_Y=(y\rho-x)/(\rho-\rho^{-1})$. Using $\rho^2+1=\rho z$ and the Fricke identity
+$x^2+y^2=\mu+xyz-z^2$ (valid since $(X,Y)$ is a basis of $F_2$):
+\[
+(x\rho-y)(y\rho-x)=xy\rho z-\rho(x^2+y^2)=\rho(z^2-\mu),\qquad
+\rho(\rho-\rho^{-1})^2=\rho(z^2-4).
+\]
+
+\emph{(2)} Take $(X,Y)=(B,A)$, the root of the Christoffel tree ($0/1,1/1$). Then
+$L'(0^+)=\log g^B_A-\log\rho_B$. In the normal form $g^A_B=p$, so $L'(1^-)=\log\lambda-\log p$.
+
+\emph{(3)} For a Farey interval $I=[a/b,c/d]$ with parents $X,Y$ put
+$R(I)=L'(c/d^-)-L'(a/b^+)\ge0$. If $m$ is its mediant, with children $I_\ell,I_r$, then
+$R(I)=R(I_\ell)+\big(L'(m^+)-L'(m^-)\big)+R(I_r)$. Iterating from $I=[0,1]$, the range
+$L'(1^-)-L'(0^+)$ equals the sum of the plateaus of the mediants of depth $<n$ plus
+$\sum R(I)$ over the $2^n$ intervals of depth $n$. It remains to show that this last sum tends
+to $0$.
+
+From the formulas above,
+\[
+R(I)=d\log\frac{\rho_X\rho_Y(\rho_Y-\rho_Y^{-1})}{z\rho_Y-x}+b\log\frac{\rho_X\rho_Y(\rho_X-\rho_X^{-1})}{z\rho_X-y},
+\qquad z=\tr XY .
+\]
+Let $s=\rho_X\rho_Y+(\rho_X\rho_Y)^{-1}$ and $\varepsilon=s-z$. A one-line check gives
+\[
+\rho_X\rho_Y(\rho_Y-\rho_Y^{-1})-(z\rho_Y-x)=\rho_Y\varepsilon,
+\]
+and the same with $X,Y$ swapped. Hence $R(I)=d\log(1+\rho_Y\varepsilon/(z\rho_Y-x))+b\log(1+\rho_X
+\varepsilon/(z\rho_X-y))$. The Fricke quadratic $f(w)=w^2-xyw+x^2+y^2-\mu$ satisfies
+$f(w)=(w-s)(w-s')+4-\mu$ with $s'=\rho_X/\rho_Y+\rho_Y/\rho_X$, so $\varepsilon=(4-\mu)/(z-s')$.
+
+By Lemma~\ref{lem:uh} all products preserve a cone strictly, so there are $c>0$ and $\kappa>1$
+with $\tr XY\ge c\rho_X\rho_Y$ and $\rho(W)\ge c\kappa^{|W|}$ for all words \cite{ABY}. Fix $R_0$
+with $R_0^2\ge 8/c$.
+\begin{itemize}[leftmargin=*]
+\item \emph{Both parents long} ($\rho_X,\rho_Y\ge R_0$). Then $z-s'\ge\frac c2\rho_X\rho_Y$ and
+$z\rho_Y-x\ge\frac c2\rho_X\rho_Y^2$, and likewise with $X,Y$ swapped. So
+$R(I)\le 4q(4-\mu)/(c^2\rho_X^2\rho_Y^2)\le C\,q\,\kappa^{-2q}$, where $q=b+d$ is the
+denominator of the mediant. Mediants of distinct intervals of depth $n$ are distinct, with
+$q>n$, so these intervals contribute at most $C\sum_{q>n}q^2\kappa^{-2q}\to0$.
+\item \emph{A short parent.} Only finitely many words $W$ have $\rho(W)<R_0$. Each is a parent of
+at most two intervals of depth $n$: $[\mathrm{slope}(W),\beta_n]$ and $[\beta'_n,\mathrm{slope}(W)]$,
+with $\beta_n\downarrow\mathrm{slope}(W)$ and $\beta_n'\uparrow\mathrm{slope}(W)$. Their remainders are
+$L'(\beta_n^-)-L'(\mathrm{slope}(W)^+)$ and its mirror image. Both tend to $0$, because the one-sided
+derivatives of a convex function are one-sided continuous in this sense.
+\end{itemize}
+So $\sum_{\mathrm{depth}\,n}R(I)\to0$.
+\end{proof}
+
+\begin{theorem}\label{thm:lsr}
+Let $(A,B)$ be a crossing pair and $\mathsf A_t=\{A,tB\}$, $t>0$.
+\begin{enumerate}[leftmargin=*]
+\item $t\mapsto\alpha^*(t)$ is a continuous nondecreasing surjection of
+$[e^{L'(0^+)},e^{L'(1^-)}]$ onto $[0,1]$. It is constant equal to $p/q$ exactly on a closed
+interval $J_{p/q}$ of logarithmic length $q\log\frac{z^2-\mu}{z^2-4}$, $z=\tr C_{p,q-p}$.
+\item \emph{(complete devil's staircase)} The intervals $J_{p/q}$ have full total logarithmic
+length. So the set $T_\infty$ of $t$ for which $\mathsf A_t$ fails the lower finiteness
+property is Lebesgue-null and nowhere dense. It is also uncountable: it meets each fibre
+$\{\alpha^*=\alpha\}$, $\alpha$ irrational, in exactly one point.
+\item For $t\in T_\infty$, the unique minimizing measure is the Sturmian measure of irrational
+slope $\alpha^*(t)$, and no product attains $\check\rho(\mathsf A_t)$.
+\item $L$ is differentiable at $\alpha\in(0,1)$ if and only if $\alpha$ is irrational, and $L'$ is a
+pure jump function.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Combine Lemma~\ref{lem:lsrfin} with Proposition~\ref{prop:kink}. For an irrational $\alpha$,
+$\partial L(\alpha)$ is nonempty and disjoint from every $J_{p/q}$. By complete locking it has
+measure zero, so it is a single point. This is item 4; positivity of every plateau gives the
+converse. The complement of $\bigcup J_{p/q}$ in the range has
+measure zero, so it has empty interior.
+\end{proof}
+
+\begin{remark}
+\begin{itemize}[leftmargin=*]
+\item Compare the maximizing side. For co-parallel pairs in the open class of
+Jenkinson--Pollicott, $t\mapsto$ (Sturmian parameter of $\{A_0,tA_1\}$) is continuous and monotone,
+with positive-length plateaus at rationals and singleton fibres at irrationals \cite{JP}.
+Breuillard--Sert use this to describe a boundary of the joint spectrum \cite[\S6.9]{BreuillardSert}.
+For those pairs the \emph{lower} radius has finiteness length $1$ \cite[Lemma 6.8]{BreuillardSert},
+in line with Theorem~\ref{thm:cop}. In the references we read we found no closed formula for
+the plateaus and no claim that the staircase is complete. Theorem~\ref{thm:lsr} is the
+minimizing, crossing counterpart, and it has both.
+\item Compare \cite{BochiMorris}: in the non-dominated regime they find failure on a
+\emph{residual} set. Here, in the dominated regime, the failure set is \emph{meagre and null}
+but uncountable. Moreover, the minimizer is identified exactly and the plateaus are given in
+closed form by traces.
+\item The plateau at $p/q$ is $\approx q(4-\mu)/z^2$ for large $z$, so it shrinks to $0$ as
+$\mu\to4^-$. At $\mu=4$ the pair is reducible, and the staircase degenerates.
+\item \emph{Example.} $A=\mathrm{diag}(2,\tfrac12)$, $B=\begin{pmatrix}1&1\\1&2\end{pmatrix}$,
+$\mu=7/4$. The unscaled pair ($t=1$) is locked at $\alpha^*=3/5$, minimized by $BABAA$, and
+brute force over all words of length $\le16$ agrees. The golden slope $\alpha^*=(3-\sqrt5)/2$
+occurs at the unique $t^*=0.43336702739933958807\ldots$ ($\log t^*=-0.83617027168648619843\ldots$),
+the common limit of the plateaus at the Fibonacci ratios $F_{k-2}/F_k$. So
+$\{A,t^*B\}$ fails the lower finiteness property. Brute force at $t^*$ up to length $16$ selects
+the Christoffel word of slope $5/13$, as it should.
+\item Numerically (\texttt{poc/ordering/lsr/}), the identity ``range $=$ plateaus $+$
+remainders'' holds to $10^{-117}$ for six pairs. The plateaus with $q\le40$ fill all but
+$3\times10^{-14}$ (for $\mu=3.24$) to $2.3$ (for $\mu\approx4-2\times10^{-5}$) of the range, the latter because
+traces grow slowly near $\mu=4$.
+\end{itemize}
+\end{remark}
+
 \section{Geometric remarks and open problems}\label{sec:geom}
 
 \paragraph{Positive words versus all curves.} Theorem~\ref{thm:main} concerns the positive
@@ -1081,6 +1271,11 @@ comparisons with extreme parameters. Two independent adversarial readings found 
 presentational gaps, which are fixed here. The argument has not yet been reviewed by a specialist.
 
 \begin{thebibliography}{9}
+\bibitem{BochiMorris} J.~Bochi, I.~D.~Morris, Continuity properties of the lower spectral radius,
+\emph{Proc.\ London Math.\ Soc.} (2015); arXiv:1309.0319.
+\bibitem{JP} O.~Jenkinson, M.~Pollicott, Joint spectral radius, Sturmian measures, and the finiteness
+conjecture, \emph{Ergodic Theory Dynam.\ Systems} (2018); arXiv:1501.03419.
+\bibitem{BreuillardSert} E.~Breuillard, C.~Sert, The joint spectrum, arXiv:1809.02404.
 \bibitem{Goldman} W.~M.~Goldman, The modular group action on real $SL(2)$-characters of a
 one-holed torus, \emph{Geom.\ Topol.} 7 (2003) 443--486.
 \bibitem{KMS} A.~Karrass, W.~Magnus, D.~Solitar, Elements of finite order in groups with a

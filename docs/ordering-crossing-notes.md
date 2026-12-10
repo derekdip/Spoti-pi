@@ -1441,3 +1441,35 @@ NO-GO for anti-parallel as a clean theorem: elliptic products appear, and there 
 - M_N reads the word backwards (harmless, because A and B are symmetric).
 
 **Caveat.** g0 can be astronomically small: at 400 digits, ~1e−31 for Q = B³ at μ ≈ −1.4e6, and ~1e−19 as μ → 4⁻ (`poc/ordering/erg/gain_hp.py`). This does not affect the proof.
+
+## Lower spectral radius: a complete devil's staircase (PROVED; paper §"lsr", Thm "lsr")
+
+**Setup.** For a crossing pair, log ρ̌{A, tB} = min_α [L(α) + (1−α) log t]. The minimizer α*(t) is unique by strict convexity. Lower finiteness holds iff α*(t) is rational (by Thm main, Thm uniq and Thm muniq).
+
+**Closed-form plateaus (new).** The kink of L at p/q is q·log((z² − μ)/(z² − 4)), where z = tr C_{p/q}.
+- It is positive iff μ < 4.
+- Derivation: the Perron projector Π = (C − ρ⁻¹)/(ρ − ρ⁻¹) gives one-sided derivatives along C^kY and XC^k in the Christoffel tree. Then (xρ − y)(yρ − x) = ρ(z² − μ), by the Fricke identity.
+- Endpoints: L'(0+) = log((tr AB − tr A/ρ_B)/(ρ_B² − 1)), and L'(1−) = log(λ/p).
+
+**Complete locking (new).** The plateaus sum to the full range, so the failure set T_∞ is uncountable, Lebesgue-null and nowhere dense, and L' is a pure jump function.
+- The interval remainder is R(I) = d·log(1 + ρ_Yε/(zρ_Y − x)) + b·log(1 + ρ_Xε/(zρ_X − y)), with ε = s − z = (4 − μ)/(z − s').
+- If both parents are long, the bound is C·q·κ^{−2q}. If one parent is short, use one-sided continuity of the derivatives of a convex function.
+
+**Failed shortcut (recorded).** "tr XY is the larger Fricke root" is FALSE for some Farey neighbours: 870/204000 at 60 digits, always with one parent short (`bigroot_mp.py`). So the remainder bound had to be split into those two cases.
+
+**Example.** A = diag(2, 1/2), B = [[1,1],[1,2]], μ = 7/4.
+- The unscaled pair is locked at α* = 3/5, attained by BABAA; brute force over all words of length ≤ 16 agrees.
+- The golden slope occurs at t* = 0.4333670273993395880753…; brute force at t* picks the slope-5/13 Christoffel word.
+
+**Numerics** (`poc/ordering/lsr/`):
+- The identity range = plateaus + remainders holds to 1e−117 (`staircase.py`).
+- The closed form matches the Perron-vector formula to 1e−117.
+- The plateaus with q ≤ 40 fill all but 3e−14 of the range at μ = 3.24. They leave 2.3 unfilled at μ ≈ 4 − 2e−5, where traces grow slowly.
+
+**Failed route (recorded).** Proving the kink sign by "Perron directions of the rotations are ordered like a circle rotation" is FALSE: 453/16800 cases fail (`order_test.py`). The Fricke computation made it unnecessary.
+
+**Literature** (checked by agents: abstracts, partial HTML, and the extracted text of Breuillard–Sert §6):
+- [Bochi–Morris](https://arxiv.org/abs/1309.0319): lower finiteness fails on a residual set, in the NON-dominated regime (hyperbolic + elliptic pairs). Crossing pairs are dominated, so they are outside this.
+- [Jenkinson–Pollicott](https://arxiv.org/abs/1501.03419): the UPPER radius for co-parallel positive pairs. They give a staircase with nowhere-dense irrational set; we found no closed-form plateaus. Their §11 was not read.
+- [Breuillard–Sert](https://arxiv.org/abs/1809.02404) §6.9: maximizing Sturmian pairs (disjoint axes, same direction), using JP. Lemma 6.8: lower finiteness length 1 for such pairs.
+- Not found anywhere: the crossing/lower staircase, the closed-form plateau lengths, completeness.
