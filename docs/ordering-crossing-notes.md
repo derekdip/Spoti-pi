@@ -312,3 +312,71 @@ Unchanged:
 
 Most promising remaining idea: interpolate between the two proved endpoints, τ → 0 and τ = 1, with a
 monotonicity argument in τ.
+
+## Session 2026-12-10 (cont. 4): monotonicity in the coupling, and generalization beyond 2×2
+Code: `poc/ordering/` — `mono_tau.py`, `mono2.py`, `mono4.py`, `gen_nxn.py`, `adv3.py`, `tp_*.py`,
+`pos_not_tp.py`.
+
+### Monotonicity in the coupling (numerically confirmed; would imply the theorem)
+**Normalization.** det B = 1, with B = E·e^{θX}, where E is diagonal and commutes with A, and τ = tanh θ.
+
+**Claim.** D(θ) := tr W − tr C is **nondecreasing in θ**.
+- D(0) = 0, so the claim gives D ≥ 0 for all θ, i.e. the theorem.
+- Checked on 65,964 (word, a, c) combinations: 22 apparent drops in float64, **0 real drops** after a 50-digit
+  recheck (`mono4.py`).
+
+**Other normalizations fail.**
+
+| quantity | non-monotone |
+|---|---|
+| ratio Z_k/Z_C, B unnormalized | 39,226 / 268,512 |
+| D/τ² | 2,703 / 65,964 |
+| (Z_k − Z_C)/(Z_C − Z₀) | 24,513 / 65,964 |
+
+**Why the det-1 normalization is natural.**
+- 4 − μ = (λ − λ⁻¹)² sinh²θ.
+- Every word trace is increasing in θ, since e^{θX} = cosh θ·I + sinh θ·X expands with nonnegative terms.
+- So if Q_W is a nonnegative combination of products of word traces (the certificate pattern, 101/101 up to
+  length 10), then D = (4 − μ)·Q_W is a product of nonnegative increasing functions, hence increasing.
+- **The certificate conjecture implies the monotonicity.** A proof of either gives the crossing case.
+
+### Generalization to d×d: positive-definite is the wrong class
+**Counterexample (exact, rational entries).** In 3×3, with A and B positive definite (checked by Sylvester's
+criterion), tr(aaaababbb) = −109,942.5 < tr(aabababab) = 70.56 (`adv3.py`).
+- This is consistent with Hillar–Johnson: in d ≥ 3, words in positive-definite letters can have negative
+  trace.
+- **The maximum half survives**: an adversarial search found no word beating the clustered one. That is
+  consistent with the known log-majorization bound tr W ≤ tr(A^m B^n).
+
+**Right class (conjecture): "chain" pairs.** A positive diagonal (site fields), B **totally positive**, and
+either B symmetric or A's diagonal monotone. This is a d-state chain with a TP transfer kernel. In 2×2 it is
+exactly the crossing case.
+
+Random sampling, words of lengths 7–10:
+
+| class | d = 3 | d = 4 |
+|---|---|---|
+| symmetric TP B, any field order | 0 / 3,500 | 0 / 3,500 |
+| non-symmetric TP B, monotone fields | 0 / 3,500 | 0 / 3,500 |
+| non-symmetric TP B, unordered fields | **29 / 3,500** | **53 / 3,500** |
+| Gaussian-kernel (symmetric TP) chains, d = 3, 4, 5 | 0 / 2,100 each | |
+
+- In the failing class the failures are real: the balanced word loses by up to 0.9%.
+- **Total positivity is essential.**
+  - Entrywise-positive B that is not TP: 223/1,600 (d = 3) and 227/1,600 (d = 4) fail.
+  - Symmetric positive non-TP B: 504/2,736 fail.
+  - A and B both TP but A not diagonal: about 50% fail.
+- **Caveat.** Nelder–Mead/Powell adversarial searches did not even find the known failures. So the "0" counts
+  for the good classes rest on random sampling, not on adversarial search.
+
+### Candidate statement (conjecture)
+Let A = diag(e^{h₁}, …, e^{h_d}) and let B be totally positive, with either B = Bᵀ or h₁ ≤ … ≤ h_d. Then among
+cyclic words with m A's and n B's:
+- the Christoffel word minimizes the trace;
+- the clustered word AᵐBⁿ maximizes it.
+
+The d = 2 case is the crossing half of the ordering theorem.
+
+**Possible proof tools.**
+- The k-th compound of a TP chain pair is again such a pair (diagonal × TP).
+- This suggests reducing d×d to the 2×2 structure via compounds and Karlin's variation-diminishing theory.
