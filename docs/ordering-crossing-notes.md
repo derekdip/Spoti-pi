@@ -1068,3 +1068,39 @@ Positioning for a write-up:
 - Note: in normal form every word is a positive det-1 matrix with trace > 2. So the
   elliptic-element issue raised for cone tori doesn't arise for the trace statement, although the
   "length" interpretation needs care in 0 < μ < 4.
+
+## Geometry (2026-12-10): positive words vs all curves; the threshold μ = 2
+
+The theorem is about the **positive semigroup**: words in A, B only. Geometric length statements
+(shortest curve in a homology class, stable norm) need **all** cyclically reduced words with
+exponent sums (m, n), inverses included. Test (`poc/ordering/geo/`): all cyclically reduced
+words of length ≤ 9 (29,540), |tr W| against tr C_{m,n} for every class with m, n ≥ 1, at random
+crossing pairs with prescribed μ.
+
+| μ | violations of "C minimizes \|tr\| over all words in the class" |
+|---|---|
+| −1, −0.1, −0.001, 0, 0.001, 0.05, 0.3, 1, 1.9, 1.99, 2.0 | **0** / 139,150 each |
+| 2.01 | 6,488 (min ratio 0.953) |
+| 2.05, 2.2, 2.5, 3.0, 3.5 | 6,822 … 26,056 (ratios down to ≈ 0) |
+
+**Sharp threshold μ = 2**, i.e. tr[A,B] = 0, which is cone angle θ = π via tr[A,B] = μ − 2 = −2cos(θ/2).
+This is the same angle at which the cone-surface McShane identity of Tan–Wong–Zhang stops applying.
+
+**Mechanism (proved, symbolic; `geo/sym.py`).** The shortest violators are the Christoffel word
+with the commutator K = A⁻¹B⁻¹AB inserted. Exactly:
+- tr(A⁻¹B⁻¹AB·AB) = (μ − 3)·tr(AB),
+- tr(A⁻¹B⁻¹AB·AAB) and tr(A⁻¹B⁻¹AB·ABB) likewise equal (μ − 3)·tr of the Christoffel word
+  (for these the identity is "trace difference = (μ − 4)·tr C").
+
+So |tr(K·C)| < tr C ⟺ |μ − 3| < 1 ⟺ 2 < μ < 4. For longer C the ratio depends on the insertion
+point, but its minimum tracks μ − 3 (`geo/kc.py`).
+
+**Picture.**
+- μ < 0 (hyperbolic one-holed torus): C minimizes over all curves in the class. This is
+  classical (simple geodesic is shortest; McShane–Rivin).
+- 0 ≤ μ ≤ 2 (cusp up to cone angle π): numerically C still minimizes over **all** words.
+  **Conjecture G:** this holds, which would give a stable-norm statement for cone tori with angle
+  ≤ π, including the non-discrete ones.
+- 2 < μ < 4 (cone angle in (π, 2π)): fails for general words (commutator insertion), but C
+  still minimizes over **positive** words — that is the theorem, and it is the right statement
+  there.
