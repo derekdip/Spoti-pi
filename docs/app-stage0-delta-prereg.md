@@ -51,3 +51,27 @@ Eventful Transformers for video, DeltaCNN for video, delta networks for RNNs.
 - The MLP's intermediate activations are token-specific, so their changes are no sparser than their values.
 - I expect D to be at best on par overall, and better only for a few layer types.
 - **Prior on GO: 20%.**
+
+## Addendum, written before any result of the main runs had been seen: "negative space" arms
+Suggestion from the user: treat the computation as negative space. Process only what departs from a shared
+background, and get the background for free. Both arms below are pre-registered here and run after the main
+sweep, on the same models, text and τ grid.
+
+**M (background = calibration mean).**
+- x = μ + (x − μ), where μ is the per-layer mean input on the calibration window.
+- Wμ is precomputed once. Only the entries with |x_i − μ_i| > τ are applied.
+- This removes the constant "massive activation" directions for free.
+
+**P (background = prediction).**
+- The reference is an exponential moving average of past inputs, x̂_t = (1−λ)·x̂_{t−1} + λ·x_{t−1} with λ = 0.3.
+- Only the surprise x_t − x̂_t is applied, entries with |·| > τ, with y = W x̂_t + W·(masked surprise).
+- **Caveat:** W x̂_t must be maintained. Because x̂ is a linear filter of the *applied* inputs, it can be
+  updated from the already-computed outputs at zero extra column cost.
+- D is the case where the prediction is the last applied input.
+
+**Same criterion as C1.** Density at +2% perplexity at most 0.7 × V's, on both models.
+
+**Prediction.**
+- M beats V modestly, 10–25% fewer columns, and does not reach the 30% bar on both models.
+- P sits between M and D.
+- Prior that either reaches GO: 25%.
