@@ -57,7 +57,15 @@ $C_{m,n}\in\mathcal W_{m,n}$ is the cyclic word whose $t$-th letter is $A$ exact
 \[
 \Big\lfloor \tfrac{(t+1)m}{N}\Big\rfloor-\Big\lfloor\tfrac{tm}{N}\Big\rfloor=1,\qquad N=m+n .
 \]
-Up to rotation it is the unique cyclic word that is \emph{balanced}: any two windows of the
+Throughout, a \emph{crossing pair} is a pair $A,B\in\mathrm{SL}_2(\R)$ with $\tr A,\tr B>2$ and
+Fricke invariant
+\[
+\mu=\tr^2A+\tr^2B+\tr^2AB-\tr A\tr B\tr AB<4 .
+\]
+If instead $\mu>4$, the pair is \emph{co-parallel} if $\tr AB>\tfrac12\tr A\tr B$ and
+\emph{anti-parallel} if $\tr AB<\tfrac12\tr A\tr B$ (see \S\ref{sec:cop} for the geometric meaning).
+
+Up to rotation the Christoffel word is the unique cyclic word that is \emph{balanced}: any two windows of the
 same length differ by at most one in their number of $A$'s. If $d=\gcd(m,n)$ then
 $C_{m,n}=(C_{m/d,n/d})^d$.
 
@@ -68,11 +76,13 @@ $W\in\mathcal W_{m,n}$,
 \[
 \tr W\ \ge\ \tr C_{m,n}.
 \]
-Equivalently, $\rho(W)\ge\rho(C_{m,n})$, where $\rho$ denotes the spectral radius.
+Equivalently, $\rho(W)\ge\rho(C_{m,n})$, where $\rho$ denotes the spectral radius. Equality
+holds only if $W$ is a rotation of $C_{m,n}$.
 \end{theorem}
 
-Moreover the minimizer is unique: $\tr W=\tr C_{m,n}$ only if $W$ is a rotation of $C_{m,n}$,
-also when $\gcd(m,n)>1$ (Theorem~\ref{thm:uniq}). The differences can be extremely small: in
+The inequality is proved in \S\S\ref{sec:ising}--\ref{sec:gcd}. The uniqueness statement, including the case
+$\gcd(m,n)>1$, is Theorem~\ref{thm:uniq}; the argument of \S\ref{sec:sub} also gives an independent
+proof of the inequality. The differences can be extremely small: in
 exhaustive tests the relative gap to the second-best word went down to $5\times10^{-34}$.
 
 \begin{corollary}[positive definite letters]\label{cor:pd}
@@ -90,7 +100,7 @@ and~\ref{thm:uniq}. Conversely, every crossing pair is conjugate to such a pair.
 \end{proof}
 
 So Theorem~\ref{thm:main} is a word-level refinement of the Araki--Lieb--Thirring inequality
-$\tr((AB)^k)\le\tr(A^kB^k)$ for $2\times2$ matrices. For real exponents and $2\times2$
+$\tr((AB)^k)\le\tr(A^kB^k)$ \cite{LT,Araki} for $2\times2$ matrices. For real exponents and $2\times2$
 matrices, related ``equal spacing minimizes'' statements are due to Ando--Hiai--Okubo
 \cite{AHO} and Furuichi--Kuriyama--Yanagi \cite[Thm.~2.2]{FKY}. They do not cover integer words
 with unequal run lengths, which is where the Christoffel arrangement matters.
@@ -291,8 +301,9 @@ $x(S'')-x(S)=\sum_{t<m}(\ell_t-\ell_{n-1-t})=D_m\ge1$, since $1\le m\le n-1$.
 
 \begin{remark}
 The hypothesis is sharp in our experiments: every adjacent move violating $D_s\ge1$ for some
-$s$ increased some $H_c$. By Lemma~\ref{lem:word}, $D_s\ge1$ for all $s$ is equivalent to the
-swap being a \emph{window-majorization} move (see \S\ref{sec:exist}).
+$s$ increased some $H_c$. By Lemma~\ref{lem:word}, a swap that is a \emph{window-majorization} move (see
+\S\ref{sec:exist}) satisfies $D_s\ge1$ for all $s$. In exhaustive tests ($N\le14$, $106{,}392$
+swaps) the converse also held, but we do not use or prove it.
 \end{remark}
 
 \section{Existence of balancing swaps}\label{sec:exist}
@@ -377,8 +388,11 @@ $\varepsilon N_L=P'(Lm+1)-m'(L(m+n)+1)=P'-m'=n'$ such $t$.
 no more than $2n'$ positions.
 \item So $C_L$ is a concatenation of at most $2n'$ segments, each a power $X_j^{K_j}$ of a block of
 length $P'$ followed by a remainder of length $<P'$.
-\item A segment containing $X_j^2$ is a factor of a balanced word. Then $X_j$ is a cyclically
-balanced word with counts $(m',n')$, hence a rotation of $C'$.
+\item A segment containing $X_j^2$ is a factor of a balanced word, so $X_j$ is cyclically
+balanced. Its $A$-count is $g(t)$ for the first position $t$ of the segment, and $g$ is constant on
+the $P'+1$ consecutive positions $t,\dots,t+P'$ (the letters at distance $P'$ agree there). Since
+$g=m'+1$ at only $n'<P'$ positions, $g=m'$ there. So $X_j$ has counts $(m',n')$ and is a rotation
+of $C'$.
 \item Finally $\sum_jK_j\ge N_L/P'-O(n')=Ld-O(1)$.
 \end{itemize}
 
@@ -413,18 +427,27 @@ Let $(A,B)$ be a crossing pair and let $P,Q$ be products of $A$ and $B$ (possibl
 \end{proposition}
 
 \begin{proof}
-Use the normal form, and write $P=(p_{ij})$, $Q=(q_{ij})$; their entries are $\ge0$, $\det P=\det
-Q=1$, and $p_{22},q_{22}>0$. Expanding,
+Use the normal form, and write $P=(p_{ij})$, $Q=(q_{ij})$. Their entries are $\ge0$, $\det P=\det
+Q=1$, and $p_{22},q_{22}>0$. Eliminate $p_{11},q_{11}$ via the determinants and let
 \[
-\mathrm{RHS}-\mathrm{LHS}=\frac{4-\mu}{\lambda^{2}p^{2}\,p_{22}^{2}\,q_{22}^{2}}\;
-\Pi\big(\det P,\det Q,\,p_{12},p_{21},p_{22},\,q_{12},q_{21},q_{22},\,\lambda,p,r\big).
+\Phi(w_1,w_2)=\lambda^2p^2w_1^2+(\lambda^2+1)pr\,w_1w_2+(1+r^2)w_2^2
 \]
-Here $\Pi$ is a polynomial with $61$ monomials, all with positive coefficients, and each monomial
-contains $\det P$ or $\det Q$. Setting $p_{12}=p_{21}=q_{12}=q_{21}=0$ leaves a nonzero sum of
-positive terms. Hence $\Pi>0$. (The prefactor comes from $r^2(\lambda^2-1)^2=(4-\mu)\lambda^2$, which follows from
-$4-\mu=\det(AB-BA)=r^2(\lambda-\lambda^{-1})^2$, and from a factor $p^2$ dividing the raw numerator.
-The expansion is a routine computer-algebra calculation; the
-script is in the repository, \texttt{poc/ordering/erg/star\_sym2.py}.)
+(the form of Lemma~\ref{lem:gain}). A direct expansion gives the identity
+\[
+\mathrm{RHS}-\mathrm{LHS}=\frac{4-\mu}{\lambda^{2}p^{2}\,p_{22}^{2}\,q_{22}^{2}}\;\Pi,
+\]
+\begin{multline*}
+\Pi=p_{22}^2\,\Phi(q_{12},q_{22})\,\Phi(q_{21},q_{22})+q_{22}^2\,\Phi(p_{12},p_{22})\,\Phi(p_{21},p_{22})
++\lambda^4p^4\big(q_{22}^2+p_{22}^2\big)\\
++p^2\Big[2\lambda^4p^2\big(p_{12}p_{21}q_{22}^2+p_{22}^2q_{12}q_{21}\big)
++(\lambda^4+\lambda^2)\,pr\,p_{22}q_{22}\big(q_{22}(p_{12}+p_{21})+p_{22}(q_{12}+q_{21})\big)\\
++(\lambda^4+2\lambda^2+1)\,r^2p_{22}^2q_{22}^2\Big].
+\end{multline*}
+Every term is $\ge0$, and $\Phi(w_1,w_2)\ge(1+r^2)w_2^2>0$ for $w_1\ge0$, $w_2>0$, so $\Pi>0$.
+The identity is a routine computer-algebra calculation (we verified it exactly; if $\det P$ and $\det Q$ are kept as free
+variables, the first group carries the factor $\det P$, the second $\det Q$, and the rest
+$\det P\det Q$). It uses $r^2(\lambda^2-1)^2=(4-\mu)\lambda^2$, which follows from
+$4-\mu=\det(AB-BA)=r^2(\lambda-\lambda^{-1})^2$.
 \end{proof}
 
 The factor $4-\mu$ is the same quantity as in $\det(AB-BA)=4-\mu$. For non-crossing pairs the
@@ -498,17 +521,20 @@ $\tr W\ge\tr(A^mB^n)$, with equality only if $W$ is a rotation of $A^mB^n$.
 \end{theorem}
 
 \begin{proof}
-\emph{Normal form.} On $\mathbb{RP}^1$ the fixed points of a co-parallel pair occur in the order
-\[
-\mathrm{att}_B,\ \mathrm{att}_A,\ \mathrm{rep}_A,\ \mathrm{rep}_B.
-\] Taking the attracting direction of
-$B$ and the repelling direction of $A$ as basis vectors, and then rescaling diagonally, gives
+\emph{Normal form.} Since $\mu\ne4$, $A$ and $B$ have no common fixed point on $\mathbb{RP}^1$.
+Take the attracting direction of $B$ and the repelling direction of $A$ as basis vectors. Then
 \[
 A=\begin{pmatrix}\lambda&0\\u&\lambda^{-1}\end{pmatrix},\qquad
-B=\begin{pmatrix}\kappa&w\\0&\kappa^{-1}\end{pmatrix},\qquad \lambda,\kappa>1,\ u,w>0 .
+B=\begin{pmatrix}\kappa&w\\0&\kappa^{-1}\end{pmatrix},\qquad \lambda,\kappa>1 ,
 \]
-Conversely every such pair is co-parallel, since $\mu-4=uw\cdot(\text{positive})$ and
-$\tr AB-\tfrac12\tr A\tr B>0$.
+and a direct computation with $E=(\lambda^2-1)(\kappa^2-1)>0$ gives
+\[
+\mu-4=\frac{uw\,(E+\lambda\kappa\,uw)}{\lambda\kappa},\qquad
+\tr AB-\tfrac12\tr A\tr B=\frac{E+2\lambda\kappa\,uw}{2\lambda\kappa}.
+\]
+Both are positive if and only if $uw>0$. (For $-E/(\lambda\kappa)<uw<0$ the pair is crossing, and for
+$uw<-E/(\lambda\kappa)$ it is anti-parallel.) Rescaling the basis diagonally and changing signs, we
+may take $u,w>0$. Conversely, every such pair is co-parallel.
 
 \emph{Expansion.} Write $A=\mathrm{diag}(\lambda,\lambda^{-1})+uE_{21}$ and
 $B=\mathrm{diag}(\kappa,\kappa^{-1})+wE_{12}$, and expand $\tr W$ over index paths. An off-diagonal
@@ -613,22 +639,28 @@ is immediate, and continuity holds because $\varphi$ is continuous.
 \end{proof}
 
 \begin{lemma}\label{lem:sturm}
-For $\alpha\in[0,1]$ let $\mathcal B_\alpha\subset\Sigma$ be the set of $x$ with
-$\big|\#_A(x_i\cdots x_{i+n-1})-n\alpha\big|\le1$ for all $i\in\Z$, $n\ge1$. This set is closed and
-consists of the balanced sequences of slope $\alpha$. There is exactly one invariant probability
-measure carried by $\mathcal B_\alpha$. Call it $S_\alpha$.
+Call $x\in\Sigma$ \emph{balanced} if any two windows of $x$ of the same length differ by at most
+one in their number of $A$'s. For $\alpha\in[0,1]$ let $\mathcal B_\alpha\subset\Sigma$ be the set
+of balanced $x$ with $\big|\#_A(x_i\cdots x_{i+n-1})-n\alpha\big|\le1$ for all $i\in\Z$, $n\ge1$.
+This set is closed. It consists of the balanced sequences of slope $\alpha$. There is exactly one
+invariant probability measure carried by $\mathcal B_\alpha$. Call it $S_\alpha$.
 The map $\alpha\mapsto S_\alpha$ is weak$^*$-continuous.
 \end{lemma}
 
 \begin{proof}
-Bi-infinite balanced sequences have a uniform letter frequency (their slope). By Morse--Hedlund
+Both defining conditions are conditions on finitely many coordinates at a time, so
+$\mathcal B_\alpha$ is closed. (The slope condition alone is not enough: $(AABB)^\infty$ satisfies it
+for $\alpha=\tfrac12$ but is not balanced.) A balanced sequence has a uniform letter frequency, its
+slope. The window counts of a balanced sequence of slope $\alpha$ lie in $\{k,k+1\}$ with $k\le
+n\alpha\le k+1$, so it lies in $\mathcal B_\alpha$. Conversely, the slope condition forces the
+frequency of an element of $\mathcal B_\alpha$ to be $\alpha$. By Morse--Hedlund
 \cite{MH,Lothaire}, those of irrational slope form the uniquely ergodic Sturmian subshift. Those of
 rational slope $m/N$ are the shifts of $(C_{m,N-m})^{\infty}$, together with ``skew''
 sequences that contain a single defect and are not recurrent. An invariant measure is carried
-by recurrent points, which gives uniqueness. For continuity, let $\alpha_k\to\alpha$. Let $\nu$ be any weak$^*$ limit of $S_{\alpha_k}$. Each $S_{\alpha_k}$ gives full mass to every
-cylinder condition $|\#_A(x_i\cdots x_{i+n-1})-n\alpha_k|\le1$. These conditions are finitely
-many cylinders for fixed $(i,n)$, so in the limit $\nu$ satisfies them with $\alpha$, i.e.\
-$\nu(\mathcal B_\alpha)=1$. By uniqueness $\nu=S_\alpha$. (Without the slope condition uniqueness
+by recurrent points, which gives uniqueness. For continuity, let $\alpha_k\to\alpha$. Let $\nu$ be any weak$^*$ limit of $S_{\alpha_k}$. Each $S_{\alpha_k}$ gives full mass to the closed set of balanced sequences, and hence so does
+$\nu$ (portmanteau). Each $S_{\alpha_k}$ also gives full mass to every cylinder condition
+$|\#_A(x_i\cdots x_{i+n-1})-n\alpha_k|\le1$. For fixed $(i,n)$ these are finitely many cylinders, so
+in the limit $\nu$ satisfies them with $\alpha$. Hence $\nu(\mathcal B_\alpha)=1$. By uniqueness $\nu=S_\alpha$. (Without the slope condition uniqueness
 fails: $\tfrac12\delta_{A^\infty}+\tfrac12\delta_{B^\infty}$ is carried by balanced sequences and has
 $f=\tfrac12$.)
 \end{proof}
@@ -807,7 +839,7 @@ contradicts $\chi(\nu)=L(\alpha)$.
 \]
 over words $W$ whose $A$-frequency tends to $\alpha$. Its maximizing counterpart for nested
 (non-crossing) pairs is the Sturmian theorem of \cite{Gao}; see also
-\cite{BousschMairesse,Jenkinson}.
+\cite{BouschMairesse,Jenkinson}.
 \item $L$ is strictly convex (Lemma~\ref{lem:strict}). Near rational slopes it looks almost
 piecewise linear numerically, because the defect at a mediant is about $(4-\mu)/(\tr X\,\tr Y)^2$.
 \item Theorem~\ref{thm:muniq} is the infinite-volume form of the crossing argument of
@@ -819,8 +851,7 @@ $g_0\approx10^{-31}$ for $Q=B^3$ at $\mu\approx-1.4\times10^6$, and $\approx10^{
 $\mu\to4^-$. It decays fast in $|Q|$.
 \item No sub-action or Ma\~n\'e-type argument is needed. The crossing translate of a long
 generic segment gains $\asymp N$ in $2\log\tr$, while the error terms are $O(1)$. Numerically,
-for Bernoulli segments the gain $G_N$ grows linearly in $N$
-(\texttt{poc/ordering/erg/muniq\_gain.py}).
+for Bernoulli segments the gain $G_N$ grows linearly in $N$.
 \item Numerically, for 12 random crossing pairs, Bernoulli and Markov measures of frequencies
 $0.2$--$0.71$ never beat $L$ beyond Monte-Carlo error, and $L$ is convex on a $49$-point grid.
 \end{itemize}
@@ -834,8 +865,8 @@ For a finite set $\mathsf A$ of matrices, the \emph{lower spectral radius} is
 \]
 the infimum over all nonempty products \cite{BochiMorris}. $\mathsf A$ has the \emph{(lower) finiteness property}
 if the infimum is attained by some product. For the \emph{joint} (upper) spectral radius, the
-finiteness conjecture of Lagarias and Wang was disproved by Bousch and Mairesse
-\cite{BousschMairesse}, and Jenkinson--Pollicott gave an open class of positive pairs
+finiteness conjecture of Lagarias and Wang \cite{LW} was disproved by Bousch and Mairesse
+\cite{BouschMairesse} (an explicit counterexample is in \cite{HMST}), and Jenkinson--Pollicott gave an open class of positive pairs
 $(A_0,tA_1)$ with uncountably many counterexamples in $t$ \cite{JP}. For the lower spectral radius,
 Bochi and Morris \cite{BochiMorris} found open sets of pairs of $2\times2$ matrices on which
 finiteness fails on a residual set. Their mechanism needs the pair \emph{not} to be dominated.
@@ -993,6 +1024,9 @@ $[L'(0^+),L'(1^-)]$, since $L'^-\le L'^+$ and $L'^{\pm}$ are monotone and one-si
 $\alpha^*$ is the inverse of $\partial L$, so it is nondecreasing and surjective. Being monotone
 with no gaps in its image, it is continuous.
 
+\emph{Item 3.} For $t\in T_\infty$, $\alpha^*(t)$ is irrational, and both claims are the last
+sentence of Lemma~\ref{lem:lsrfin}.
+
 \emph{Item 4.} For an irrational $\alpha$, $\partial L(\alpha)$ is disjoint from every $J_{p/q}$. By
 complete locking it has measure zero, so it is a single point. Every plateau is positive, which
 gives the converse. The monotone function $L'^+$ increases only by its jumps, whose sum is its
@@ -1051,9 +1085,13 @@ Jenkinson and Pollicott, $t\mapsto$ (Sturmian parameter of $\{A_0,tA_1\}$) is co
 with plateaus of positive length at rationals and singleton fibres at irrationals \cite{JP}.
 Breuillard and Sert use this to describe a boundary of the joint spectrum \cite[\S6.9]{BreuillardSert}.
 For those pairs the \emph{lower} radius has finiteness length~$1$ (see \cite[Lemma~6.8]{BreuillardSert}),
-in line with Theorem~\ref{thm:cop}. In the references we read we found no closed formula for
-the plateaus and no claim that the staircase is complete or that its exceptional set has
-dimension $0$. Theorem~\ref{thm:lsr} is the minimizing, crossing counterpart, and it has both.
+in line with Theorem~\ref{thm:cop}. Closest to Theorem~\ref{thm:lsr} and
+Corollary~\ref{cor:lsrdim} is the work of Morris and Sidorov \cite{MS}. For the \emph{joint}
+(upper) spectral radius of a specific one-parameter family of pairs, they prove a devil's
+staircase that takes every rational value on an interval, with explicit preimages, and whose
+irrational values occur only on a set of Hausdorff dimension zero. Theorem~\ref{thm:lsr} and
+Corollary~\ref{cor:lsrdim} are the analogous statements for the \emph{lower} spectral radius of an
+arbitrary crossing pair, with plateau lengths given by the Fricke invariant.
 \item Compare \cite{BochiMorris}: in the non-dominated regime they find failure on a
 \emph{residual} set. For rank-one/elliptic pairs, Morris \cite{MorrisLR} finds finiteness on a set of
 full measure but failure on a residual set. Here, in the dominated regime, the failure set is \emph{meagre and null}
@@ -1068,14 +1106,14 @@ occurs at the unique $t^*=0.43336702739933958807\ldots$ ($\log t^*=-0.8361702716
 the common limit of the plateaus at the Fibonacci ratios $F_{k-2}/F_k$. So
 $\{A,t^*B\}$ fails the lower finiteness property. Brute force at $t^*$ up to length $16$ selects
 the Christoffel word of slope $5/13$, as it should.
-\item Numerically (\texttt{poc/ordering/lsr/}): the identity ``range $=$ plateaus $+$
+\item Numerically, the identity ``range $=$ plateaus $+$
 remainders'' holds to $10^{-117}$ for six pairs. This is only a consistency check of the closed
 forms, since the identity is an exact telescoping. The informative numbers are the remainders.
 At $q\le40$ the unfilled part is $3.4\times10^{-14}$ for $\mu=3.24$, but $2.32$ out of a range of
 $2.51$ for $\mu\approx4-2.4\times10^{-5}$, because traces grow slowly near $\mu=4$. An independent
-referee check matched the plateaus and the endpoint slopes against chord slopes of
-floor-built Christoffel words to $10^{-30}$, for $15$ randomly conjugated pairs with
-$\mu\in(-61,3.998)$. It also recomputed $t^*$ to $25$ digits.
+computation matched the plateaus and the endpoint slopes against chord slopes of
+Christoffel words to $10^{-30}$, for $15$ randomly conjugated pairs with
+$\mu\in(-61,3.998)$.
 \end{itemize}
 \end{remark}
 
@@ -1086,7 +1124,7 @@ semigroup generated by $A$ and $B$. A length statement in a homology class would
 $C_{m,n}$ with \emph{all} cyclically reduced words with exponent sums $(m,n)$. We tested this
 for all such words of length $\le9$ at random crossing pairs with prescribed $\mu$:
 \begin{itemize}[leftmargin=*]
-\item for $\mu\in\{-1,\dots,1.99,2\}$ there were no violations in $1.4\times10^5$ comparisons per value;
+\item for each $\mu$ in a grid of values in $[-1,2]$ (including $\mu=1.99$ and $\mu=2$) there were no violations in $1.4\times10^5$ comparisons per value;
 \item violations appear at $\mu=2.01$ and persist throughout $(2,4)$.
 \end{itemize}
 At length $\le9$ the picture suggests a threshold at $\mu=2$. That is an artefact of short words:
@@ -1096,20 +1134,21 @@ computation gives
 \[
 \tr(K\cdot AB)=(\mu-3)\,\tr(AB),
 \]
-and likewise for $AAB$ and $ABB$. Hence $|\tr(K\,C)|<\tr C$ exactly when $2<\mu<4$. In terms of
+and likewise with $AB$ replaced by the representatives $AAB$ and $BAB$. Since $\tr(KW)$ is not a
+class function of $W$, the representative matters: the identity fails for $ABA$ and $ABB$. Hence $|\tr(K\,C)|<\tr C$ exactly when $2<\mu<4$. In terms of
 the cone angle $\vartheta$ of the one-holed torus, with $\tr[A,B]=-2\cos(\vartheta/2)$, the
 threshold $\mu=2$ is $\vartheta=\pi$. That is also the angle at which the cone-surface McShane
 identity of \cite{TWZ} requires its hypothesis.
 
 For all words (inverses allowed) the analogue of Theorem~\ref{thm:main} is false in general.
-With $K=A^{-1}B^{-1}AB$, $\tr K=\mu-2=-2\cos(\theta/2)$, the traces $t_j=\tr(K^jAB)$ satisfy
+With $K=A^{-1}B^{-1}AB$, $\tr K=\mu-2=-2\cos(\vartheta/2)$, the traces $t_j=\tr(K^jAB)$ satisfy
 $t_{j+1}=(\mu-2)t_j-t_{j-1}$ with $t_{-1}=t_0=\tr AB$, so
 \[
-\frac{|\tr(K^jAB)|}{\tr AB}=\frac{|\sin((2j+1)\theta/4)|}{\sin(\theta/4)}.
+\frac{|\tr(K^jAB)|}{\tr AB}=\frac{|\sin((2j+1)\vartheta/4)|}{\sin(\vartheta/4)}.
 \]
-For $2<\mu<4$ already $j=1$ gives a ratio below $1$. For $0<\mu\le 2$ with $\theta/2\pi$
+For $2<\mu<4$ already $j=1$ gives a ratio below $1$. For $0<\mu\le 2$ with $\vartheta/2\pi$
 irrational the ratio comes arbitrarily close to $0$, so $C_{1,1}=AB$ is not minimal. When
-$\theta=2\pi/k$ the minimum over $j$ is exactly $1$. Numerically (all cyclically reduced
+$\vartheta=2\pi/k$ the minimum over $j$ is exactly $1$. Numerically (all cyclically reduced
 words of length $\le13$) we found no violation at $\mu=2-2\cos(\pi/k)$, $k=2,\dots,6$, nor for
 $\mu\le0$, and many at generic $\mu\in(0,2)$.
 
@@ -1125,15 +1164,15 @@ The proof is the classical cut-and-paste argument for the one-holed torus; for $
 "if" direction also follows from McShane--Rivin \cite{McShaneRivin}. Its structural input is
 Lemma~\ref{lem:quad}, which says that every crossing pair with $0<\mu<4$ is the holonomy of a torus
 with one cone point. This lemma, including the quadrilateral, is due to Goldman
-\cite[Thm.~3.4.1, Lemma~3.4.2]{Goldman}; we give a short self-contained proof via half-turns. Write $\theta\in(0,2\pi)$ for the angle with
-$\tr K=\mu-2=-2\cos(\theta/2)$, and $H_Z$ for the half-turn about a point $Z\in\mathbb H^2$.
+\cite[Thm.~3.4.1, Lemma~3.4.2]{Goldman}; we give a short self-contained proof via half-turns. Write $\vartheta\in(0,2\pi)$ for the angle with
+$\tr K=\mu-2=-2\cos(\vartheta/2)$, and $H_Z$ for the half-turn about a point $Z\in\mathbb H^2$.
 
 \begin{lemma}\label{lem:quad}
 Let $(A,B)$ be a crossing pair with $0<\mu<4$ and let $P$ be the fixed point of the elliptic
 element $K$. Then $Q=(P,\,AP,\,ABP,\,BP)$ is a convex, nondegenerate geodesic quadrilateral.
 Its sides are paired by $A\colon[P,BP]\to[AP,ABP]$ and $B\colon[P,AP]\to[BP,ABP]$, and its angle
-sum is $\theta$. Gluing $Q$ by these pairings gives a hyperbolic torus $S$ with one cone point
-of angle $\theta$, whose holonomy on $\pi_1(S\setminus\{\mathrm{pt}\})=F(a,b)$ is
+sum is $\vartheta$. Gluing $Q$ by these pairings gives a hyperbolic torus $S$ with one cone point
+of angle $\vartheta$, whose holonomy on $\pi_1(S\setminus\{\mathrm{pt}\})=F(a,b)$ is
 $a\mapsto A$, $b\mapsto B$.
 \end{lemma}
 
@@ -1152,13 +1191,14 @@ through $O$, forcing the two axes to coincide.
 Klein model this is the Euclidean statement). Also $P\ne O$, since $P=O$ would force $X=Y$.
 \item $ABP=BAP$ because $KP=P$, so the stated maps are side pairings. They reverse the boundary
 orientation, so the glued space is a surface. All four vertices form one cycle, which gives a
-torus with one cone point. Its angle $\alpha$ is the angle sum of $Q$, and its holonomy is
-$\rho$.
-\item The holonomy around the cone point is $K$, so $\alpha\in\{\theta,2\pi-\theta\}$. Both
-$\alpha$ and $\theta$ depend continuously on the pair. On each of the connected sets
+torus with one cone point. Its angle $\alpha$ is the angle sum of $Q$, and its holonomy
+representation is the one sending the generators to $A$ and $B$.
+\item The holonomy around the cone point is $K$, so $\alpha\in\{\vartheta,2\pi-\vartheta\}$. Both
+$\alpha$ and $\vartheta$ depend continuously on the pair. On each of the connected sets
 $\{0<\mu<2\}$ and $\{2<\mu<4\}$ of crossing pairs, the two options are different, so
-$\alpha-\theta$ is constant there. At $\lambda=2$, $p=1$ one computes $\alpha=\theta=2\pi/3$ for
-$\mu=1$, and $\alpha=\theta=4\pi/3$ for $\mu=3$. The case $\mu=2$ is trivial. (Independently, in $60$-digit arithmetic $|\alpha-\theta|<10^{-50}$ for $3000$ random pairs.)
+$\alpha-\vartheta$ is constant there. At $\lambda=2$, $p=1$ (so $r$ is determined by $\mu$ via $4-\mu=r^2(\lambda-\lambda^{-1})^2$) one
+computes the four vertices explicitly and finds $\alpha=\vartheta=2\pi/3$ for $\mu=1$, and
+$\alpha=\vartheta=4\pi/3$ for $\mu=3$. The case $\mu=2$ is trivial. (Independently, in $60$-digit arithmetic $|\alpha-\vartheta|<10^{-50}$ for $3000$ random pairs.)
 \end{itemize}
 \end{proof}
 
@@ -1202,8 +1242,11 @@ ultraparallel.
 \item On the side through $P$ and $AP$, $H_Y$ swaps the two truncation points, so $Y$ is their
 midpoint and the truncated side has positive length.
 \item Consider the property: the eight truncation points, in cyclic order, form a convex octagon
-containing $O$. It is open in the pair. It is also closed in $\{\mu<0\}$: the octagon has right
-angles at all corners, so it can only degenerate in one of three ways.
+containing $O$. It is open in the pair. It is also closed in $\{\mu<0\}$. Indeed, along a convergent sequence
+of pairs with the property, the limit octagon is a (possibly degenerate) convex polygon with right
+angles at its truncation corners, and the property can only fail in the limit in one of three
+ways. (For $\mu<0$ the conclusion of the present lemma is also classical; see
+\cite{Goldman,McShaneRivin}.)
   \begin{itemize}
   \item A truncation edge shrinks to a point. Then two sides through a vertex coincide, and all
   four vertices are collinear.
@@ -1281,12 +1324,12 @@ is a hyperbolic one-holed torus or a hyperbolic orbifold.
 \end{corollary}
 
 \begin{proof}
-``If'' is Theorem~\ref{thm:discrete}. For ``only if'', take $0<\mu<4$ with $\theta/2\pi$ not of the
-form $1/k$. Set $\delta=\theta/4$, so that $|\tr(K^jAB)|/\tr AB=|\sin((2j+1)\delta)|/\sin\delta$.
+``If'' is Theorem~\ref{thm:discrete}. For ``only if'', take $0<\mu<4$ with $\vartheta/2\pi$ not of the
+form $1/k$. Set $\delta=\vartheta/4$, so that $|\tr(K^jAB)|/\tr AB=|\sin((2j+1)\delta)|/\sin\delta$.
 \begin{itemize}[leftmargin=*]
-\item If $\theta/2\pi$ is irrational, the values $(2j+1)\delta$ mod $\pi$ are dense, so the ratio
+\item If $\vartheta/2\pi$ is irrational, the values $(2j+1)\delta$ mod $\pi$ are dense, so the ratio
 can be made $<1$.
-\item Otherwise $\theta/2\pi=p/q$ in lowest terms with $1<p<q$, and $\delta=p\pi/2q$. If $p$ is
+\item Otherwise $\vartheta/2\pi=p/q$ in lowest terms with $1<p<q$, and $\delta=p\pi/2q$. If $p$ is
 odd, it is invertible mod $2q$. Choose $j$ with $(2j+1)p\equiv1\pmod{2q}$; the ratio is then
 $\sin(\pi/2q)/\sin(p\pi/2q)<1$.
 \item If $p$ is even, then $q$ is odd. Take $2j+1=q$; then $(2j+1)\delta=p\pi/2\in\pi\Z$, and
@@ -1345,11 +1388,12 @@ $W'\preceq W$ implies $\tr W'\le\tr W$ for every crossing pair.
 
 \paragraph{Higher dimension.} By Corollary~\ref{cor:pd}, Theorem~\ref{thm:main} is a statement about
 two positive definite letters. For $d\ge3$ it fails for general positive definite pairs. Indeed
-Hillar and Johnson give a real $3\times3$ pair with $\tr(ABA^2B^2)<0<\tr((AB)^3)$ \cite{HJ}, and
-Carlen and Lieb give further sign changes in the Ando--Hiai--Okubo setting \cite{CL}. We also
-found ill-conditioned $3\times3$ counterexamples for the \emph{spectral-radius} version.
-The extreme comparison $\tr((AB)^k)\le\tr(A^kB^k)$ does hold in every dimension
-(Araki--Lieb--Thirring).
+Hillar and Johnson show that $\tr(ABA^pB^q)$ can be negative for positive definite $A,B$
+whenever $p,q\ge2$ \cite[Thm.~1.10]{HJ}, while $\tr((AB)^k)>0$ always, so $ABA^2B^2$ can beat the
+Christoffel word $(AB)^3$. Carlen and Lieb give further sign changes in the Ando--Hiai--Okubo
+setting \cite{CL}. We also found ill-conditioned $3\times3$ counterexamples, both for the trace
+and for the spectral radius, with words of length at most $10$. The extreme comparison
+$\tr((AB)^k)\le\tr(A^kB^k)$ does hold in every dimension \cite{LT,Araki}.
 
 Numerically the statement survives under extra positivity. In exhaustive tests
 ($N\le11$, $d=3,4$, including ill-conditioned pairs and adversarial minimization) we found no
@@ -1465,7 +1509,7 @@ single defining relation, \emph{Comm.\ Pure Appl.\ Math.} 13 (1960) 57--66.
 $SL(2,\R)$-cocycles, \emph{Comment.\ Math.\ Helv.} 85 (2010) 813--884.
 \bibitem{Ratcliffe} J.~G.~Ratcliffe, \emph{Foundations of Hyperbolic Manifolds}, 3rd ed., Springer
 GTM 149 (2019).
-\bibitem{BousschMairesse} T.~Bousch, J.~Mairesse, Asymptotic height optimization for topical IFS,
+\bibitem{BouschMairesse} T.~Bousch, J.~Mairesse, Asymptotic height optimization for topical IFS,
 Tetris heaps, and the finiteness conjecture, \emph{J.\ Amer.\ Math.\ Soc.} 15 (2002) 77--111.
 \bibitem{Jenkinson} O.~Jenkinson, Ergodic optimization in dynamical systems, \emph{Ergodic Theory
 Dynam.\ Systems} 39 (2019) 2593--2618.
@@ -1486,6 +1530,18 @@ numerator, denominator, and sum conjectures, \emph{Adv.\ Appl.\ Math.} (2021), a
 \bibitem{McShaneRivin} G.~McShane, I.~Rivin, Simple curves on hyperbolic tori, \emph{C.~R.\ Acad.\
 Sci.\ Paris} 320 (1995) 1523--1528; A norm on homology of surfaces and counting simple
 geodesics, \emph{IMRN} (1995) 61--69.
+\bibitem{LW} J.~C.~Lagarias, Y.~Wang, The finiteness conjecture for the generalized spectral
+radius of a set of matrices, \emph{Linear Algebra Appl.} 214 (1995) 17--42.
+\bibitem{HMST} K.~G.~Hare, I.~D.~Morris, N.~Sidorov, J.~Theys, An explicit counterexample to the
+Lagarias--Wang finiteness conjecture, \emph{Adv.\ Math.} 226 (2011) 4667--4701.
+\bibitem{MS} I.~D.~Morris, N.~Sidorov, On a devil's staircase associated to the joint spectral
+radii of a family of pairs of matrices, \emph{J.\ Eur.\ Math.\ Soc.} 15 (2013) 1747--1782;
+arXiv:1107.3506.
+\bibitem{LT} E.~H.~Lieb, W.~Thirring, Inequalities for the moments of the eigenvalues of the
+Schrödinger Hamiltonian and their relation to Sobolev inequalities, in \emph{Studies in
+Mathematical Physics}, Princeton Univ.\ Press (1976) 269--303.
+\bibitem{Araki} H.~Araki, On an inequality of Lieb and Thirring, \emph{Lett.\ Math.\ Phys.} 19
+(1990) 167--170.
 \bibitem{TWZ} S.~P.~Tan, Y.~L.~Wong, Y.~Zhang, Generalizations of McShane's identity to
 hyperbolic cone-surfaces, \emph{J.\ Differential Geom.} 72 (2006) 73--112.
 \end{thebibliography}
