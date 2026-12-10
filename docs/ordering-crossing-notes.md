@@ -1243,3 +1243,41 @@ Checked with explicit matrices for all p/q with q ≤ 12 (`geo/rational.py`): mi
   μ ∈ [−1.5, 0) (length ≤ 13).
 - At μ = 0.3 (non-orbifold) there are also 0 violations up to length 15. That is consistent: the
   first commutator violation there is K⁵AB, which has length 22.
+
+## Paper hardening (step 1 of "1 then 2")
+
+### Independent adversarial review of the final section
+
+The reviewer ran its own checks at 60 digits.
+
+Nothing came back WRONG. Three gaps were found, all now fixed:
+- **Lemma quad:** X and Y were not pinned down. They are now the midpoints of [O, AO] and [O, B⁻¹O]. Added the SL₂ sign remark: K = −E² there, so (tr E)² = 4 − μ.
+- **Lemma quad:** the "single evaluation" was not exhibited. At λ=2, p=1 we now give μ=1 ⇒ α=θ=2π/3 and μ=3 ⇒ α=θ=4π/3. The reviewer's own check found |α−θ| < 1e−50 for 3000 random pairs at 60 digits. The earlier "14 outliers" were float64 artefacts.
+- **Step 2:** the wording now uses the quotient covering, with ρ(w′) = ρ(w) up to conjugacy.
+
+Other reviewer checks:
+- Confirmed: the commutator formula, the corollary's number theory (also every p/q with q < 40), and the Goldman component.
+- Confirmed: x, y > 2 forces z > 2, which puts the pair in the Fuchsian component.
+- The 50-digit word check found 0 violations at k = 3, 4 and μ = −0.5, 0, for length ≤ 9.
+- In double precision the reviewer saw spurious violations at a 1e−8 relative error. The paper's runs use a 1e−10 tolerance, and spurious errors can only add violations. Recorded in the paper.
+
+### Literature check
+
+- **Cone-torus quadrilateral (P, AP, ABP, BP): KNOWN.** Goldman 2003, Thm 3.4.1 and Lemma 3.4.2 ([arXiv:math/0305096](https://arxiv.org/abs/math/0305096)). The paper now cites it and presents the half-turn proof as a self-contained alternative.
+- **"If" direction for μ ≤ 0: KNOWN.** McShane–Rivin ([arXiv:math/0005220](https://arxiv.org/abs/math/0005220)); see also Massart–Parlier ([arXiv:1406.5432](https://arxiv.org/abs/1406.5432)).
+- **Not found anywhere:**
+  - the positive-word theorem for general crossing pairs;
+  - the orbifold "if" direction;
+  - the converse (K^jAB violations);
+  - the Sturmian Lyapunov-*minimizing* measure.
+- **Closest neighbours:** LPTV Prop. 21 (a matrix entry, for the Cohn pair only), and Gao [arXiv:2512.07340](https://arxiv.org/abs/2512.07340). Gao covers maximizing for balanced pairs, which have nested (non-crossing) axes.
+- **Open lead:** discreteness at rational angles p > 1. Purzitsky–Rosenberger (Math. Z. 1972, with a 1973 correction) and Gilman's Memoir (AMS 561) were not accessible here.
+
+### μ ≤ 0 structure: now proved in the paper (Lemma trunc)
+
+- Same half-turn setup, now with P the pole of axis(K), which is hyperideal.
+- The side lines pass through the half-turn points. Adjacent and opposite polars share a common perpendicular, so they are ultraparallel.
+- The convex right-angled octagon property is open, and closed in {μ<0}: each way it could degenerate forces collinearity or shared axes. The region is connected.
+- μ=0: a convex ideal quadrilateral with parabolic vertex cycle.
+- Numerics (`geo/trunc2.py`): 20000 random pairs in double precision. 63 failures, all with λ < 1.015, and every one passes at 60 digits (`geo/trunc_mp.py`). A further 400 random pairs at 60 digits: all ok.
+- Abstract and intro were corrected; they had still advertised the false μ ≤ 2 threshold.

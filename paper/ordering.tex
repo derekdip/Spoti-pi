@@ -40,9 +40,11 @@ configurations'' shows that every adjacent letter swap that improves balance in 
 length lowers the trace. Third, a height-function argument shows such a swap always exists
 when $\gcd(m,n)=1$; the case $\gcd(m,n)>1$ follows by a spectral-radius limit.
 
-We also observe numerically that minimality over \emph{all} words in a homology class
-(inverses allowed) holds exactly for $\mu\le 2$, i.e.\ cone angle $\le\pi$. It fails for
-$2<\mu<4$, through an explicit commutator identity.
+We also determine when minimality extends to \emph{all} words in a homology class
+(inverses allowed). This happens exactly when $\mu\le0$ or the cone angle is $2\pi/k$, i.e.\ when
+the associated cone torus is a hyperbolic surface or orbifold. The proof is cut-and-paste on the
+surface. The converse comes from an explicit formula for $\tr(K^jAB)$, $K=[A,B]$, which gives
+violations at every other cone angle.
 \end{abstract}
 
 \section{Introduction}
@@ -97,8 +99,8 @@ configurations''.
 \item \S\ref{sec:swap}: a reflection bijection (the swap lemma).
 \item \S\ref{sec:exist}: a height-function existence lemma.
 \item \S\ref{sec:gcd}: a limit argument for $\gcd(m,n)>1$.
-\item \S\ref{sec:geom}: geometric remarks, including a sharp threshold at cone angle $\pi$ for
-the all-words version.
+\item \S\ref{sec:geom}: words with inverses. Minimality over a whole homology class holds iff
+the cone angle is $2\pi/k$ or $\mu\le0$ (Theorem~\ref{thm:discrete}, Corollary~\ref{cor:iff}).
 \end{itemize}
 
 \section{Normal form and the Ising formula}\label{sec:ising}
@@ -376,6 +378,8 @@ for all such words of length $\le9$ at random crossing pairs with prescribed $\m
 \item for $\mu\in\{-1,\dots,1.99,2\}$ there were no violations in $1.4\times10^5$ comparisons per value;
 \item violations appear at $\mu=2.01$ and persist throughout $(2,4)$.
 \end{itemize}
+At length $\le9$ the picture suggests a threshold at $\mu=2$. That is an artefact of short words:
+below we show that longer words violate minimality at every non-orbifold $\mu\in(0,2)$.
 The threshold has a clean explanation. Let $K=A^{-1}B^{-1}AB$, with $\tr K=\mu-2$. A direct
 computation gives
 \[
@@ -406,9 +410,11 @@ $k\ge2$. Let $w$ be any element of the free group $F(a,b)$ whose image in $\Z^2$
 $m,n\ge0$ and $(m,n)\neq(0,0)$. Then $|\tr w(A,B)|\ge\tr C_{m,n}$.
 \end{theorem}
 
-The proof is the classical cut-and-paste argument for the one-holed torus. Its only
-non-standard input is Lemma~\ref{lem:quad}, which says that every crossing pair with $0<\mu<4$ is
-the holonomy of a torus with one cone point. Write $\theta\in(0,2\pi)$ for the angle with
+The proof is the classical cut-and-paste argument for the one-holed torus; for $\mu\le0$ the
+"if" direction also follows from McShane--Rivin \cite{McShaneRivin}. Its structural input is
+Lemma~\ref{lem:quad}, which says that every crossing pair with $0<\mu<4$ is the holonomy of a torus
+with one cone point. This lemma, including the quadrilateral, is due to Goldman
+\cite[Thm.~3.4.1, Lemma~3.4.2]{Goldman}; we give a short self-contained proof via half-turns. Write $\theta\in(0,2\pi)$ for the angle with
 $\tr K=\mu-2=-2\cos(\theta/2)$, and $H_Z$ for the half-turn about a point $Z\in\mathbb H^2$.
 
 \begin{lemma}\label{lem:quad}
@@ -421,9 +427,11 @@ $a\mapsto A$, $b\mapsto B$.
 \end{lemma}
 
 \begin{proof}
-Let $O$ be the crossing point of the axes. Write $A=H_XH_O$ and $B=H_OH_Y$, where $X$ lies on
-the axis of $A$ and $Y$ on the axis of $B$, at distances $\tfrac12\ell(A)$ and $\tfrac12\ell(B)$
-from $O$. Then $K=E^2$ with $E=H_OH_XH_Y$. So $E$ is elliptic with fixed point $P$, which gives
+Let $O$ be the crossing point of the axes. Let $X$ be the midpoint of $[O,AO]$ and $Y$ the
+midpoint of $[O,B^{-1}O]$, so $X$ lies on the axis of $A$ and $Y$ on the axis of $B$. Then
+$A=H_XH_O$ and $B=H_OH_Y$, and $K=E^2$ in $PSL_2(\R)$ with $E=H_OH_XH_Y$. (In $SL_2$, with lifts
+satisfying $H_Z^2=-I$, we get $K=-E^2$, so $(\tr E)^2=4-\mu$.) Hence $E$ is elliptic, with fixed
+point $P$, which gives
 $H_YP=H_XH_OP=AP$ and $ABP=H_XH_YP=H_OP$. Hence $Q=(P,\,H_YP,\,H_OP,\,H_OH_YP)$.
 \begin{itemize}[leftmargin=*]
 \item Both diagonals $[P,H_OP]$ and $[AP,H_O AP]$ have midpoint $O$. They are not collinear:
@@ -438,19 +446,78 @@ $\rho$.
 \item The holonomy around the cone point is $K$, so $\alpha\in\{\theta,2\pi-\theta\}$. Both
 $\alpha$ and $\theta$ depend continuously on the pair. On each of the connected sets
 $\{0<\mu<2\}$ and $\{2<\mu<4\}$ of crossing pairs, the two options are different, so
-$\alpha-\theta$ is constant there. A single evaluation in each set gives $\alpha=\theta$, and the
-case $\mu=2$ is trivial. (Numerically $|\alpha-\theta|<10^{-7}$ for all but $14$ of $2\times10^4$
-random pairs. In those $14$, $\lambda<1.003$ and the vertices lie within $10^{-10}$ of the ideal
-boundary; the largest error there is $1.1\times10^{-4}$.)
+$\alpha-\theta$ is constant there. At $\lambda=2$, $p=1$ one computes $\alpha=\theta=2\pi/3$ for
+$\mu=1$, and $\alpha=\theta=4\pi/3$ for $\mu=3$. The case $\mu=2$ is trivial. (Independently, in $60$-digit arithmetic $|\alpha-\theta|<10^{-50}$ for $3000$ random pairs.)
 \end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:trunc}
+Let $(A,B)$ be a crossing pair with $\mu\le0$, and use the notation of the proof of
+Lemma~\ref{lem:quad}. In $PSL_2(\R)$ still $K=E^2$, and $E$ is parabolic ($\mu=0$) or hyperbolic
+($\mu<0$). Let $P\in\partial\mathbb H^2$ be the fixed point of $K$ ($\mu=0$), or the pole of the
+axis of $K$ in the projective (Klein) model ($\mu<0$). Then:
+\begin{itemize}[leftmargin=*]
+\item If $\mu=0$, $Q=(P,AP,ABP,BP)$ is a convex ideal quadrilateral. It is a fundamental domain
+for $\langle A,B\rangle$, and the quotient is a complete once-punctured torus.
+\item If $\mu<0$, truncate $Q$ by the polar lines of its four (hyperideal) vertices. The result is
+a convex right-angled octagon. Gluing it by $A$ and $B$ gives a compact hyperbolic one-holed
+torus with geodesic boundary, of length $\ell(K)$, and holonomy $a\mapsto A$, $b\mapsto B$.
+\end{itemize}
+In both cases $\rho$ is faithful with discrete image.
+\end{lemma}
+
+\begin{proof}
+\emph{Vertices.} In $PSL_2(\R)$ we have $K=E^2$ (in $SL_2$, $K=-E^2$ since $H_Z^2=-I$; so
+$\mu=4-(\tr E)^2$). Hence $E$ has the same fixed points or axis as $K$ and fixes $P$, and the
+identities $AP=H_YP$, $ABP=BAP=H_OP$ hold as before.
+
+\emph{Sides.} The line through $P$ and $AP=H_YP$ is $H_Y$-invariant. So it passes through $Y$, or it
+is the polar of $Y$. In the second case $H_Y$ fixes $P$, so $A$ fixes $P$. Then $A$ and $K$ share an
+axis or fixed point, and $B^{-1}AB=AK$ has the axis of $A$. So $B$ preserves the axis of $A$,
+contradicting crossing. The same argument with $X$ and $O$ applies to the other sides and to the
+diagonals. Every side and diagonal therefore meets $\mathbb H^2$, through a side midpoint or
+through $O$, and the four vertices are distinct and not collinear.
+
+\emph{$\mu=0$.} The diagonals cross at $O$, so $Q$ is a convex ideal quadrilateral. Its side
+pairings reverse orientation, and the single vertex cycle has parabolic holonomy $K$. Poincaré's
+polygon theorem gives the claim.
+
+\emph{$\mu<0$.} A line meeting $\mathbb H^2$ through a hyperideal point is perpendicular to that
+point's polar.
+\begin{itemize}[leftmargin=*]
+\item The polars of adjacent vertices are both perpendicular to their common side, and those of
+opposite vertices to their common diagonal. In each case they are distinct, so they are
+ultraparallel.
+\item On the side through $P$ and $AP$, $H_Y$ swaps the two truncation points, so $Y$ is their
+midpoint and the truncated side has positive length.
+\item Consider the property: the eight truncation points, in cyclic order, form a convex octagon
+containing $O$. It is open in the pair. It is also closed in $\{\mu<0\}$: the octagon has right
+angles at all corners, so it can only degenerate in one of three ways.
+  \begin{itemize}
+  \item A truncation edge shrinks to a point. Then two sides through a vertex coincide, and all
+  four vertices are collinear.
+  \item $O$ reaches a side line. Then that side contains a diagonal, which again gives
+  collinearity.
+  \item $O$ reaches a polar, say that of $P$. Then $\mathrm{polar}(P)=H_O\,\mathrm{polar}(P)=
+  \mathrm{polar}(H_OP)$, so $P=H_OP$. This makes $AB$ share an axis with $K$, and then
+  $B$ preserves the axis of $AB$, a contradiction.
+  \end{itemize}
+\item The crossing pairs with $\mu<0$ form a connected set ($\lambda>1$, $p>0$, $\mu<0$), and the
+property holds at one point (e.g.\ $\lambda=2$, $p=1$, $\mu=-1$). So it holds throughout.
+\end{itemize}
+The pairings map truncated sides to truncated sides, the right angles make the four truncation
+arcs close up into a smooth closed geodesic, and the standard argument for surfaces with
+geodesic boundary applies. (Numerically, the octagon test passes for $2\times10^4$ random pairs in
+double precision, except $63$ with $\lambda<1.015$, all of which pass at $60$ digits.)
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:discrete}]
 \emph{Structure.}
 \begin{itemize}[leftmargin=*]
-\item If $\mu\le0$, the pair is the holonomy of a complete hyperbolic one-holed (or once-punctured)
-torus $S$, and $\rho\colon F(a,b)\to\Gamma=\langle A,B\rangle$ is a discrete faithful
-representation. This is classical; see \cite{Goldman}.
+\item If $\mu\le0$, Lemma~\ref{lem:trunc} (cf.\ \cite{Goldman}) makes the pair the holonomy of a
+hyperbolic once-punctured torus, or of a one-holed torus with geodesic boundary; extend the latter
+by a funnel to a complete surface $S$. Then $\rho\colon F(a,b)\to\Gamma=\langle A,B\rangle$ is
+faithful with discrete image.
 \item If $\mu=2-2\cos(\pi/k)$, Lemma~\ref{lem:quad} gives a closed cone torus $S$ with angle
 $2\pi/k$, which is a hyperbolic orbifold. Its developing map is therefore an isometry from the
 universal orbifold cover to $\mathbb H^2$. Hence $\Gamma$ is discrete, $S=\mathbb H^2/\Gamma$, and
@@ -467,12 +534,12 @@ a path from a point $y$ to $\rho(v)y$. This step does not use discreteness.
 
 \emph{Step 2 (realization).} Let $(m,n)=d\,h_0$ with $h_0$ primitive, and let $\Sigma\subset\mathbb H^2$
 be the discrete set of fixed points of elliptic elements of $\Gamma$ (empty if $\mu\le0$).
-The restriction of the developing map gives a covering $\mathbb H^2\setminus\Sigma\to S^\circ$.
-Its deck group is $\Gamma$, and the induced map $\pi_1(S^\circ)\to\Gamma$ is $\rho$. Take a point
+The quotient map $\mathbb H^2\setminus\Sigma\to S^\circ$ is a covering ($\Gamma$ acts freely
+there). Its deck group is $\Gamma$, and the induced map $\pi_1(S^\circ)\to\Gamma$ is $\rho$. Take a point
 $y$ on the axis of $\rho(w)$ and perturb the segment $[y,\rho(w)y]$ to a path from $y'\notin\Sigma$
 to $\rho(w)y'$ that avoids $\Sigma$. Make it of length $\le\tau(\rho(w))+\varepsilon$, and in general
 position after projection. Its projection is a closed curve $c\subset S^\circ$ whose class
-$w'\in F(a,b)$ satisfies $\rho(w')=\rho(w)$. Since $\ker\rho\subseteq\langle\!\langle[a,b]\rangle\!\rangle$,
+$w'\in F(a,b)$ satisfies $\rho(w')=\rho(w)$ up to conjugacy, which is all we need. Since $\ker\rho\subseteq\langle\!\langle[a,b]\rangle\!\rangle$,
 $w'$ also has class $d\,h_0$. This is the only place discreteness is used.
 
 \emph{Step 3 (cut and paste).} Resolve every double point of $c$ in the orientation-preserving
@@ -518,10 +585,12 @@ angle.)
 \end{proof}
 
 \begin{remark}
-Steps 1 and 3 hold for every crossing pair; only Step 2 needs discreteness. For non-discrete
+Step 1, and Step 3 applied to any curve in $S^\circ$, hold for every crossing pair. Only Step 2,
+which produces a short curve, needs discreteness. For non-discrete
 cone tori the translation length of $\rho(K^jAB)$ is not realized by any curve in $S^\circ$, and
-the formula shows it can be arbitrarily small. Numerically, all cyclically reduced words of
-length $\le15$ satisfy Theorem~\ref{thm:discrete} at $k=7$, and all of length $\le13$ do so for
+the formula shows it can be arbitrarily small. Numerically (double precision, relative tolerance $10^{-10}$; a
+$50$-digit recheck of all words of length $\le9$ at $k=3,4$ and $\mu=-0.5,0$ agrees), all cyclically
+reduced words of length $\le15$ satisfy Theorem~\ref{thm:discrete} at $k=7$, and all of length $\le13$ do so for
 $\mu\in[-1.5,0)$. The rational-angle computation was checked with explicit matrices for all
 $p/q$ with $q\le12$.
 \end{remark}
