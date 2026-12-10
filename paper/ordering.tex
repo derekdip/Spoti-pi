@@ -17,44 +17,36 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
 
-\title{Balanced words minimize the trace for crossing pairs in $\mathrm{SL}_2(\R)$\\[4pt]
-\large Draft --- not yet reviewed by an expert}
-\author{}
-\date{December 2026}
+\title{Balanced words minimize the trace for crossing pairs in $\mathrm{SL}_2(\R)$}
+\author{AUTHOR NAME\\ \small AFFILIATION \quad \texttt{EMAIL}}
+\date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $A,B\in\mathrm{SL}_2(\R)$ be hyperbolic with crossing axes, i.e.\ Fricke invariant
-$\mu=\tr^2A+\tr^2B+\tr^2AB-\tr A\,\tr B\,\tr AB<4$. We prove that among all cyclic words in
-$A,B$ with $m$ letters $A$ and $n$ letters $B$, the Christoffel (balanced) word has the least
-trace. Equivalently, Christoffel words minimize the trace of words in two $2\times2$ positive
-definite matrices. This is a word-level refinement of the Araki--Lieb--Thirring inequality, and
-it fails for general positive definite matrices in dimension $3$. For $\mu<0$ this follows from hyperbolic geometry; the range $0\le\mu<4$, which contains
-cone tori and non-discrete representations, appears to be new. It is the minimizing counterpart
-of the Jørgensen--Smith theorem, which says that balanced words maximize the trace for
-co-parallel pairs.
+Let $A,B\in\mathrm{SL}_2(\R)$ be hyperbolic with crossing axes, i.e.\ with Fricke invariant
+$\mu=\tr^2A+\tr^2B+\tr^2AB-\tr A\,\tr B\,\tr AB<4$. We prove that among all cyclic words in $A,B$
+with $m$ letters $A$ and $n$ letters $B$, the Christoffel (balanced) word has the least trace, and
+that it is the unique minimizer. Equivalently, Christoffel words minimize the trace of words in two
+$2\times2$ positive definite matrices, a word-level refinement of the Araki--Lieb--Thirring
+inequality which fails in dimension~$3$. This is the minimizing counterpart of the
+Jørgensen--Smith theorem for co-parallel pairs. For $\mu<0$ it follows from hyperbolic geometry.
+The range $0\le\mu<4$, which contains cone tori and non-discrete representations, appears to be new. The proof
+writes the trace as an Ising ring partition function and uses a reflection bijection on cut
+configurations; a second proof uses strict submodularity of $\log\tr$ on height functions.
 
-The proof has three steps. First, we write the trace exactly as a ferromagnetic Ising ring
-partition function at fixed magnetization. Second, a reflection bijection on ``cut
-configurations'' shows that every adjacent letter swap that improves balance in every window
-length lowers the trace. Third, a height-function argument shows such a swap always exists
-when $\gcd(m,n)=1$; the case $\gcd(m,n)>1$ follows by a spectral-radius limit. A second,
-shorter proof shows that $\log\tr$ is strictly submodular on height functions. This gives
-uniqueness of the minimizer for all $(m,n)$. As a
-consequence, at each letter frequency the Sturmian measure minimizes the Lyapunov exponent
-among all invariant measures. An infinite-volume version of the crossing argument shows that it
-is the \emph{unique} minimizer. For the lower spectral radius of $\{A,tB\}$ this gives a complete
-devil's staircase with plateau lengths $q\log\frac{z^2-\mu}{z^2-4}$, $z=\tr C_{p/q}$. The lower
-finiteness property fails for an uncountable, Lebesgue-null set of $t$.
-
-We also determine when minimality extends to \emph{all} words in a homology class
-(inverses allowed). This happens exactly when $\mu\le0$ or the cone angle is $2\pi/k$, i.e.\ when
-the associated cone torus is a hyperbolic surface or orbifold. The proof is cut-and-paste on the
-surface. The converse comes from an explicit formula for $\tr(K^jAB)$, $K=[A,B]$, which gives
-violations at every other cone angle.
+Consequences include the following. At each letter frequency the Sturmian measure is the unique
+Lyapunov-minimizing invariant measure. For the lower spectral radius of $\{A,tB\}$ the optimal
+frequency is a complete devil's staircase in $t$ with plateau lengths $q\log\frac{z^2-\mu}{z^2-4}$,
+$z=\tr C_{p/q}$, and the lower finiteness property fails exactly on an uncountable null set of
+Hausdorff dimension zero. Finally, minimality extends to all words in a homology class (inverses
+allowed) if and only if $\mu\le0$ or the cone angle is $2\pi/k$.
 \end{abstract}
+
+\noindent\textbf{MSC 2020:} 15A42, 37H15, 68R15, 20H10, 82B20.\\
+\textbf{Keywords:} Christoffel words, Sturmian measures, trace inequalities, Fricke invariant,
+lower spectral radius, ergodic optimization.
 
 \section{Introduction}
 
@@ -507,7 +499,9 @@ $\tr W\ge\tr(A^mB^n)$, with equality only if $W$ is a rotation of $A^mB^n$.
 
 \begin{proof}
 \emph{Normal form.} On $\mathbb{RP}^1$ the fixed points of a co-parallel pair occur in the order
-$\mathrm{att}_B,\mathrm{att}_A,\mathrm{rep}_A,\mathrm{rep}_B$. Taking the attracting direction of
+\[
+\mathrm{att}_B,\ \mathrm{att}_A,\ \mathrm{rep}_A,\ \mathrm{rep}_B.
+\] Taking the attracting direction of
 $B$ and the repelling direction of $A$ as basis vectors, and then rescaling diagonally, gives
 \[
 A=\begin{pmatrix}\lambda&0\\u&\lambda^{-1}\end{pmatrix},\qquad
@@ -692,10 +686,10 @@ so each trace $\tr(P\,M)$ with $M\in\{BAQBA,\ldots\}$ positive is $>0$.
 
 \emph{Rank-one limit.} For $P=uv^{\mathsf T}$ the quantity $\tr(PXQY)=v^{\mathsf T}XQYu$ is a
 bilinear form in $(X,Y)$. By Cauchy--Binet,
-\[
-\tr(P\,AB\,Q\,BA)\tr(P\,BA\,Q\,AB)-\tr(P\,BA\,Q\,BA)\tr(P\,AB\,Q\,AB)
+\begin{multline*}
+\tr(P\,AB\,Q\,BA)\tr(P\,BA\,Q\,AB)-\tr(P\,BA\,Q\,BA)\tr(P\,AB\,Q\,AB)\\
 =\det Q\cdot\det\!\big[BAu,\;ABu\big]\cdot\det\!\big[(AB)^{\mathsf T}v,\;(BA)^{\mathsf T}v\big].
-\]
+\end{multline*}
 In the normal form both determinants equal $-\frac{r(\lambda^2-1)}{\lambda^2p}\,\Phi$, evaluated
 at $u$ and at $v$ respectively, where
 \[
@@ -859,7 +853,10 @@ minimum. Hence, with $L$ as in \S\ref{sec:erg},
 \]
 $\Psi_t$ is strictly convex (Lemma~\ref{lem:strict}), so it has a unique minimizer $\alpha^*(t)$.
 Its value is $0$ if $\log t\le L'(0^+)$ and $1$ if $\log t\ge L'(1^-)$; otherwise $\alpha^*(t)$ is
-the unique $\alpha$ with $\log t\in\partial L(\alpha)=[L'(\alpha^-),L'(\alpha^+)]$.
+the unique $\alpha$ with
+\[
+\log t\in\partial L(\alpha)=[L'(\alpha^-),L'(\alpha^+)].
+\]
 
 \begin{lemma}\label{lem:lsrfin}
 $\mathsf A_t$ has the finiteness property if and only if $\alpha^*(t)$ is rational. If
@@ -1049,15 +1046,14 @@ measure zero \cite{JP}, proved in the crossing region.
 
 \begin{remark}
 \begin{itemize}[leftmargin=*]
-\item Compare the maximizing side. For co-parallel pairs in the open class of
-Jenkinson--Pollicott, $t\mapsto$ (Sturmian parameter of $\{A_0,tA_1\}$) is continuous and monotone,
-with positive-length plateaus at rationals and singleton fibres at irrationals \cite{JP}.
-Breuillard--Sert use this to describe a boundary of the joint spectrum \cite[\S6.9]{BreuillardSert}.
-For those pairs the \emph{lower} radius has finiteness length $1$ \cite[Lemma 6.8]{BreuillardSert},
+\item Compare the maximizing side. For co-parallel pairs in the open class considered by
+Jenkinson and Pollicott, $t\mapsto$ (Sturmian parameter of $\{A_0,tA_1\}$) is continuous and monotone,
+with plateaus of positive length at rationals and singleton fibres at irrationals \cite{JP}.
+Breuillard and Sert use this to describe a boundary of the joint spectrum \cite[\S6.9]{BreuillardSert}.
+For those pairs the \emph{lower} radius has finiteness length~$1$ (see \cite[Lemma~6.8]{BreuillardSert}),
 in line with Theorem~\ref{thm:cop}. In the references we read we found no closed formula for
 the plateaus and no claim that the staircase is complete or that its exceptional set has
-dimension $0$. Theorem~\ref{thm:lsr} is the
-minimizing, crossing counterpart, and it has both.
+dimension $0$. Theorem~\ref{thm:lsr} is the minimizing, crossing counterpart, and it has both.
 \item Compare \cite{BochiMorris}: in the non-dominated regime they find failure on a
 \emph{residual} set. For rank-one/elliptic pairs, Morris \cite{MorrisLR} finds finiteness on a set of
 full measure but failure on a residual set. Here, in the dominated regime, the failure set is \emph{meagre and null}
@@ -1317,7 +1313,8 @@ $p/q$ with $q\le12$.
 \cite{Laskawiec,Gao}, where the spectrum-\emph{maximizing} products of crossing pairs are shown to
 be $A$ or $B$. Its ergodic form is Theorem~\ref{thm:erg}.
 
-\paragraph{Non-crossing pairs ($\mu>4$).} These are exploratory numerics, not theorems. Use the
+\paragraph{Non-crossing pairs ($\mu>4$).} The following observations are numerical, apart from the
+reference to Theorem~\ref{thm:cop}. Use the
 normal form $A=\mathrm{diag}(\lambda,\lambda^{-1})$, $B=\begin{pmatrix}p&s\\-s&q\end{pmatrix}$, and
 call a pair \emph{co-parallel} if $\tr AB>\tfrac12\tr A\tr B$.
 \begin{itemize}[leftmargin=*]
@@ -1354,20 +1351,15 @@ found ill-conditioned $3\times3$ counterexamples for the \emph{spectral-radius} 
 The extreme comparison $\tr((AB)^k)\le\tr(A^kB^k)$ does hold in every dimension
 (Araki--Lieb--Thirring).
 
-Exhaustive tests ($N\le11$, $d=3,4$, about $10^4$ letter classes, including ill-conditioned
-pairs) found no violation in any of three positivity classes:
-\begin{itemize}[leftmargin=*]
-\item $A$ positive diagonal, $B$ positive definite with positive entries;
-\item $A$ positive diagonal, $B$ symmetric and $\mathrm{TP}_2$;
-\item $A,B$ both positive definite and entrywise positive.
-\end{itemize}
-Positivity of $B$ alone, without definiteness, is not enough: that version fails in $5$ of $12$
-random pairs. This is in the spirit of the extra positivity hypothesis (nonpositive
-off-diagonal entries of $-\log X$ in an eigenbasis of $Y$) under which Carlen--Lieb prove the
-Ando--Hiai--Okubo inequalities in all dimensions \cite{CL}. The local inequality of
-Proposition~\ref{prop:star} fails for $d\ge3$, even in these classes. The swap lemma also fails,
-and some non-Christoffel words are local minima under adjacent swaps. So a proof needs a
-global mechanism. Two ingredients give partial results in every dimension.
+Numerically the statement survives under extra positivity. In exhaustive tests
+($N\le11$, $d=3,4$, including ill-conditioned pairs and adversarial minimization) we found no
+violation when $A$ is positive diagonal and $B$ is positive definite and entrywise positive, nor
+when both letters are positive definite and entrywise positive. Positivity alone is not enough:
+with $B$ entrywise positive but indefinite the statement fails. Compare the extra positivity
+hypothesis under which Carlen and Lieb prove the Ando--Hiai--Okubo inequalities in all
+dimensions \cite{CL}. The local inequality of Proposition~\ref{prop:star} and the swap lemma both
+fail for $d\ge3$, even in these classes, so a proof would need a global mechanism. Two ingredients
+give partial results in every dimension.
 
 \begin{proposition}\label{prop:highd}
 Let $A,B$ be real $d\times d$ matrices, and write a cyclic word with $n$ letters $B$ by its run
@@ -1394,86 +1386,69 @@ The balanced vector is majorized by every composition of $m$, and for $n\le3$ al
 vectors form a single $D_n$-orbit.
 \end{itemize}
 (2) In an orthonormal eigenbasis of $A$, with eigenvalues $e^{\alpha_i}$,
-$f(x)=\tr(A^xBA^{m-x}B)=\sum_{i,j}e^{x\alpha_i+(m-x)\alpha_j}B_{ij}^2$. This is convex and
+\[
+f(x)=\tr(A^xBA^{m-x}B)=\sum_{i,j}e^{x\alpha_i+(m-x)\alpha_j}B_{ij}^2 .
+\]
+This is convex and
 symmetric under $x\mapsto m-x$, so its integer minimum is at $\lfloor m/2\rfloor$.
 \end{proof}
 
-Convexity alone does not suffice. With $B$ entrywise positive but not definite, violations
-occur exactly outside the cases of Proposition~\ref{prop:highd}: in $5100$ tests with $n\le3$ or
-$n\mid m$ there were none, while there were $218$ at $n=4$, $310$ at $n=5$, and so on. Positive
-definiteness enters through \emph{reflection positivity}. Cut a cyclic word $V=XLYR$ at a
-reflection axis through the letters $X,Y$, write $X=X^{1/2}X^{1/2}$, and apply Cauchy--Schwarz
-in the Hilbert--Schmidt inner product:
+Convexity alone does not suffice: with $B$ entrywise positive but indefinite, violations
+occur at $n=4,5,\dots$ with $n\nmid m$. Positive definiteness enters through reflection
+positivity. Cut a cyclic word $V=XLYR$ at a reflection axis through the letters $X,Y$, write
+$X=X^{1/2}X^{1/2}$, and apply Cauchy--Schwarz in the Hilbert--Schmidt inner product:
 \[
 \tr(XLYR)^2\le\tr(XLY\overline L)\,\tr(X\overline RYR),
 \]
-with $\overline{\,\cdot\,}$ the reversed word. This holds for any positive definite letters.
-We tested the two ingredients as an LP over the unknowns $x_W=\log\tr W$. The constraints were:
-\begin{itemize}[leftmargin=*]
-\item Jensen in $A$-runs and in $B$-runs at every level of the Christoffel tree;
-\item all reflection-positivity inequalities.
-\end{itemize}
-These constraints imply $x_W\ge x_{C}$ for \emph{every} cyclic word of length $N\le12$.
-Reflection positivity alone, or with Jensen in $A$-runs only, misses some words. The LP
-derivations have a simple shape: Jensen moves, plus \emph{$C$-anchored} reflection steps. If
-$\tr C\le\tr V$ is already known and some axis reflects $V$ into the pair $(C,W)$, then
-$\tr C^2\le\tr V^2\le\tr C\,\tr W$, so $\tr C\le\tr W$. Starting from $V=C$, Jensen moves and
-$C$-anchored steps alone reach every class with $N\le12$. \emph{The certificate does not extend
-to all $N$, however.} At $N=13$ the LP is unbounded for four classes, so no combination of
-these inequalities proves $\tr C\le\tr W$ for $W=B^3AB A^2B^2A^2BA$, $B^2ABABAB^2ABA^2$,
-$B^2ABA^2BABABA^2$, $B^2ABA^3BAB^2A^2$. The inequality itself still holds numerically for all
-four: over $2\times10^4$ random entrywise-positive pairs with $d=3,4,5$, the smallest ratio
-$\tr W/\tr C$ was $1+10^{-8}$. A proof for all $N$ therefore needs a stronger family of
-inequalities (for example chessboard estimates across several axes, or words of length $2N$).
-So we
-conjecture: if a pair of positive definite matrices is ``doubly positive'' at every level of the
-Christoffel tree, meaning each letter is entrywise $\ge0$ in an eigenbasis of the other, then
-Christoffel words minimize the trace. Every $2\times2$ positive definite pair qualifies at the first level,
-since a $2\times2$ symmetric matrix with positive diagonal is entrywise $\ge0$ after a sign change of basis.
-\emph{Correction: the positivity classes above do \emph{not} fit this pattern,} so they are not
-explained by this mechanism. In $400$ random class-(a) pairs with $d=4$, about two thirds already fail double
-positivity at level~$0$ ($A$ is not $\ge0$ in an eigenbasis of $B$), and none pass at depth~$2$.
-Only $4$ of $1600$ positive-class pairs are doubly positive to depth~$6$ (they satisfy the conjecture).
-For class~(a) the valid ingredients are $A$-run Jensen at level~$0$ and reflection positivity.
-These certify everything for $N\le8$ and miss $4$ classes at $N=9$. Refining $A=A'^2$ certifies $2$ of those $4$;
-adding Araki--Lieb--Thirring inequalities for palindromic factors certifies none. Level-$0$ Jensen in \emph{both} letters plus
-reflection positivity does certify $N\le11$, but the $B$-run rows are false in class~(a): $24$ of $361$ such pairwise
-inequalities fail, for example $\tr(B^2AB^2A^5)>\tr(B^3ABA^5)$. Yet adversarial minimization finds no violation of the conjecture in class~(a).
-The smallest unexplained case is three isolated $A$'s:
-$\tr(AB^{l_1}AB^{l_2}AB^{l_3})\ge\tr$ at the balanced vector. It holds in class~(a) with no violation among
-$1.3\times10^6$ ill-conditioned comparisons. It fails for general positive definite pairs ($48$ violations, consistent with
-Hillar--Johnson). It is not Schur-convexity: transfers across a run of length $0$, where $A^2$ appears, can increase the trace.
-Writing $X_t=A^{1/2}B^tA^{1/2}$ gives $\tr(AB^{a}AB^{b}AB^{c})=\tr(X_aX_bX_c)$, a fully symmetric
-function of $(a,b,c)$. The three-$A$ case in class~(a) \emph{reduces} to the following weak transfer inequality:
+where $\overline{\,\cdot\,}$ denotes the reversed word. Combined with Jensen moves, these
+inequalities imply the minimality of Christoffel words for all cyclic words of length $N\le12$
+(a linear-programming computation in the unknowns $\log\tr W$), but provably not for $N=13$. So
+a different mechanism is needed. We record the smallest open case.
+
+\begin{conjecture}\label{conj:highd}
+Let $A$ be positive diagonal and $B$ positive definite with nonnegative entries. Then Christoffel
+words minimize the trace in every $\mathcal W_{m,n}$. In particular, for $a+b+c=n$,
 \[
-\tr(X_cX_pX_{s-p})\ \ge\ \tr(X_cX_{\lfloor s/2\rfloor}X_{\lceil s/2\rceil})\qquad(0\le p\le c\le s-p,\ c\ge1).
+\tr(AB^{a}AB^{b}AB^{c})\ \ge\ \tr(AB^{a'}AB^{b'}AB^{c'}),
 \]
-The reduction goes as follows. Repeatedly fix the middle coordinate and replace the largest and smallest coordinates
-by their balanced split. The middle coordinate is $\ge1$ unless the word is $A^3B^n$. For that word one valid $A$-run Jensen step gives
-$\tr(A^2BAB^{n-1})\le\tr(A^3B^n)$, and $A^2BAB^{n-1}$ has middle coordinate $1$. The weak inequality has no violation
-among $2.8\times10^5$ class-(a) pairs ($d=3,4$, $c\le6$, $s\le12$, candidates rechecked in $60$-digit arithmetic). It fails for general positive definite pairs:
-$55$ confirmed violations, mostly at $(c,p,s)=(1,0,4)$. The stronger statement, discrete convexity of $p\mapsto\tr(X_cX_pX_{s-p})$,
-is \emph{false} in class~(a): $38$ cases are confirmed in $60$ digits, all at the centre of lines with $c=1$ and $s\ge8$.
-Numerically, $t\mapsto\tr(AB^tAB^{s-t}AB^c)$ is convex on $[0,s]$ for $c\ge1$ and small $s$ but not for $c=0$
-(\texttt{poc/ordering/dim3/jrp\_lp.py}, \texttt{dual.py}, \texttt{crp.py}, \texttt{dpos2.py}, \texttt{refine.py}, \texttt{m3hard.py}, \texttt{m3rh.py}, \texttt{sub\_mid.py}, \texttt{sub\_mp.py}).
+where $(a',b',c')$ is the balanced composition of $n$ into three parts.
+\end{conjecture}
 
-\paragraph{Verification.} Every lemma above was also checked mechanically: the Ising formula in
-exact arithmetic; the bijection $\Phi$ exhaustively for $n\le10$; the swap lemma's conclusion by
-brute force (812{,}868 checks); the existence lemma for all coprime necklaces with $N\le24$; the
-structure of $C_L$; and the final inequality in 80--90 digit arithmetic over $\sim3\times10^5$
-comparisons with extreme parameters. Two independent adversarial readings found only
-presentational gaps, which are fixed here. The argument has not yet been reviewed by a specialist.
+The three-$A$ case is false for general positive definite pairs (consistent with \cite{HJ}). With
+$X_t=A^{1/2}B^tA^{1/2}$ it reads $\tr(X_aX_bX_c)\ge\tr(X_{a'}X_{b'}X_{c'})$. It reduces to the
+transfer inequality $\tr(X_cX_pX_{s-p})\ge\tr(X_cX_{\lfloor s/2\rfloor}X_{\lceil s/2\rceil})$ for
+$0\le p\le c\le s-p$, $c\ge1$. To see this, repeatedly fix the middle part and balance the other two; the single
+word $A^3B^n$ is first replaced by $A^2BAB^{n-1}$, which has no larger trace by
+Proposition~\ref{prop:highd}(1), since $(2,1,0,\dots,0)\in\operatorname{conv}(D_n\cdot(3,0,\dots,0))$. The transfer inequality holds in all our tests in this class
+and fails for general positive definite pairs. Its convex strengthening (discrete convexity of
+$p\mapsto\tr(X_cX_pX_{s-p})$) is false.
 
-\begin{thebibliography}{9}
+\paragraph{Computational checks.} Independently of the proofs, the main lemmas were checked by
+computer:
+\begin{itemize}[leftmargin=*]
+\item the Ising formula, in exact arithmetic;
+\item the bijection $\Phi$, exhaustively for $n\le10$;
+\item the conclusion of the swap lemma, by brute force ($812{,}868$ checks);
+\item the existence lemma, for all coprime necklaces with $N\le24$;
+\item Theorem~\ref{thm:main}, in $80$--$90$ digit arithmetic over $\sim3\times10^5$ comparisons with extreme parameters.
+\end{itemize}
+The code is available from the author on request.
+
+\subsection*{Acknowledgements}
+Computations, literature searches and drafting of this paper were carried out with substantial
+assistance from an AI system (Claude, Anthropic). The author takes full responsibility for the
+content.
+
+\begin{thebibliography}{99}
 \bibitem{BochiMorris} J.~Bochi, I.~D.~Morris, Continuity properties of the lower spectral radius,
-\emph{Proc.\ London Math.\ Soc.} (2015); arXiv:1309.0319.
+\emph{Proc.\ London Math.\ Soc.} 110 (2015) 477--509; arXiv:1309.0319.
 \bibitem{JP} O.~Jenkinson, M.~Pollicott, Joint spectral radius, Sturmian measures, and the finiteness
-conjecture, \emph{Ergodic Theory Dynam.\ Systems} (2018); arXiv:1501.03419.
-\bibitem{BreuillardSert} E.~Breuillard, C.~Sert, The joint spectrum, arXiv:1809.02404.
+conjecture, \emph{Ergodic Theory Dynam.\ Systems} 38 (2018) 3062--3100; arXiv:1501.03419.
+\bibitem{BreuillardSert} E.~Breuillard, C.~Sert, The joint spectrum, \emph{J.\ London Math.\ Soc.} 103 (2021) 943--990; arXiv:1809.02404.
 \bibitem{MorrisLR} I.~D.~Morris, Generic properties of the lower spectral radius for some low-rank
 pairs of matrices, arXiv:1510.00209.
 \bibitem{HJ} C.~J.~Hillar, C.~R.~Johnson, Eigenvalues of words in two positive definite letters,
-\emph{SIAM J.\ Matrix Anal.\ Appl.}; arXiv:math/0511411.
+\emph{SIAM J.\ Matrix Anal.\ Appl.} 23 (2002), doi:10.1137/S0895479801387073; arXiv:math/0511411.
 \bibitem{CL} E.~A.~Carlen, E.~H.~Lieb, A trace inequality of Ando, Hiai and Okubo and a monotonicity
 property of the Golden--Thompson inequality, \emph{J.\ Math.\ Phys.} 63 (2022); arXiv:2203.06136.
 \bibitem{AHO} T.~Ando, F.~Hiai, K.~Okubo, Trace inequalities for multiple products of two matrices,
@@ -1503,11 +1478,11 @@ J.\ Math.} 5 (1961) 648--656.
 \bibitem{JS} T.~Jørgensen, K.~Smith, On certain semigroups of hyperbolic isometries,
 \emph{Duke Math.\ J.} 61 (1990) 1--10.
 \bibitem{Laskawiec} P.~Laskawiec, Partial classification of spectrum maximizing products for
-pairs of $2\times2$ matrices, \emph{Linear Algebra Appl.} (2025); arXiv:2406.16680.
+pairs of $2\times2$ matrices, arXiv:2406.16680 (2024).
 \bibitem{Gao} R.~Gao, Lyapunov maximizing measures for balanced pairs of matrices,
 arXiv:2512.07340 (2025).
 \bibitem{LPTV} A.~Lagisquet, E.~Pelantová, S.~Tavenas, L.~Vuillon, On the Markov numbers: fixed
-numerator, denominator, and sum conjectures, \emph{Adv.\ Appl.\ Math.} (2021); arXiv:2010.10335.
+numerator, denominator, and sum conjectures, \emph{Adv.\ Appl.\ Math.} (2021), art.~102227, doi:10.1016/j.aam.2021.102227; arXiv:2010.10335.
 \bibitem{McShaneRivin} G.~McShane, I.~Rivin, Simple curves on hyperbolic tori, \emph{C.~R.\ Acad.\
 Sci.\ Paris} 320 (1995) 1523--1528; A norm on homology of surfaces and counting simple
 geodesics, \emph{IMRN} (1995) 61--69.
