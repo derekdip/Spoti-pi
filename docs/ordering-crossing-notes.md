@@ -1473,3 +1473,21 @@ NO-GO for anti-parallel as a clean theorem: elliptic products appear, and there 
 - [Jenkinson–Pollicott](https://arxiv.org/abs/1501.03419): the UPPER radius for co-parallel positive pairs. They give a staircase with nowhere-dense irrational set; we found no closed-form plateaus. Their §11 was not read.
 - [Breuillard–Sert](https://arxiv.org/abs/1809.02404) §6.9: maximizing Sturmian pairs (disjoint axes, same direction), using JP. Lemma 6.8: lower finiteness length 1 for such pairs.
 - Not found anywhere: the crossing/lower staircase, the closed-form plateau lengths, completeness.
+
+**Corollary (new): dimension and genericity.**
+- For each crossing pair, the failure set T_∞ has Hausdorff dimension 0. Reason: the covering sums over the depth-n remainder intervals vanish for every σ > 0.
+- On the open set of scaled crossing pairs (sA, tB), lower finiteness holds on an open, dense, full-measure set.
+- It fails on a set that is nonempty, nowhere dense and null. Openness comes from continuous closed-form plateau endpoints; the measure statement comes from Fubini.
+- This is the lower-radius analogue of Maesumi's measure-zero conjecture, here in the crossing (dominated) region. Contrast: Bochi–Morris get residual failure in the non-dominated regime. Morris (arXiv 1510.00209), for rank-one/elliptic pairs, gets finiteness on full measure but failure on a residual set.
+
+**Fifth adversarial review (independent agent).** It found no fatal problems; every formula re-derived. Its independent chord-slope check matched to 1e−30 on 15 randomly conjugated pairs, and it recomputed t* to 25 digits (`poc/ordering/lsr/review/`). Fixes applied:
+- **Nowhere density:** now proved through the closed set F = range minus the open plateaus.
+- **Continuity of α\* and "L′ is a pure jump function":** now argued.
+- **Item 1:** restricted to p/q ∈ (0,1).
+- **Reduction:** "inf = min" is made explicit, together with ρ̌ = inf ρ(W)^{1/|W|}.
+- **Domination constants:** derived from the cone.
+- **Notation clash:** L'(1−) is written in invariant form, avoiding the clash with p.
+- **The 1e−117 agreement:** relabelled as a consistency check, not evidence.
+- **Morris 1510.00209:** now cited.
+
+**Correction to an earlier "applications" claim.** 1D Schrödinger transfer matrices T_v = [[E−v, −1],[1, 0]] with two values a, b have μ = 4 + (a−b)² ≥ 4 (sympy). They are NEVER crossing; in common gaps they are co-parallel. So the crossing theorem does not apply to diagonal-disorder Schrödinger operators. What applies is Thm cop: at fixed density the segregated arrangement minimizes ρ, while Jørgensen–Smith says the balanced one maximizes. Crossing pairs need a different model (e.g. hopping disorder); not checked.

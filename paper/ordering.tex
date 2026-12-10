@@ -821,13 +821,16 @@ if the infimum is attained by some product. For the \emph{joint} (upper) spectra
 finiteness conjecture of Lagarias and Wang was disproved by Bousch and Mairesse
 \cite{BousschMairesse}, and Jenkinson--Pollicott gave an open class of positive pairs
 $(A_0,tA_1)$ with uncountably many counterexamples in $t$ \cite{JP}. For the lower spectral radius,
-Bochi and Morris \cite{BochiMorris} found open sets of pairs in $\mathrm{GL}_2^+(\R)$ on which
+Bochi and Morris \cite{BochiMorris} found open sets of pairs of $2\times2$ matrices on which
 finiteness fails on a residual set. Their mechanism needs the pair \emph{not} to be dominated.
 A crossing pair is dominated (Lemma~\ref{lem:uh}), so it lies outside their construction.
 
 Fix a crossing pair $(A,B)$ and $t>0$, and let $\mathsf A_t=\{A,tB\}$. A product with $m$ letters
 $A$ and $n$ letters $tB$ has spectral radius $t^n\rho(W(A,B))\ge t^n\rho(C_{m,n})$ by
-Theorem~\ref{thm:main}. Hence, with $L$ as in \S\ref{sec:erg},
+Theorem~\ref{thm:main}. Recall $\check\rho=\inf_W\rho(W)^{1/|W|}$ for any bounded set: $\rho\le\|\cdot\|$
+gives one inequality, and $\rho(W)^{1/n}=\lim_k\|W^k\|^{1/kn}\ge\check\rho$ the other. Since $\Psi_t$
+below is continuous (Theorem~\ref{thm:erg}), its infimum over the dense set of rationals is its
+minimum. Hence, with $L$ as in \S\ref{sec:erg},
 \[
 \log\check\rho(\mathsf A_t)=\min_{\alpha\in[0,1]}\Psi_t(\alpha),\qquad
 \Psi_t(\alpha)=L(\alpha)+(1-\alpha)\log t .
@@ -862,7 +865,8 @@ Let $(A,B)$ be a crossing pair with invariant $\mu<4$.
 L'(p/q^+)-L'(p/q^-)=q\log\frac{z^2-\mu}{z^2-4}>0 .
 \]
 \item $L'(0^+)=\log\dfrac{\tr AB-\tr A/\rho_B}{\rho_B^2-1}$ with $\rho_B=\rho(B)$, and
-$L'(1^-)=\log(\lambda/p)$ in the normal form.
+$L'(1^-)=\log\rho_A-\log g^A_B$ with $g^A_B=(\tr AB-\tr B/\rho_A)/(\rho_A-\rho_A^{-1})$; in the
+normal form this is $\log(\lambda/B_{11})$.
 \item \emph{(complete locking)} $\displaystyle\sum_{p/q\in(0,1)}q\log\frac{(\tr
 C_{p,q-p})^2-\mu}{(\tr C_{p,q-p})^2-4}=L'(1^-)-L'(0^+)$.
 \end{enumerate}
@@ -900,7 +904,8 @@ $x^2+y^2=\mu+xyz-z^2$ (valid since $(X,Y)$ is a basis of $F_2$):
 \]
 
 \emph{(2)} Take $(X,Y)=(B,A)$, the root of the Christoffel tree ($0/1,1/1$). Then
-$L'(0^+)=\log g^B_A-\log\rho_B$. In the normal form $g^A_B=p$, so $L'(1^-)=\log\lambda-\log p$.
+$L'(0^+)=\log g^B_A-\log\rho_B$ and $L'(1^-)=\log\rho_A-\log g^A_B$. In the normal form
+$g^A_B=B_{11}$.
 
 \emph{(3)} For a Farey interval $I=[a/b,c/d]$ with parents $X,Y$ put
 $R(I)=L'(c/d^-)-L'(a/b^+)\ge0$. If $m$ is its mediant, with children $I_\ell,I_r$, then
@@ -922,8 +927,11 @@ and the same with $X,Y$ swapped. Hence $R(I)=d\log(1+\rho_Y\varepsilon/(z\rho_Y-
 \varepsilon/(z\rho_X-y))$. The Fricke quadratic $f(w)=w^2-xyw+x^2+y^2-\mu$ satisfies
 $f(w)=(w-s)(w-s')+4-\mu$ with $s'=\rho_X/\rho_Y+\rho_Y/\rho_X$, so $\varepsilon=(4-\mu)/(z-s')$.
 
-By Lemma~\ref{lem:uh} all products preserve a cone strictly, so there are $c>0$ and $\kappa>1$
-with $\tr XY\ge c\rho_X\rho_Y$ and $\rho(W)\ge c\kappa^{|W|}$ for all words \cite{ABY}. Fix $R_0$
+By Lemma~\ref{lem:uh} all products preserve a cone strictly. Hence there are $c_0>0$ and
+$\kappa>1$ with $\rho(W)\ge c_0\|W\|$, $\|W_1W_2\|\ge c_0\|W_1\|\|W_2\|$ and $\|W\|\ge
+c_0\kappa^{|W|}$ for all words (bounded distortion in the Hilbert metric of the cone
+\cite{ABY}). So $\tr XY\ge\rho(XY)\ge c\rho_X\rho_Y$ with $c=c_0^2$, and $\rho(W)\ge
+c\kappa^{|W|}$. Fix $R_0$
 with $R_0^2\ge 8/c$.
 \begin{itemize}[leftmargin=*]
 \item \emph{Both parents long} ($\rho_X,\rho_Y\ge R_0$). Then $z-s'\ge\frac c2\rho_X\rho_Y$ and
@@ -944,8 +952,8 @@ So $\sum_{\mathrm{depth}\,n}R(I)\to0$.
 Let $(A,B)$ be a crossing pair and $\mathsf A_t=\{A,tB\}$, $t>0$.
 \begin{enumerate}[leftmargin=*]
 \item $t\mapsto\alpha^*(t)$ is a continuous nondecreasing surjection of
-$[e^{L'(0^+)},e^{L'(1^-)}]$ onto $[0,1]$. It is constant equal to $p/q$ exactly on a closed
-interval $J_{p/q}$ of logarithmic length $q\log\frac{z^2-\mu}{z^2-4}$, $z=\tr C_{p,q-p}$.
+$[e^{L'(0^+)},e^{L'(1^-)}]$ onto $[0,1]$. For $p/q\in(0,1)$ it is constant equal to $p/q$ exactly
+on a closed interval $J_{p/q}$ of logarithmic length $q\log\frac{z^2-\mu}{z^2-4}$, $z=\tr C_{p,q-p}$.
 \item \emph{(complete devil's staircase)} The intervals $J_{p/q}$ have full total logarithmic
 length. So the set $T_\infty$ of $t$ for which $\mathsf A_t$ fails the lower finiteness
 property is Lebesgue-null and nowhere dense. It is also uncountable: it meets each fibre
@@ -958,12 +966,64 @@ pure jump function.
 \end{theorem}
 
 \begin{proof}
-Combine Lemma~\ref{lem:lsrfin} with Proposition~\ref{prop:kink}. For an irrational $\alpha$,
-$\partial L(\alpha)$ is nonempty and disjoint from every $J_{p/q}$. By complete locking it has
-measure zero, so it is a single point. This is item 4; positivity of every plateau gives the
-converse. The complement of $\bigcup J_{p/q}$ in the range has
-measure zero, so it has empty interior.
+Combine Lemma~\ref{lem:lsrfin} with Proposition~\ref{prop:kink}.
+
+\emph{Item 1.} $L$ is strictly convex, so the sets $\partial L(\alpha)$, $\alpha\in(0,1)$, are
+pairwise disjoint nonempty intervals, ordered like $\alpha$. They cover
+$[L'(0^+),L'(1^-)]$, since $L'^-\le L'^+$ and $L'^{\pm}$ are monotone and one-sided continuous.
+$\alpha^*$ is the inverse of $\partial L$, so it is nondecreasing and surjective. Being monotone
+with no gaps in its image, it is continuous.
+
+\emph{Item 4.} For an irrational $\alpha$, $\partial L(\alpha)$ is disjoint from every $J_{p/q}$. By
+complete locking it has measure zero, so it is a single point. Every plateau is positive, which
+gives the converse. The monotone function $L'^+$ increases only by its jumps, whose sum is its
+total increase, so it has no continuous part.
+
+\emph{Item 2.} Let $F=[L'(0^+),L'(1^-)]\setminus\bigcup_{p/q}\operatorname{int}J_{p/q}$. It is
+closed. It equals $\log T_\infty$ plus countably many plateau endpoints, so it is null by
+complete locking. A closed null set has empty interior, so $\overline{\log T_\infty}\subseteq F$
+is nowhere dense.
 \end{proof}
+
+\begin{corollary}\label{cor:lsrdim}
+\begin{enumerate}[leftmargin=*]
+\item For each crossing pair, the failure set $T_\infty$ of Theorem~\ref{thm:lsr} has Hausdorff
+dimension $0$.
+\item Let $\mathcal U\subset M_2(\R)^2$ be the open set of pairs $(sA,tB)$ with $s,t>0$ and $(A,B)$ a
+crossing pair. The lower finiteness property holds on an open dense subset of $\mathcal U$ of full
+Lebesgue measure. It fails on a nonempty set that is nowhere dense and Lebesgue-null.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Work with $\tau=\log t$; this is locally bi-Lipschitz. Every point of $T_\infty$ has
+irrational $\alpha^*$, so it lies in the remainder interval $[L'(a/b^+),L'(c/d^-)]$ of some
+Farey interval of depth $n$, for every $n$. These intervals have lengths $R(I)$. In the proof of
+Proposition~\ref{prop:kink}:
+\begin{itemize}[leftmargin=*]
+\item at most $K$ of them (independent of $n$) have a short parent, and each such $R(I)\to0$;
+\item the others satisfy $R(I)\le Cq_I\kappa^{-2q_I}$, with distinct mediant denominators $q_I>n$.
+\end{itemize}
+So for every $\sigma>0$, $\sum_{\mathrm{depth}\,n}R(I)^\sigma\le K\max R(I)^\sigma+\sum_{q>n}q\,
+(Cq\kappa^{-2q})^\sigma\to0$. Hence $\mathcal H^\sigma(T_\infty)=0$.
+
+(2) Lower finiteness and $\alpha^*$ depend only on the normalized pair $\pi=(A,B)$ and on
+$\tau=\log t-\log s$. By Proposition~\ref{prop:kink} and its proof, the plateau endpoints
+$L'(p/q^\pm)$ and $L'(0^+)$, $L'(1^-)$ are explicit continuous functions of the traces, hence of
+$\pi$. Let $G$ be the set of $(\pi,\tau)$ with $\tau$ in some open plateau
+$\operatorname{int}J_{p/q}(\pi)$, or $\tau<L'(0^+)$, or $\tau>L'(1^-)$. Then:
+\begin{itemize}[leftmargin=*]
+\item $G$ is open, since it is a union of sets defined by strict inequalities between continuous
+functions;
+\item finiteness holds on $G$;
+\item each slice $\{\tau:(\pi,\tau)\in G\}$ is dense and of full measure, by complete locking.
+\end{itemize}
+So $G$ is dense, and its complement, which contains the failure set, is closed and nowhere dense.
+It is null by Fubini. The failure set is nonempty by Theorem~\ref{thm:lsr}.
+\end{proof}
+
+This is the lower-radius analogue of Maesumi's conjecture that finiteness counterexamples have
+measure zero \cite{JP}, proved in the crossing region.
 
 \begin{remark}
 \begin{itemize}[leftmargin=*]
@@ -973,10 +1033,12 @@ with positive-length plateaus at rationals and singleton fibres at irrationals \
 Breuillard--Sert use this to describe a boundary of the joint spectrum \cite[\S6.9]{BreuillardSert}.
 For those pairs the \emph{lower} radius has finiteness length $1$ \cite[Lemma 6.8]{BreuillardSert},
 in line with Theorem~\ref{thm:cop}. In the references we read we found no closed formula for
-the plateaus and no claim that the staircase is complete. Theorem~\ref{thm:lsr} is the
+the plateaus and no claim that the staircase is complete or that its exceptional set has
+dimension $0$. Theorem~\ref{thm:lsr} is the
 minimizing, crossing counterpart, and it has both.
 \item Compare \cite{BochiMorris}: in the non-dominated regime they find failure on a
-\emph{residual} set. Here, in the dominated regime, the failure set is \emph{meagre and null}
+\emph{residual} set. For rank-one/elliptic pairs, Morris \cite{MorrisLR} finds finiteness on a set of
+full measure but failure on a residual set. Here, in the dominated regime, the failure set is \emph{meagre and null}
 but uncountable. Moreover, the minimizer is identified exactly and the plateaus are given in
 closed form by traces.
 \item The plateau at $p/q$ is $\approx q(4-\mu)/z^2$ for large $z$, so it shrinks to $0$ as
@@ -988,10 +1050,14 @@ occurs at the unique $t^*=0.43336702739933958807\ldots$ ($\log t^*=-0.8361702716
 the common limit of the plateaus at the Fibonacci ratios $F_{k-2}/F_k$. So
 $\{A,t^*B\}$ fails the lower finiteness property. Brute force at $t^*$ up to length $16$ selects
 the Christoffel word of slope $5/13$, as it should.
-\item Numerically (\texttt{poc/ordering/lsr/}), the identity ``range $=$ plateaus $+$
-remainders'' holds to $10^{-117}$ for six pairs. The plateaus with $q\le40$ fill all but
-$3\times10^{-14}$ (for $\mu=3.24$) to $2.3$ (for $\mu\approx4-2\times10^{-5}$) of the range, the latter because
-traces grow slowly near $\mu=4$.
+\item Numerically (\texttt{poc/ordering/lsr/}): the identity ``range $=$ plateaus $+$
+remainders'' holds to $10^{-117}$ for six pairs. This is only a consistency check of the closed
+forms, since the identity is an exact telescoping. The informative numbers are the remainders.
+At $q\le40$ the unfilled part is $3.4\times10^{-14}$ for $\mu=3.24$, but $2.32$ out of a range of
+$2.51$ for $\mu\approx4-2.4\times10^{-5}$, because traces grow slowly near $\mu=4$. An independent
+referee check matched the plateaus and the endpoint slopes against chord slopes of
+floor-built Christoffel words to $10^{-30}$, for $15$ randomly conjugated pairs with
+$\mu\in(-61,3.998)$. It also recomputed $t^*$ to $25$ digits.
 \end{itemize}
 \end{remark}
 
@@ -1276,6 +1342,8 @@ presentational gaps, which are fixed here. The argument has not yet been reviewe
 \bibitem{JP} O.~Jenkinson, M.~Pollicott, Joint spectral radius, Sturmian measures, and the finiteness
 conjecture, \emph{Ergodic Theory Dynam.\ Systems} (2018); arXiv:1501.03419.
 \bibitem{BreuillardSert} E.~Breuillard, C.~Sert, The joint spectrum, arXiv:1809.02404.
+\bibitem{MorrisLR} I.~D.~Morris, Generic properties of the lower spectral radius for some low-rank
+pairs of matrices, arXiv:1510.00209.
 \bibitem{Goldman} W.~M.~Goldman, The modular group action on real $SL(2)$-characters of a
 one-holed torus, \emph{Geom.\ Topol.} 7 (2003) 443--486.
 \bibitem{KMS} A.~Karrass, W.~Magnus, D.~Solitar, Elements of finite order in groups with a
