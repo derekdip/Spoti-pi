@@ -23,6 +23,7 @@ for m in range(1,N):
             if sum(cur) in (0,len(cur)): continue
             for letter in (0,1):
                 if MODE=='A0' and not (sig==() and letter==1): continue
+                if MODE=='L0' and sig!=(): continue
                 if MODE=='none': continue
                 groups.setdefault((sig,letter,sum(cur),len(cur)),[]).append((w,runs(cur,letter)))
     for key,lst in groups.items():

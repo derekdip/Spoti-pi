@@ -1428,9 +1428,23 @@ inequalities (for example chessboard estimates across several axes, or words of 
 So we
 conjecture: if a pair of positive definite matrices is ``doubly positive'' at every level of the
 Christoffel tree, meaning each letter is entrywise $\ge0$ in an eigenbasis of the other, then
-Christoffel words minimize the trace. Every $2\times2$ crossing pair qualifies at the first level,
-and the positivity classes above fit the pattern
-(\texttt{poc/ordering/dim3/jrp\_lp.py}, \texttt{dual.py}, \texttt{crp.py}).
+Christoffel words minimize the trace. Every $2\times2$ positive definite pair qualifies at every level,
+since a $2\times2$ symmetric matrix with positive diagonal is entrywise $\ge0$ after a sign change of basis.
+\emph{Correction: the positivity classes above do \emph{not} fit this pattern,} so they are not
+explained by this mechanism. In $400$ random class-(a) pairs with $d=4$, about two thirds already fail double
+positivity at level~$0$ ($A$ is not $\ge0$ in an eigenbasis of $B$), and none pass at depth~$2$.
+Only $4$ of $1600$ positive-class pairs are doubly positive to depth~$6$ (they satisfy the conjecture).
+For class~(a) the valid ingredients are $A$-run Jensen at level~$0$ and reflection positivity.
+These certify everything for $N\le8$ and miss $4$ classes at $N=9$. Refining $A=A'^2$ certifies $2$ of those $4$;
+adding Araki--Lieb--Thirring inequalities for palindromic factors certifies none. Level-$0$ Jensen in \emph{both} letters plus
+reflection positivity does certify $N\le11$, but the $B$-run rows are false in class~(a): $24$ of $361$ such pairwise
+inequalities fail, for example $\tr(B^2AB^2A^5)>\tr(B^3ABA^5)$. Yet adversarial minimization finds no violation of the conjecture in class~(a).
+The smallest unexplained case is three isolated $A$'s:
+$\tr(AB^{l_1}AB^{l_2}AB^{l_3})\ge\tr$ at the balanced vector. It holds in class~(a) with no violation among
+$1.3\times10^6$ ill-conditioned comparisons. It fails for general positive definite pairs ($48$ violations, consistent with
+Hillar--Johnson). It is not Schur-convexity: transfers across a run of length $0$, where $A^2$ appears, can increase the trace.
+Numerically, $t\mapsto\tr(AB^tAB^{s-t}AB^c)$ is convex on $[0,s]$ for $c\ge1$ but not for $c=0$
+(\texttt{poc/ordering/dim3/jrp\_lp.py}, \texttt{dual.py}, \texttt{crp.py}, \texttt{dpos2.py}, \texttt{refine.py}, \texttt{m3hard.py}, \texttt{m3rh.py}).
 
 \paragraph{Verification.} Every lemma above was also checked mechanically: the Ising formula in
 exact arithmetic; the bijection $\Phi$ exhaustively for $n\le10$; the swap lemma's conclusion by

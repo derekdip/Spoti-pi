@@ -1577,3 +1577,28 @@ Request: find an all-N pattern of Jensen + reflection-positivity (RP) steps. Sta
   - multi-axis chessboard estimates;
   - RP/Jensen on words of length 2N or kN (tr W^k), which adds variables that may close the gap;
   - Jensen with respect to non-tree substitutions.
+
+### Continuing: do the positivity classes satisfy the conjecture's hypothesis? (No.) Class-a mechanism hunt
+
+- **Adversarial check of the 4 LP-uncertified N=13 words** (`adv13.py`, L-BFGS, 40 restarts): no violation in classes a and p for d = 3–5. The minimum log-ratio is about 1e-13, reached at degenerate pairs.
+- **Double positivity at tree levels** (`dpos.py`, `dpos2.py`; sign-balanced test of entrywise ≥ 0 in the eigenbasis of the other letter): **FAILS for most positive-class pairs.**
+  - Class a, d=4: 262/400 fail already at level 0, because A is not ≥ 0 in B's eigenbasis.
+  - Only 4/1600 pairs are doubly positive to depth 6. Those 4 satisfy the conjecture (0/2124 comparisons).
+  - **Consequence:** the full Jensen+RP LP certificates use rows that are *invalid* for class a/p. The earlier remark that "the positivity classes fit the pattern" was wrong and is corrected in the paper.
+- **Valid ingredients in class a** (A positive diagonal, B entrywise-positive PD): A-run Jensen at level 0, plus RP.
+  - `jrp_lp.py` MODE A0 misses at N=9: BBBBBABAA, BBBBABABA, BBBABBBAA, BBBABBABA. At N=10 it misses BBBBABBABA.
+  - Adversarially (`adv_a.py`, d=3–6) all of these hold.
+- **MODE L0** (level-0 Jensen in both letters + RP) certifies everything for N ≤ 11. But the B-run rows are false in class a (`brows.py`): 24/361 pairwise inequalities are violated, e.g. tr(BBABBAAAAA) > tr(BBBABAAAAA) by a factor e^0.61.
+- **Refinement A = A'^r** (`refine.py`): A' is still positive diagonal, so the LP runs on words in {A', B}.
+  - r=2 certifies 2 of the 4 N=9 words; r=3 certifies none.
+  - Adding Araki–Lieb–Thirring rows, tr((XY)^k) ≤ tr((X^jY^j)^{k/j}) with X, Y palindromes (hence PD), certifies nothing more.
+- **B-run log-convexity in class a** (`brun.py`): fails, though rarely (5/1500, worst 0.009).
+- **Three isolated A's**, F(l) = tr(A B^l1 A B^l2 A B^l3), minimized at the balanced l (= Christoffel):
+  - Class a: 0 violations in 1.3e6 ill-conditioned comparisons (`m3hard.py`, matrix-log generator). Also 0 for k = 4, 5 single A's (`m3rh.py`).
+  - General PD: **fails**, 48/1.3e6, e.g. n=5, l=(0,1,4). This is consistent with Hillar–Johnson tr(ABA²B²) < 0.
+  - Correction: my earlier random/L-BFGS runs (`m3gen.py`, `m3conv.py`) suggested that general PD holds and that F is log-convex. Those generators were too well-conditioned. **Do not trust them.**
+  - Robin-Hood monotonicity in class a fails (606/441000, e.g. F(0,2,4) < F(0,3,3)). Restricted to l with all runs ≥ 1, there were 0/117000 failures.
+  - Transfer function g(t) = tr(A B^t A B^{s−t} A B^c) (`m3gconv.py`): non-convex on [0,s] in 25/2000 pairs for c=0, 1/2000 for c=½, and **0/2000 for c = 1, 2, 3**.
+- **Sub-lemma candidate (class a):** for integer c ≥ 1, t ↦ tr(A B^t A B^{s−t} A B^c) is convex on [0,s].
+  - Together with the separate A²-word comparisons, this would give the three-A case.
+  - The mechanism is open. It is not three-lines interpolation: |F(l+iy)| ≤ F(l) fails 36/3000 for general PD.
