@@ -1,0 +1,7 @@
+(i) shared off-diagonals: draws with det(comm) < 0: 0 / 20000
+(ii) drug-induced switching: det(comm) < 0 in 0/2000 draws
+   det>0: block/Christoffel median 8.05, share block better 0.0%
+(iii) similar selection, different switching: det(comm)<0 in 0/2000; of those, block schedule better in 0; sign agreement exp-level vs generator-level 2000/2000; median block/Christoffel burden when det<0: nan
+(iv) strong selection: det<0 in 0/2000; of those Christoffel NOT the best (4,4) schedule in 0; median block/Christoffel burden nan
+(iv) moderate: det<0 in 2/2000; of those Christoffel NOT the best (4,4) schedule in 2; median block/Christoffel burden 1.1424
+(iv) weak selection: det<0 in 46/2000; of those Christoffel NOT the best (4,4) schedule in 46; median block/Christoffel burden 1.0098

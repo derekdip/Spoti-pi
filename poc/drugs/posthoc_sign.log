@@ -1,0 +1,4 @@
+(a) random positive matrices (det A, det B of either sign allowed): share det(comm)<0 = 51.9%
+    ... restricted to det A, det B > 0: share det(comm)<0 = 53.0%
+(b) exponentials of independent Metzler generators: share det(comm)<0 = 34.9%
+(c) sign det[e^{tA}, e^{tB}] == sign det[A, B] for general real generators: 5000/5000

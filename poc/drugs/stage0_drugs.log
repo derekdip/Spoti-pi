@@ -1,0 +1,12 @@
+M1a: sign(det comm) -,0,+ = [0, 0, 300]  D1 agree 19800/19800 = 100.0000%  ties 0 (non-tied 0)
+   (4,4) block/Christoffel burden after 20 cycles: median 7.399e+09, median |ratio| 7.342e+09, 90th pct 1.366e+65, share >=1.10 either way 99.7%; growth-rate diff/day median 1.70e-02
+   (6,2) block/Christoffel burden after 20 cycles: median 18.01, median |ratio| 18.01, 90th pct 3.396e+15, share >=1.10 either way 93.0%; growth-rate diff/day median 1.54e-03
+M1b: sign(det comm) -,0,+ = [0, 0, 300]  D1 agree 19800/19800 = 100.0000%  ties 0 (non-tied 0)
+   (4,4) block/Christoffel burden after 20 cycles: median 1.666e+06, median |ratio| 1.665e+06, 90th pct 3.744e+61, share >=1.10 either way 98.3%; growth-rate diff/day median 8.98e-03
+   (6,2) block/Christoffel burden after 20 cycles: median 4.134, median |ratio| 4.134, 90th pct 9.007e+10, share >=1.10 either way 83.7%; growth-rate diff/day median 4.00e-04
+M2: sign(det comm) -,0,+ = [0, 0, 300]  D1 agree 19800/19800 = 100.0000%  ties 0 (non-tied 0)
+   (4,4) block/Christoffel burden after 20 cycles: median 3.462, median |ratio| 3.462, 90th pct 96.81, share >=1.10 either way 99.0%; growth-rate diff/day median 2.74e-05
+   (6,2) block/Christoffel burden after 20 cycles: median 1.789, median |ratio| 1.789, 90th pct 3.416, share >=1.10 either way 98.3%; growth-rate diff/day median 4.33e-06
+M3: sign(det comm) -,0,+ = [0, 300, 0]  D1 agree 0/0 = 0.0000%  ties 19800 (non-tied 0)
+   (4,4) block/Christoffel burden after 20 cycles: median 3.01, median |ratio| 3.01, 90th pct 6.261, share >=1.10 either way 100.0%; growth-rate diff/day median 0.00e+00
+   (6,2) block/Christoffel burden after 20 cycles: median 1.706, median |ratio| 1.706, 90th pct 2.139, share >=1.10 either way 100.0%; growth-rate diff/day median 0.00e+00
