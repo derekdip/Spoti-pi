@@ -1013,3 +1013,58 @@ proof may be wrong, and asked to build their own checks rather than rerun the sc
 Verdict: no logical errors found; all gaps were presentational and have been patched. Still
 pending: review by a human expert and a literature check (the result may be known in some form,
 e.g. in work on cone tori / Bowditch conditions or ergodic optimization).
+
+## Literature check (2026-12-10; two independent searches, network-limited)
+
+**Verdict: PARTIALLY KNOWN — the crossing-case minimization for 0 ≤ μ < 4 was not found
+anywhere, nor were the method's ingredients (Ising-ring resummation, window majorization ⇒
+convex order, height-function swap).** No contradictions found.
+
+Closest prior work (each reviewer verified these from text or abstract unless noted):
+- **Lagisquet, Pelantová, Tavenas, Vuillon**, *On the Markov numbers: fixed numerator,
+  denominator, and sum conjectures*, Adv. Appl. Math. (2021), [arXiv:2010.10335](https://arxiv.org/abs/2010.10335).
+  - Prop. 21: for the Cohn pair A = [[1,1],[1,2]], B = [[2,1],[1,1]] (SPD, μ = 0 exactly), the
+    top-right entry of a linear word is minimized by the Christoffel word.
+  - The proof uses local ab↔ba "flattening/lifting" flips, close in spirit to our swap lemma.
+  - It covers one pair, an entry rather than the trace, and linear words. For gcd ≥ 2 it has
+    extra non-Christoffel minimizers. **Our theorem claims minimality, not uniqueness — state
+    this explicitly.**
+- **Jørgensen & Smith**, Duke Math. J. 61 (1990) 1–10 (text not accessed): co-parallel pairs —
+  balanced words **maximize** the trace (the mirror statement).
+- **Laskawiec**, LAA (2025), [arXiv:2406.16680](https://arxiv.org/abs/2406.16680): crossing ⇔
+  det(AB−BA) > 0 (Thm 4.1). Spectrum-maximizing products of crossing pairs are A or B
+  (Thm 1.10a). Says nothing about minimizers.
+- **Gao**, *Lyapunov maximizing measures for balanced pairs of matrices*,
+  [arXiv:2512.07340](https://arxiv.org/abs/2512.07340) (2025): iff-version of the
+  co-parallel maximization (Thm 3.2). Crossing pairs are explicitly excluded.
+- **McShane–Rivin** (1995), simple curves on hyperbolic tori / homology norm: gives μ ≤ 0
+  geometrically (shortest curve in a primitive class is simple). Already noted at the top of these notes.
+- **Ando–Hiai–Okubo** (2000); **Carlen–Lieb**, [arXiv:2203.06136](https://arxiv.org/abs/2203.06136):
+  trace inequalities for products of two PSD matrices — real exponents, not word-by-word.
+- **Hägele**, refined BMV bound, [arXiv:2611.00129](https://arxiv.org/abs/2611.00129):
+  evenly-spread word bounds the *average* over words from below — the nearest matrix-analysis
+  "balanced minimizes" statement, but only on average.
+- **Jenkinson**, *Balanced words and majorization* (preprint; abstract only), Vesti
+  [arXiv:1501.00871](https://arxiv.org/abs/1501.00871): balanced words are majorization-minimal
+  for orbit/partial-sum orders. This is the combinatorial cousin of window majorization, but a
+  different order.
+- **Tan–Wong–Zhang**, McShane identity for cone surfaces, [arXiv:math/0404226](https://arxiv.org/abs/math/0404226);
+  **Palesi**, trace systoles, [arXiv:2201.09088](https://arxiv.org/abs/2201.09088): cone-torus
+  framework; no trace-minimization statement.
+- Statistical physics (Hubbard 1978, generalized Wigner lattices) and scheduling
+  (Altman–Gaujal–Hordijk 2000): balanced configurations minimize convex costs at zero
+  temperature. No finite-temperature Ising-ring version was found.
+
+Not accessed (blocked or unavailable): Jørgensen–Smith full text; Jenkinson's PDF; Parlier's
+notes; Bombieri (2007).
+
+Positioning for a write-up:
+- New: the range 0 < μ < 4 (cone tori, non-discrete), uniformly for all crossing pairs.
+- New: the method — exact Ising resummation, cut decomposition, reflection-bijection swap lemma,
+  height-function existence, and the gcd > 1 limit.
+- New corollary: balanced periodic products minimize the spectral radius at fixed frequency
+  for crossing pairs, filling the gap left by Laskawiec/Gao, who treat maximization only.
+- Recovered: μ ≤ 0 (geometric) and an analogue of LPTV's μ = 0 entry result.
+- Note: in normal form every word is a positive det-1 matrix with trace > 2. So the
+  elliptic-element issue raised for cone tori doesn't arise for the trace statement, although the
+  "length" interpretation needs care in 0 < μ < 4.
