@@ -1,0 +1,50 @@
+T1: mu < 0, tr A, tr B > 2
+  LC       mu= -115.162 trA=17.546 trB=5.853  compositions 120  Christoffel not minimal: 0
+  LC       mu=   -5.410 trA=5.431 trB=7.376  compositions 120  Christoffel not minimal: 0
+  LC       mu=-62233.891 trA=82.370 trB=74.026  compositions 120  Christoffel not minimal: 0
+  LC       mu= -179.992 trA=21.325 trB=34.961  compositions 120  Christoffel not minimal: 0
+  generic  mu=  -14.514 trA=4.056 trB=5.492  compositions 120  Christoffel not minimal: 0
+  generic  mu=  -23.641 trA=3.549 trB=5.916  compositions 120  Christoffel not minimal: 0
+  generic  mu=  -27.090 trA=4.440 trB=4.570  compositions 120  Christoffel not minimal: 0
+  generic  mu=  -12.087 trA=2.899 trB=4.703  compositions 120  Christoffel not minimal: 0
+T1 exhaustive (a+b<=16): 0 violations over 960 (setting, composition) cases; random shuffles n=60: 0/10000 violations
+
+T2: mu > 4, all-stopband compositions
+  mu=  7.856  all-stopband compositions  91  Christoffel is max: 91  is min: 25
+  mu= 27.550  all-stopband compositions  91  Christoffel is max: 91  is min: 25
+  mu=  9.408  all-stopband compositions  91  Christoffel is max: 91  is min: 25
+  mu=  9.104  all-stopband compositions  91  Christoffel is max: 91  is min: 25
+  mu= 19.027  all-stopband compositions  91  Christoffel is max: 91  is min: 25
+  mu= 10.607  all-stopband compositions  91  Christoffel is max: 91  is min: 25
+  mu= 16.427  all-stopband compositions  91  Christoffel is max: 91  is min: 25
+  mu= 23.659  all-stopband compositions  91  Christoffel is max: 91  is min: 25
+T2 (P2a needs >=95% max): Christoffel max in 728/728 = 100.0%; min in 200/728
+
+T3: scan mu (x, y in {(2.5,3), (3,4.5), (2.2,2.4)}), exhaustive a+b<=14, all-stopband compositions only
+  mu=   -2: n/a | min 91/91 max 25 | n/a
+  mu= -0.5: n/a | min 91/91 max 25 | n/a
+  mu=  0.0: n/a | min 91/91 max 25 | n/a
+  mu=  0.5: n/a | min 91/91 max 25 | n/a
+  mu=    1: n/a | min 91/91 max 25 | n/a
+  mu=    2: min 91/91 max 25 | min 91/91 max 25 | n/a
+  mu=    3: min 91/91 max 25 | min 91/91 max 25 | n/a
+  mu=  3.5: min 91/91 max 25 | min 91/91 max 25 | n/a
+  mu=  3.9: min 91/91 max 25 | min 91/91 max 25 | min 91/91 max 25
+  mu=  4.0: min 91/91 max 91 | min 91/91 max 91 | min 91/91 max 91
+  mu=  4.1: min 25/91 max 91 | min 25/91 max 91 | min 25/91 max 91
+  mu=    5: min 25/91 max 91 | min 25/91 max 91 | min 25/91 max 91
+  mu=    8: min 25/91 max 91 | min 25/91 max 91 | min 25/91 max 91
+
+T4: closed forms of mu - 4
+  (b) mass-spring cell (spring then mass): omega**4*(-m1**2*m2*omega**2*s1 + m1**2*m2*omega**2*s2 + m1**2*s1**2 + m1*m2**2*omega**2*s1 - m1*m2**2*omega**2*s2 - 2*m1*m2*s1*s2 + m2**2*s2**2)/(s1**2*s2**2)
+  (c) two uniform propagating layers: (n1 - n2)**2*(n1 + n2)**2*sin(delta1)**2*sin(delta2)**2/(n1**2*n2**2)
+  (d) two evanescent layers: (kappa1 - kappa2)**2*(kappa1 + kappa2)**2*sinh(delta1)**2*sinh(delta2)**2/(kappa1**2*kappa2**2)
+  (e) one propagating + one evanescent: (kappa2**2 + n1**2)**2*sin(delta1)**2*sinh(delta2)**2/(kappa2**2*n1**2)
+
+T5: effect size, random shuffles vs Christoffel, n = 60 (LC settings of T1 + two 'sensible' LC settings, components within 3x)
+  T1 setting 0: mu= -115.16 gamma_C=2.4064  median excess of shuffles +0.08%  clustered A^36B^24 +0.20%  min excess +0.03%
+  T1 setting 1: mu=   -5.41 gamma_C=1.7827  median excess of shuffles +0.06%  clustered A^36B^24 +0.15%  min excess +0.02%
+  T1 setting 2: mu=-62233.89 gamma_C=4.3677  median excess of shuffles +0.01%  clustered A^36B^24 +0.01%  min excess +0.00%
+  T1 setting 3: mu= -179.99 gamma_C=3.2558  median excess of shuffles +0.00%  clustered A^36B^24 +0.00%  min excess +0.00%
+  LC (1.0, 1.0, 2.0, 0.4) w=2.4: mu=   -2.79 gamma_C=0.8052  median excess of shuffles +9.07%  clustered A^36B^24 +28.66%  min excess +3.46%
+  LC (1.0, 1.0, 0.5, 1.8) w=2.6: mu=  -29.98 gamma_C=1.3752  median excess of shuffles +1.79%  clustered A^36B^24 +4.78%  min excess +0.76%
