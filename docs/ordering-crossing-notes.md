@@ -145,3 +145,70 @@ found. Related work:
 - At μ = 0 (Cohn matrices), a minimality statement for Christoffel paths exists in the Markoff literature
   ([arXiv 0809.3410](https://arxiv.org/pdf/0809.3410.pdf), [arXiv 2010.10335](https://ar5iv.labs.arxiv.org/html/2010.10335)).
 - The general cone range and the uniform (4 − μ)·Q_W factorization were not found.
+
+## Session 2026-12-10 (continued): crossing case reduced to one transfer lemma
+Code: `poc/ordering/` — `transfer*.py`, `mconvex.py`, `multimod*.py`, `major_lemma.py`, `reflect_comb.py`,
+`hull_*.py`.
+
+### Setup (Ising form)
+- Crossing case: A = diag(λ, 1/λ), B symmetric with positive entries.
+- A cyclic word with n B's and A-runs k = (k₁…kₙ), kᵢ ≥ 0 and Σkᵢ = m, has trace
+  Z(k) = tr(A^{k₁}B ⋯ A^{kₙ}B).
+- Z(k) = Σ_s w(s)·λ^{⟨k,s⟩}, over s ∈ {±1}ⁿ, with w(s) ≥ 0.
+
+### Theorem (crossing case), conditional on the Transfer Lemma — the argument is rigorous
+**Transfer Lemma (TL).** If max k − min k ≥ 2, then there are a maximal site i and a minimal site j such that
+Z(k − eᵢ + eⱼ) ≤ Z(k).
+
+**Proof of the theorem from TL**, by induction on word length.
+1. Apply TL repeatedly. Σkᵢ² strictly drops at each step and Z does not increase. So some composition with
+   spread ≤ 1 attains the minimum, i.e. kᵢ ∈ {q, q+1} with q = ⌊m/n⌋.
+2. Such words are exactly the words in A′ = A^q B and B′ = A^{q+1} B. This pair is again a crossing pair with
+   positive traces:
+   - μ is invariant under this Nielsen move, so μ < 4 still;
+   - A′ and B′ are products of positive-definite matrices, so their traces are > 2.
+3. The word is strictly shorter, so by induction the minimum among them is the Christoffel word in (A′, B′).
+4. Under the Sturmian substitution a ↦ a^q b, b ↦ a^{q+1} b, that word maps to the Christoffel word in
+   (A, B). ∎
+5. Base cases: if one letter occurs at most once, all arrangements are conjugate.
+
+### Evidence for TL
+| test | uneven compositions | failures |
+|---|---|---|
+| 8 random crossing pairs, μ from −12.6 to 3.99, n ≤ 7 | 25,744 each | 0 |
+| 8 extreme settings, 50-digit precision: λ → 1, very strong coupling, near-commuting, μ → 4 | 15,958 each | 0 |
+
+**The choice of pair matters.**
+- *Some* maximal-to-minimal pair always works. *Every* such pair does not: 84 failures at one parameter
+  setting. The failures are a smallest run sandwiched between two largest runs, e.g. k = (0,0,0,1,2,0,2).
+- Restricting to transfers between neighbouring sites fails 360 times.
+
+### Equivalent physical form of TL
+Write g(t) = Z(k + t(eⱼ − eᵢ)).
+- g is convex. g(1) ≤ g(0) ⇔ P(sᵢ=+, sⱼ=−) ≥ P(sᵢ=−, sⱼ=+) in the half-transferred system.
+- That is: **⟨sᵢ⟩ ≥ ⟨sⱼ⟩ for the right largest-run site i and smallest-run site j** in a ferromagnetic Ising
+  ring.
+- This is a magnetization-comparison inequality, of the kind proved with reflection arguments
+  (Messager–Miracle-Solé).
+
+### Routes that fail (recorded so they are not retried)
+1. **Termwise majorization over spin shapes.** 60,712 failures in 5.4M checks. Shapes with many domain walls
+   must be offset by shapes with few, through pq > r².
+2. **Multimodularity (Hajek; Altman–Gaujal–Hordijk)** of the trace on {0,1}^N.
+   - It fails for moves that change the letter counts.
+   - Restricted to count-preserving swaps, it holds except at gcd > 1 compositions: 8 out of 320 cases.
+3. **M♮-convexity** of Z on compositions: the exchange property fails in about 2–3% of cases.
+4. **Simple reflection dominance**, i.e. fields on i's side ≥ their mirror images: no suitable reflection
+   exists for about 15% of the uneven necklaces (22,578 of 152,947 with ring sizes 3–9).
+5. **Convexity plus dihedral symmetry only.**
+   - Z is convex and dihedral-invariant, so Z ≤ Z(k) on the hull of k's dihedral orbit.
+   - A balanced point is in that hull for only 75% of the uneven necklaces (1,728 of 6,770 fail).
+   - The stepwise version gets stuck for 246 of 2,034 necklaces, e.g. (0,1,0,2) and (0,0,1,0,0,2).
+   - So TL genuinely needs the Ising structure, beyond convexity and symmetry.
+
+### Status
+The crossing-case ordering theorem, for all μ < 4, is now **equivalent to a single Ising
+magnetization-comparison lemma (TL)**:
+- the reduction is proved;
+- TL is verified extensively;
+- TL itself is unproved.
