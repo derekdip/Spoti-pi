@@ -1365,8 +1365,61 @@ Positivity of $B$ alone, without definiteness, is not enough: that version fails
 random pairs. This is in the spirit of the extra positivity hypothesis (nonpositive
 off-diagonal entries of $-\log X$ in an eigenbasis of $Y$) under which Carlen--Lieb prove the
 Ando--Hiai--Okubo inequalities in all dimensions \cite{CL}. The local inequality of
-Proposition~\ref{prop:star} fails for $d\ge3$, even in these classes. So a proof would need a new
-idea.
+Proposition~\ref{prop:star} fails for $d\ge3$, even in these classes. The swap lemma also fails,
+and some non-Christoffel words are local minima under adjacent swaps. So a proof needs a
+global mechanism. Two ingredients give partial results in every dimension.
+
+\begin{proposition}\label{prop:highd}
+Let $A,B$ be real $d\times d$ matrices, and write a cyclic word with $n$ letters $B$ by its run
+vector $k\in\Z_{\ge0}^n$ ($k_t$ letters $A$ before the $t$-th $B$).
+\begin{enumerate}[leftmargin=*]
+\item Let $A$ be positive diagonal and $B$ symmetric and entrywise $\ge0$. Then $k\mapsto\log\tr W(k)$ is convex on
+$\R^n$ and invariant under the dihedral group $D_n$ acting on indices. Hence $\tr W(k)\ge\tr
+W(c)$ whenever $c\in\operatorname{conv}(D_n\cdot k)$. In particular the Christoffel word is a
+trace minimizer in $\mathcal W_{m,n}$ whenever $n\mid m$ or $n\le3$.
+\item Let $A$ be positive definite and $B$ symmetric (not necessarily definite). Then for $n=2$
+the Christoffel word $A^{\lfloor m/2\rfloor}BA^{\lceil m/2\rceil}B$ is a trace minimizer.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\tr W(k)=\sum_{s\in[d]^n}\prod_t B_{s_ts_{t+1}}\,e^{\sum_tk_t\log A_{s_ts_t}}$ is a positive
+combination of exponentials of linear forms, so it is log-convex. Rotations preserve the trace.
+Reversal is transposition, and $A,B$ are symmetric. So by Jensen, $\log\tr W(\sum\lambda_gg
+k)\le\sum\lambda_g\log\tr W(gk)=\log\tr W(k)$.
+\begin{itemize}[leftmargin=*]
+\item If $n\mid m$, then $c=(m/n)\mathbf 1$ is the average of the rotations of $k$.
+\item If $n\le3$, then $D_n=S_n$. So $\log\tr W$ is symmetric and convex, hence Schur-convex.
+The balanced vector is majorized by every composition of $m$, and for $n\le3$ all balanced
+vectors form a single $D_n$-orbit.
+\end{itemize}
+(2) In an orthonormal eigenbasis of $A$, with eigenvalues $e^{\alpha_i}$,
+$f(x)=\tr(A^xBA^{m-x}B)=\sum_{i,j}e^{x\alpha_i+(m-x)\alpha_j}B_{ij}^2$. This is convex and
+symmetric under $x\mapsto m-x$, so its integer minimum is at $\lfloor m/2\rfloor$.
+\end{proof}
+
+Convexity alone does not suffice. With $B$ entrywise positive but not definite, violations
+occur exactly outside the cases of Proposition~\ref{prop:highd}: in $5100$ tests with $n\le3$ or
+$n\mid m$ there were none, while there were $218$ at $n=4$, $310$ at $n=5$, and so on. Positive
+definiteness enters through \emph{reflection positivity}. Cut a cyclic word $V=XLYR$ at a
+reflection axis through the letters $X,Y$, write $X=X^{1/2}X^{1/2}$, and apply Cauchy--Schwarz
+in the Hilbert--Schmidt inner product:
+\[
+\tr(XLYR)^2\le\tr(XLY\overline L)\,\tr(X\overline RYR),
+\]
+with $\overline{\,\cdot\,}$ the reversed word. This holds for any positive definite letters.
+We tested the two ingredients as an LP over the unknowns $x_W=\log\tr W$. The constraints were:
+\begin{itemize}[leftmargin=*]
+\item Jensen in $A$-runs and in $B$-runs at every level of the Christoffel tree;
+\item all reflection-positivity inequalities.
+\end{itemize}
+These constraints imply $x_W\ge x_{C}$ for \emph{every} cyclic word of length $N=9,10,11$.
+Reflection positivity alone, or with Jensen in $A$-runs only, misses some words. So we
+conjecture: if a pair of positive definite matrices is ``doubly positive'' at every level of the
+Christoffel tree, meaning each letter is entrywise $\ge0$ in an eigenbasis of the other, then
+Christoffel words minimize the trace. Every $2\times2$ crossing pair qualifies at the first level,
+and the positivity classes above fit the pattern
+(\texttt{poc/ordering/dim3/jrp\_lp.py}).
 
 \paragraph{Verification.} Every lemma above was also checked mechanically: the Ising formula in
 exact arithmetic; the bijection $\Phi$ exhaustively for $n\le10$; the swap lemma's conclusion by

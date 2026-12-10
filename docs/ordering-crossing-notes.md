@@ -1518,3 +1518,37 @@ NO-GO for anti-parallel as a clean theorem: elliptic products appear, and there 
 - AHO 2000: the 2×2 case and two-block words.
 - **Not found anywhere:** the integer-word statement "Christoffel minimizes among all words with given counts", even for 2×2. So paper Cor "pd" (2×2 PD ⇒ Christoffel minimizes, uniquely unless AB = BA) appears new. It refines Araki–Lieb–Thirring at the word level.
 - The higher-dimension conjecture is now stated for positivity classes only (see the table above).
+
+## Higher dimension: looking for a proof mechanism (EXPLORATORY + partial results)
+
+**What does NOT transfer from 2×2** (positive classes, d = 3–5, N ≤ 10; `mech.py`):
+
+| ingredient | class a (A diag, B PD+pos) | class p (both PD+pos) | general PD |
+|---|---|---|---|
+| swap lemma (D_s ≥ 1 swaps lower tr) | FALSE 42/6575 | 76/6575 | 79/6575 |
+| translate-submodularity (Aubry) | FALSE 76/30375 | 132/30375 | 126/30375 |
+| no non-Christoffel local minima under adjacent swaps | FALSE 6/4900 | 14/4900 | 9/4900 |
+
+So any proof in d ≥ 3 must be global.
+
+**Mechanism found (numerical/LP evidence): convexity + reflection positivity.**
+- **Jensen.** If B ≥ 0 in A's eigenbasis, log tr W is convex and D_n-invariant in the A-run vector, so c ∈ conv(D_n·k) gives tr C ≤ tr W.
+  - One-sided coverage: 972/1506 non-Christoffel classes (N ≤ 14).
+  - Both letters: 1392/1506.
+  - Recursing down the Christoffel tree and chaining edges: 794/834 (N ≤ 13); stuck examples start at BBABABBAA.
+- **Reflection positivity (RP).** For PD letters, tr(XLYR)² ≤ tr(XLY·rev L)·tr(X·rev R·YR), by splitting the axis letters into square roots and Cauchy–Schwarz (Hilbert–Schmidt).
+- **LP test** (`jrp_lp.py`):
+
+  | constraints | N = 9 | N = 10 | N = 11 |
+  |---|---|---|---|
+  | Jensen (both letters, all levels) + RP | complete | complete | complete |
+  | Jensen (A-runs, level 0) + RP | misses 4 | misses 1 | misses 11 |
+  | RP alone | misses 20 | misses 37 | misses 74 |
+
+- **Interpretation.** It explains the counterexample pattern: positive non-PD B has convexity but no RP and fails; general PD has RP but no convexity and fails.
+- **Conjecture.** If a PD pair is "doubly positive" (each letter ≥ 0 in an eigenbasis of the other) at every level of the Christoffel tree, then Christoffel words minimize the trace.
+
+**Proved (paper Prop "highd"), any dimension:**
+1. A positive diagonal, B symmetric ≥ 0 (no PD needed): the Christoffel word minimizes tr whenever n | m or n ≤ 3 (n = number of B's), and whenever c lies in the dihedral hull of k. Proof: log-convexity + Jensen; for n ≤ 3, D_n = S_n gives Schur-convexity.
+2. A PD, B ANY symmetric matrix, n = 2: tr(AˣBA^{m−x}B) = Σ e^{xα_i+(m−x)α_j}B_ij² is convex and symmetric, so the Christoffel word minimizes.
+- Sanity check (`partial_check.py`): 0/5100 violations for item 1 in the positive non-PD class, where the full conjecture fails, with violations only at n ≥ 4 and n ∤ m (n = 4: 218, n = 5: 310, …). Item 2: 0/1500 violations with B indefinite.
