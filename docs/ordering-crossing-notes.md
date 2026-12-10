@@ -48,3 +48,17 @@ So the sign of tr(C N) is not a simple counting function of N. The proof will ne
 
 That is the analogue of the Jørgensen–Smith argument with "crossing" in place of "co-parallel". **Not
 attempted further tonight.**
+
+## Addendum: a potential-function attempt that fails (`poc/ordering/swap_potential.py`)
+**Tested.** Does every non-Christoffel word have a single swap that lowers *both* the trace and the
+combinatorial imbalance I(w) = Σ_L (max − min of B-counts over cyclic windows of length L)?
+
+**Result: no.**
+- About 3% of non-Christoffel words have no such swap: 92/2840 at μ = −5, 69/2130 at μ = 1, 92/2840 at
+  μ = 3.5.
+- So the descent paths that the "no spurious minima" fact guarantees sometimes pass through words that are
+  *less* balanced in this sense.
+
+**Consequence.** A proof of (★) cannot be a joint descent in this I. Either a different combinatorial
+potential is needed (e.g. one adapted to the Christoffel tree), or the Jørgensen–Smith-style geometric
+argument should be used directly.
