@@ -626,3 +626,57 @@ also held. This removes the need for move paths, and the periodic obstructions d
 Suggested proof shape: write Σ_R q^{j(R)} φ(K_R) as a positive combination of
 Σ_windows ψ_ℓ(count) with ψ_ℓ convex, plus order-invariant terms. Caveat: the q grid has 4
 values; at q→0 this should reduce to the proved τ→0 window statement.
+
+## Session 2026-12-10 (cont. 10): toward a proof of WM
+
+Notation: word W of length N with n B's; k = kA (A-runs after each B, indices mod n);
+N_L(b) = # length-L cyclic windows of W with b B's.
+
+**Lemma 1 (window identity; proved, and checked 42,996/42,996 in `wm_proof.py`).** For
+1 ≤ r < n and integer T ≥ 0,
+
+  Σ_{i} (k_i + … + k_{i+r−1} − T)_+  =  Σ_{length-(r+T) windows w} (r − #B(w))_+ .
+
+Proof. The arc of r B-indices starting at B_i has K ≥ t ⟺ the length-(r+t) window
+starting at B_i has ≤ r B's. Let M_L(b) = # windows of length L *starting at a B* with b
+B's. Splitting off the first letter gives M_L(b) − M_L(b+1) = N_L(b) − N_{L−1}(b), so
+Σ_{b≤r} M_L(b) = S_L − S_{L−1} with S_L = Σ_b N_L(b)·min(b, r). Summing over t ≥ T
+telescopes to N·r − S_{r+T} = Σ_w (r − #B(w))_+. ∎
+
+Since (r − b)_+ is convex, window majorization at length r+T makes the right side weakly
+decrease.
+
+**Corollaries (proved).**
+1. WM for one-arc subsets (the q → 0 leading order of G_q) holds.
+2. r = 1: Σ_i (k_i − T)_+ = # all-A windows of length T+1, so W′ ≤_wm W ⇒ kA′ ≺ kA
+   (majorization of the run vector); by A/B symmetry, also gB′ ≺ gB.
+3. q = 1 endpoint of WM: Σ_{|R|=r} φ(K_R) is symmetric and convex in k, hence Schur-convex.
+   With 2, this gives WM at q = 1.
+
+**Lemma 2 (cut decomposition; proved).** Put x = √q/(1−√q). Every cut set C of the n bonds
+between cyclically consecutive B-indices containing the 2j boundary bonds ∂R of R
+contributes x^{|C|}, so Σ_{C ⊇ ∂R} x^{|C|} = x^{2j}(1+x)^{n−2j} ∝ q^{j}. Hence
+
+  (1+x)^n Σ_{|R|=r} q^{j(R)} φ(K_R) = Σ_C x^{|C|} Σ_{R union of C-blocks, |R|=r} φ(K_R).
+
+Group C by its cyclic block pattern β (a composition of n, with all n rotations). Then G_q at
+every q ∈ (0,1] follows from
+
+**Block lemma (conjecture).** For every block pattern β and r, the multiset
+F_β(W) = {Σ_{s∈S} κ_s : rotation, S ⊆ blocks, Σ_S β_s = r} (κ_s = A-count of block s) is
+majorized for W′ ≤_wm W.
+
+| check | result |
+|---|---|
+| block lemma, all β, all WM pairs N ≤ 10 (`wm_blocks.py`) | **0 failures / 22,294** |
+| fixed j, uniform weights, WM pairs | fails 717/2,805 at j=2 — j-mixing is essential |
+
+What is proved for the block lemma:
+- **≤ 3 blocks:** every admissible S is a cyclic interval of blocks, i.e. a single arc, so
+  Lemma 1 applies.
+- **All blocks size 1:** this is corollary 3.
+
+The first open case is 4 blocks with S = {1,3} (two separated arcs).
+
+Status: WM ⇐ block lemma, with the endpoints q→0 (leading order) and q=1 proved, and
+patterns with ≤ 3 blocks proved. Fail-as-written record: per-j monotonicity is false.
