@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.10)  10 DEC 2026 20:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.10)  10 DEC 2026 20:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -366,13 +366,25 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] [4] [5] [6] [7]
-Overfull \hbox (42.87952pt too wide) in paragraph at lines 481--484
+Overfull \hbox (42.87952pt too wide) in paragraph at lines 482--485
 []\OT1/cmr/m/it/10.95 Normal form. \OT1/cmr/m/n/10.95 On $[][]$ the fixed point
 s of a co-parallel pair oc-cur in the or-der $[][]\OML/cmm/m/it/10.95 ; [][]; [
 ][]; [][]$\OT1/cmr/m/n/10.95 .
  []
 
-[8] [9] [10] [11] [12] [13] [14] [15] [16] [17] (./ordering.aux)
+[8] [9] [10]
+Overfull \hbox (88.1425pt too wide) detected at line 671
+[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 P AB Q BA\OT1/cmr/m/n/10.95 ) [](\OML
+/cmm/m/it/10.95 P BA Q AB\OT1/cmr/m/n/10.95 ) \OMS/cmsy/m/n/10.95 ^^@ []\OT1/cm
+r/m/n/10.95 (\OML/cmm/m/it/10.95 P BA Q BA\OT1/cmr/m/n/10.95 ) [](\OML/cmm/m/it
+/10.95 P AB Q AB\OT1/cmr/m/n/10.95 ) = [] \OML/cmm/m/it/10.95 Q \OMS/cmsy/m/n/1
+0.95 ^^A []  []\OML/cmm/m/it/10.95 BAu;  ABu[] \OMS/cmsy/m/n/10.95 ^^A []  []\O
+T1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 AB\OT1/cmr/m/n/10.95 )[]\OML/cmm/m/it/10.
+95 v;  \OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 BA\OT1/cmr/m/n/10.95 )[]\OML/cmm
+/m/it/10.95 v[]:
+ []
+
+[11] [12] [13] [14] [15] [16] [17] [18] [19] [20] (./ordering.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -381,13 +393,13 @@ Package rerunfilecheck Info: File `ordering.out' has not changed.
 (rerunfilecheck)             Checksum: E1B93E8059ABD39E4C4884701FDE620E;1894.
  ) 
 Here is how much of TeX's memory you used:
- 9839 strings out of 476182
- 149047 string characters out of 5795594
+ 9854 strings out of 476182
+ 149199 string characters out of 5795594
  1941975 words of memory out of 5000000
- 31670 multiletter control sequences out of 15000+600000
- 571176 words of font info for 87 fonts, out of 8000000 for 9000
+ 31676 multiletter control sequences out of 15000+600000
+ 572081 words of font info for 90 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,8n,79p,545b,643s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,8n,79p,545b,699s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </root/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/tex
@@ -402,16 +414,17 @@ onts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
 pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-
-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
-lic/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
-sfonts/symbols/msbm10.pfb>
-Output written on ordering.pdf (17 pages, 348848 bytes).
+texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+symbols/msbm10.pfb>
+Output written on ordering.pdf (20 pages, 374783 bytes).
 PDF statistics:
- 380 PDF objects out of 1000 (max. 8388607)
- 315 compressed objects within 4 object streams
- 78 named destinations out of 1000 (max. 500000)
+ 421 PDF objects out of 1000 (max. 8388607)
+ 351 compressed objects within 4 object streams
+ 85 named destinations out of 1000 (max. 500000)
  81 words of extra memory for PDF output out of 10000 (max. 10000000)
 

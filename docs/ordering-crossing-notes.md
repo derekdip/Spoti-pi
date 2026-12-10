@@ -1406,3 +1406,38 @@ NO-GO for anti-parallel as a clean theorem: elliptic products appear, and there 
 - There is no certificate in any of the 4 natural cone coordinates (mixed signs).
 - The μ = 4 surface does not divide the difference.
 - So a submodularity proof of Jørgensen–Smith needs more of the semigroup structure. Open.
+
+## Measure-level uniqueness (PROVED; paper Thm "muniq")
+
+**Statement.** For a crossing pair, if an invariant measure ν has χ(ν) = L(f(ν)), then ν = S_{f(ν)}. So the Sturmian measure is the *unique* Lyapunov minimizer at each letter frequency. This was listed as open in the previous round.
+
+**Key new input: the rank-one limit of (★) has a closed form.**
+- For P = u vᵀ, tr(P X Q Y) = vᵀ X Q Y u is bilinear in (X, Y). Cauchy–Binet gives:
+  RHS − LHS = det Q · det[BAu, ABu] · det[(AB)ᵀv, (BA)ᵀv].
+- In the normal form, both determinants equal −r(λ²−1)/(λ²p) · Φ, where Φ(w) = λ²p²w₁² + (λ²+1)pr·w₁w₂ + (1+r²)w₂².
+- So the gain is (4−μ)·det Q·Φ(u)Φ(v)/(λp)². This is > 0 for nonzero u, v ≥ 0, for every crossing pair.
+- For μ ≤ 0, Φ is indefinite on R² (K is hyperbolic), but it stays positive on the positive quadrant.
+- Check: `poc/ordering/erg/rank1_cb.py` (sympy factorization; 20k random checks, relative error 2e−15).
+- Consequence (Lemma "gain"), by compactness of normalized words plus their rank-one limits: for a finite set of short words Q, the diamond gain is ≥ g0 > 0 uniformly in the long arc P.
+
+**Proof outline.**
+1. Reduce to ergodic ν, by Jensen and strict convexity of L (the Farey-mediant computation, now Lemma "strict").
+2. A non-Sturmian ergodic ν has a typical point that is not balanced. This gives a defect pattern Z, with ν[Z] > 0, containing two windows of length k with A-counts c−1 and c+1.
+3. Take a generic segment W_N and its crossing translate h' = h(·+k) − c. Double-telescope over maximal chains: 2F(h) − F(h∧h') − F(h∨h') = Σ D_{s,t}, a sum of diamond gains, each > 0.
+4. Each occurrence of Z contributes a diamond whose short arc has length < |Z|, so it contributes ≥ g0. This gives gain ≥ g0·ν[Z]·N/2.
+5. Hence χ(ν) ≥ L(α) + g0·ν[Z]/4. No sub-action is needed: the gain is linear in N, while the errors are O(1).
+
+**Earlier plan, abandoned (recorded).** I first planned to go through a Bousch / Contreras–Lopes–Thieullen sub-action, closing at recurrence times to get periodic words with excess → 0. The linear-in-N gain makes this unnecessary.
+
+**Numerics.** `poc/ordering/erg/muniq_gain.py`: for Bernoulli(0.4) segments, the crossing gain G_N grows linearly in N (G_N/N ≈ 0.02, 0.003 and 0.0006 for three pairs, N = 200–1600).
+
+**Fourth adversarial review (independent agent).** It found no fatal error and no substantive gap. It re-derived the Cauchy–Binet identity and the strict-convexity algebra, and checked the telescoping, the defect pattern and the limits. Seven presentation points, all fixed in the paper:
+- (BA)⁻¹AB is *conjugate* to K, not equal to it;
+- why a balanced sequence of frequency α lies in B_α;
+- occurrences of Z use fixed offsets, so distinct occurrences give distinct cells and there is no wrap-around;
+- the chain indices are unique, and the arc letters are those of z_{s−1,t−1}, not of W_N;
+- the bounded-norm subsequence is eventually constant;
+- citations for the Christoffel tree and the Fricke identity;
+- M_N reads the word backwards (harmless, because A and B are symmetric).
+
+**Caveat.** g0 can be astronomically small: at 400 digits, ~1e−31 for Q = B³ at μ ≈ −1.4e6, and ~1e−19 as μ → 4⁻ (`poc/ordering/erg/gain_hp.py`). This does not affect the proof.

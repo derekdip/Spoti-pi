@@ -42,7 +42,8 @@ when $\gcd(m,n)=1$; the case $\gcd(m,n)>1$ follows by a spectral-radius limit. A
 shorter proof shows that $\log\tr$ is strictly submodular on height functions. This gives
 uniqueness of the minimizer for all $(m,n)$. As a
 consequence, at each letter frequency the Sturmian measure minimizes the Lyapunov exponent
-among all invariant measures.
+among all invariant measures. An infinite-volume version of the crossing argument shows that it
+is the \emph{unique} minimizer.
 
 We also determine when minimality extends to \emph{all} words in a homology class
 (inverses allowed). This happens exactly when $\mu\le0$ or the cone angle is $2\pi/k$, i.e.\ when
@@ -107,7 +108,7 @@ configurations''.
 \item \S\ref{sec:sub}: a second proof via strict submodularity of $\log\tr$ on height functions, which
 also gives uniqueness of the minimizer.
 \item \S\ref{sec:cop}: co-parallel pairs, where the clustered word $A^mB^n$ minimizes.
-\item \S\ref{sec:erg}: the ergodic version (Sturmian measures minimize the Lyapunov exponent).
+\item \S\ref{sec:erg}: the ergodic version. Sturmian measures are the unique minimizers of the Lyapunov exponent at each letter frequency (Theorems~\ref{thm:erg} and~\ref{thm:muniq}).
 \item \S\ref{sec:geom}: words with inverses. Minimality over a whole homology class holds iff
 the cone angle is $2\pi/k$ or $\mu\le0$ (Theorem~\ref{thm:discrete}, Corollary~\ref{cor:iff}).
 \end{itemize}
@@ -627,6 +628,156 @@ Convexity follows: if $f(\nu_i)=\alpha_i$, then $\nu=t\nu_1+(1-t)\nu_2$ has $f(\
 Taking $\nu_i=S_{\alpha_i}$ gives $L(f(\nu))\le\chi(\nu)=tL(\alpha_1)+(1-t)L(\alpha_2)$.
 \end{proof}
 
+\begin{lemma}[strict convexity]\label{lem:strict}
+$L$ is strictly convex on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Let $X,Y$ be the Christoffel words of Farey neighbours. By the Christoffel tree
+\cite{Lothaire}, $XY$ is the Christoffel word of the mediant and $(X,Y)$ is a basis of $F(a,b)$, so
+$\tr[X,Y]=\tr[A,B]$. Write $x,y,z$ for $\tr X,\tr Y,\tr XY$. By the Fricke identity,
+$x^2+y^2+z^2-xyz=\mu$. Put $s=\rho(X)\rho(Y)+(\rho(X)\rho(Y))^{-1}$; a direct computation gives
+\[
+s^2-xys+x^2+y^2-\mu=4-\mu>0,\qquad s>xy/2,
+\]
+so $z<s$, i.e.\ $\rho(XY)<\rho(X)\rho(Y)$. Hence $L$ lies strictly below each chord at the
+mediant of two Farey neighbours. Every interval contains such a pair and its mediant, so the
+convex function $L$ is affine on no interval, i.e.\ it is strictly convex.
+\end{proof}
+
+\paragraph{Uniqueness among all invariant measures.}
+The crossing argument of Theorem~\ref{thm:uniq} survives the passage to infinite volume. The one
+new input is that the gain in the local inequality does not degenerate when one arc becomes
+very long.
+
+\begin{lemma}[uniform local gain]\label{lem:gain}
+Let $(A,B)$ be a crossing pair and let $\mathcal Q$ be a finite set of words. There is $g_0>0$
+such that for all words $P$ and all $Q\in\mathcal Q$,
+\[
+\log\frac{\tr(P\,AB\,Q\,BA)\,\tr(P\,BA\,Q\,AB)}{\tr(P\,BA\,Q\,BA)\,\tr(P\,AB\,Q\,AB)}\ \ge\ g_0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the normal form. The left side $G(P,Q)$ is homogeneous of degree $0$ in $P$. It is
+defined and continuous at every nonzero $P\ge0$ (entrywise), because $BA$ has positive entries and
+so each trace $\tr(P\,M)$ with $M\in\{BAQBA,\ldots\}$ positive is $>0$.
+
+\emph{Rank-one limit.} For $P=uv^{\mathsf T}$ the quantity $\tr(PXQY)=v^{\mathsf T}XQYu$ is a
+bilinear form in $(X,Y)$. By Cauchy--Binet,
+\[
+\tr(P\,AB\,Q\,BA)\tr(P\,BA\,Q\,AB)-\tr(P\,BA\,Q\,BA)\tr(P\,AB\,Q\,AB)
+=\det Q\cdot\det\!\big[BAu,\;ABu\big]\cdot\det\!\big[(AB)^{\mathsf T}v,\;(BA)^{\mathsf T}v\big].
+\]
+In the normal form both determinants equal $-\frac{r(\lambda^2-1)}{\lambda^2p}\,\Phi$, evaluated
+at $u$ and at $v$ respectively, where
+\[
+\Phi(w)=\lambda^2p^2w_1^2+(\lambda^2+1)pr\,w_1w_2+(1+r^2)w_2^2 .
+\]
+So the difference is $(4-\mu)\det Q\,\Phi(u)\Phi(v)/(\lambda p)^2$, which is $>0$ for nonzero
+$u,v\ge0$. (For $0<\mu<4$ the form $\Phi$ is even definite: it vanishes only at eigenvectors of
+$(BA)^{-1}AB=A^{-1}B^{-1}AB$, which is conjugate to $K$ and hence elliptic. For $\mu\le0$ it is not definite, but it is positive on the
+closed positive quadrant, which is all we use.) Hence $G(uv^{\mathsf T},Q)>0$.
+
+\emph{Compactness.} By Lemma~\ref{lem:uh} the semigroup is uniformly hyperbolic, so
+$\|P\|\ge c\kappa^{|P|}$ with $\kappa>1$ \cite{ABY}. In particular only finitely many words have
+norm at most $R$, so a sequence of words of bounded norm is eventually constant along a subsequence. Let $\mathcal P$ be the closure of $\{P/\|P\|: P\text{ a word}\}$. A point of
+$\mathcal P$ is either a normalized word, where $G>0$ by Proposition~\ref{prop:star}, or a limit
+along words with $\|P_k\|\to\infty$. There $\det(P_k/\|P_k\|)=\|P_k\|^{-2}\to0$, so the limit is
+$uv^{\mathsf T}$ with $u,v\ge0$ nonzero, and $G>0$ by the rank-one computation. $G$ is continuous
+and positive on the compact set $\mathcal P\times\mathcal Q$, so it has a positive minimum
+$g_0$.
+\end{proof}
+
+\begin{theorem}\label{thm:muniq}
+Let $(A,B)$ be a crossing pair and $\nu$ an invariant probability on $\Sigma$ with
+$\chi(\nu)=L(f(\nu))$. Then $\nu=S_{f(\nu)}$. In other words, the Sturmian measure is the
+\emph{unique} Lyapunov-minimizing measure at each letter frequency.
+\end{theorem}
+
+\begin{proof}
+Write $\alpha=f(\nu)$.
+
+\emph{Reduction to ergodic $\nu$.} Let $\nu=\int\nu_\omega\,d\omega$ be the ergodic decomposition.
+Since $\chi$ and $f$ are integrals of continuous functions (Lemma~\ref{lem:uh}),
+\[
+L(\alpha)=\chi(\nu)=\int\chi(\nu_\omega)\,d\omega\ \ge\ \int L(f(\nu_\omega))\,d\omega\ \ge\
+L(\alpha),
+\]
+by Theorem~\ref{thm:erg} and Jensen. So both inequalities are equalities. By
+Lemma~\ref{lem:strict}, $f(\nu_\omega)=\alpha$ for a.e.\ $\omega$, and then
+$\chi(\nu_\omega)=L(\alpha)$. If the ergodic case gives $\nu_\omega=S_\alpha$ for a.e.\ $\omega$,
+then $\nu=S_\alpha$.
+
+\emph{Ergodic case: a defect pattern.} Let $\nu$ be ergodic, and suppose $\nu\ne S_\alpha$.
+\begin{itemize}[leftmargin=*]
+\item The set of balanced sequences is shift-invariant. If it had positive measure it would have
+full measure. A $\nu$-typical point has $A$-frequency $\alpha$. For a balanced sequence the
+length-$n$ window counts take only two consecutive values, and their averages tend to $n\alpha$,
+so every count is within $1$ of $n\alpha$ \cite{Lothaire}; thus the point would lie in
+$\mathcal B_\alpha$, and $\nu=S_\alpha$ by Lemma~\ref{lem:sturm}. Hence a typical $x$ is not
+balanced.
+\item So $x$ has two windows of a common length $k$ whose $A$-counts differ by at least $2$.
+Slide one window to the other: the count changes by at most $1$ per step, so there are windows
+of length $k$ with counts exactly $c-1$ and $c+1$ for some $c$. Let $Z$ be a finite subword of
+$x$ that contains both. A typical point has all its subwords of positive measure, so
+$\nu[Z]>0$.
+\end{itemize}
+
+\emph{Periodic approximation.} Let $x$ be typical: Birkhoff-generic for every cylinder. Put
+$W_N=x_0\cdots x_{N-1}$, read cyclically, with $m_N$ letters $A$. Let $\nu_N$ be the periodic
+measure on the orbit of $(W_N)^\infty$. Then:
+\begin{itemize}[leftmargin=*]
+\item $\nu_N\to\nu$ weak$^*$, since a cylinder of length $\ell$ is miscounted at most $\ell$
+times by the wrap-around;
+\item hence $\chi(\nu_N)=\frac1N\log\rho(W_N)\to\chi(\nu)$ and $m_N/N\to\alpha$ (the product
+$M_N$ reads $W_N$ backwards, but in the normal form $A,B$ are symmetric, so the reversed word is
+the transpose and has the same trace);
+\item the number $n_N$ of occurrences of $Z$ inside $x_0\cdots x_{N-1}$ satisfies
+$n_N\ge\nu[Z]N/2$ for large $N$.
+\end{itemize}
+
+\emph{Crossing gain.} Let $h$ be the height function of $W_N$ and $h'(i)=h(i+k)-c$, as in the
+proof of Theorem~\ref{thm:uniq}. Then $h'-h$ equals the window count minus $c$. Set
+$g=h\wedge h'$, $U=\{h>h'\}$, $V=\{h'>h\}$ (disjoint subsets of $\Z/N$).
+\begin{itemize}[leftmargin=*]
+\item Choose maximal chains $g=x_0<\cdots<x_p=h$ and $g=y_0<\cdots<y_q=h'$. The step
+$x_{s}-x_{s-1}$ is a raise at some position $i_s\in U$, and $y_t-y_{t-1}$ is a raise at some
+$j_t\in V$. Each position $i$ appears $|h(i)-h'(i)|$ times.
+\item Since $x_s-g$ and $y_t-g$ have disjoint supports, $z_{s,t}=x_s\vee y_t=x_s+y_t-g$.
+Telescoping the mixed second differences gives
+\[
+F(h)+F(h')-F(h\wedge h')-F(h\vee h')=\sum_{s=1}^{p}\sum_{t=1}^{q}D_{s,t},
+\]
+where $D_{s,t}=F(z_{s,t-1})+F(z_{s-1,t})-F(z_{s-1,t-1})-F(z_{s,t})$.
+\item $z_{s,t-1}$ and $z_{s-1,t}$ both cover $z_{s-1,t-1}$, so $D_{s,t}$ is a diamond gain:
+$D_{s,t}=G(P,Q)$ for the two arcs $P,Q$ of $z_{s-1,t-1}$ between positions $i_s$ and $j_t$.
+By Proposition~\ref{prop:star}, every $D_{s,t}>0$.
+\item Each occurrence of $Z$, starting at $\ell\in[0,N-|Z|]$, gives the start $i$ of its
+count-$(c-1)$ window and the start $j$ of its count-$(c+1)$ window, at fixed offsets from $\ell$.
+So $i\in U$, $j\in V$, $|i-j|\le|Z|-k$, and there is no wrap-around. Since $|h-h'|=1$ at $i$ and
+$j$, there are unique $s,t$ with $i_s=i$, $j_t=j$. The short arc between them is a
+word of length less than $|Z|$; its letters are those of $z_{s-1,t-1}$, not of $W_N$, which is
+why we take $\mathcal Q$ to be \emph{all} such words. $G$ is symmetric in $P\leftrightarrow Q$ by
+cyclicity of the trace. By
+Lemma~\ref{lem:gain}, applied with $\mathcal Q$ the words of length less than $|Z|$,
+$D_{s,t}\ge g_0$. Distinct occurrences give distinct $i$, hence distinct cells $(s,t)$.
+\end{itemize}
+So the sum is at least $g_0n_N$. Now $F(h)=F(h')=\log\tr W_N$, and
+$h\wedge h'$, $h\vee h'\in\mathcal H_{m_N,N}$, so both have trace at least
+$\tr C_{m_N,N-m_N}$ by Theorem~\ref{thm:main}. Hence
+\[
+2\log\tr C_{m_N,N-m_N}\ \le\ 2\log\tr W_N-g_0n_N .
+\]
+
+\emph{Conclusion.} Using $\log\rho\le\log\tr\le\log\rho+\log2$ and dividing by $2N$:
+\[
+L(m_N/N)\ \le\ \chi(\nu_N)+\frac{\log2}{N}-\frac{g_0\,\nu[Z]}{4}.
+\]
+Let $N\to\infty$. By continuity of $L$, $L(\alpha)\le\chi(\nu)-g_0\nu[Z]/4<\chi(\nu)$, which
+contradicts $\chi(\nu)=L(\alpha)$.
+\end{proof}
+
 \begin{remark}
 \begin{itemize}[leftmargin=*]
 \item Theorem~\ref{thm:erg} identifies the ``lower joint spectrum at frequency $\alpha$'':
@@ -636,21 +787,19 @@ Taking $\nu_i=S_{\alpha_i}$ gives $L(f(\nu))\le\chi(\nu)=tL(\alpha_1)+(1-t)L(\al
 over words $W$ whose $A$-frequency tends to $\alpha$. Its maximizing counterpart for nested
 (non-crossing) pairs is the Sturmian theorem of \cite{Gao}; see also
 \cite{BousschMairesse,Jenkinson}.
-\item $L$ is \emph{strictly} convex. Let $X,Y$ be the Christoffel words of Farey neighbours, so
-that $XY$ is the Christoffel word of the mediant and $(X,Y)$ is a basis of $F(a,b)$. Write
-$x,y,z$ for $\tr X,\tr Y,\tr XY$. Then $x^2+y^2+z^2-xyz=\mu$. Put $s=\rho(X)\rho(Y)+(\rho(X)\rho(Y))^{-1}$;
-a direct computation gives
-\[
-s^2-xys+x^2+y^2-\mu=4-\mu>0,\qquad s>xy/2,
-\]
-so $z<s$, i.e.\ $\rho(XY)<\rho(X)\rho(Y)$. Hence $L$ lies strictly below each chord at the mediant,
-and so it is affine on no interval. (For large traces the defect is about $(4-\mu)/(\tr X\,\tr Y)^2$, so $L$
-looks almost piecewise linear numerically.) Consequently every minimizer at frequency $\alpha$ has
-almost every ergodic component a minimizer at frequency $\alpha$.
-\item Among \emph{periodic} measures the minimizer is unique (Theorem~\ref{thm:uniq}). Uniqueness
-among all invariant measures is open. The natural route is an infinite-volume version of the
-crossing argument of \S\ref{sec:sub}, as in Aubry--Mather theory for ferromagnetic lattice
-systems.
+\item $L$ is strictly convex (Lemma~\ref{lem:strict}). Near rational slopes it looks almost
+piecewise linear numerically, because the defect at a mediant is about $(4-\mu)/(\tr X\,\tr Y)^2$.
+\item Theorem~\ref{thm:muniq} is the infinite-volume form of the crossing argument of
+\S\ref{sec:sub}, as in Aubry--Mather theory for ferromagnetic lattice systems. Its proof gives
+more than uniqueness: an ergodic $\nu$ whose typical point contains a defect pattern $Z$ has
+$\chi(\nu)-L(f(\nu))\ge g_0\,\nu[Z]/4$, with $g_0$ depending only on $|Z|$ and the pair. The
+constant can be astronomically small: at $400$ digits an independent check found
+$g_0\approx10^{-31}$ for $Q=B^3$ at $\mu\approx-1.4\times10^6$, and $\approx10^{-19}$ as
+$\mu\to4^-$. It decays fast in $|Q|$.
+\item No sub-action or Ma\~n\'e-type argument is needed. The crossing translate of a long
+generic segment gains $\asymp N$ in $2\log\tr$, while the error terms are $O(1)$. Numerically,
+for Bernoulli segments the gain $G_N$ grows linearly in $N$
+(\texttt{poc/ordering/erg/muniq\_gain.py}).
 \item Numerically, for 12 random crossing pairs, Bernoulli and Markov measures of frequencies
 $0.2$--$0.71$ never beat $L$ beyond Monte-Carlo error, and $L$ is convex on a $49$-point grid.
 \end{itemize}
