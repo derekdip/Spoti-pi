@@ -1104,3 +1104,72 @@ point, but its minimum tracks μ − 3 (`geo/kc.py`).
 - 2 < μ < 4 (cone angle in (π, 2π)): fails for general words (commutator insertion), but C
   still minimizes over **positive** words — that is the theorem, and it is the right statement
   there.
+
+## μ ≤ 2 all-words conjecture (Conjecture G): fails as written (exploratory, post-hoc)
+
+Claim tested: for crossing pairs with μ ≤ 2, the Christoffel word C of class (m,n) minimizes
+|tr| over all cyclically reduced words in A, B, A⁻¹, B⁻¹ with exponent sums (m,n).
+The earlier "0 violations for μ ≤ 2" came from words of length ≤ 9 and classes with m,n ≥ 1 only.
+
+Scripts: `poc/ordering/geo/claimP.c` (classes (1,0), (2,0)), `claimP2.c` (args
+`lo hi maxlen trials minab`; random pairs at fixed μ via r = √(4−μ)/(λ−1/λ)), `kpow.py`.
+
+| test | result |
+|---|---|
+| classes (1,0),(2,0), μ ∈ [0,1.5] | 162 violations; worst ratio 0.058 below, word AbaaBAbaB |
+| same, μ ∈ [1.5,2] | 1,244 violations |
+| same, μ < 0 | 0 |
+| m,n ≥ 1, length ≤ 12, μ ∈ [0,0.5] | 0 |
+| m,n ≥ 1, length ≤ 12, μ ∈ [0.5,1.5] | 832; worst 0.037, BAbaabbaBAba, class (2,2) |
+| m,n ≥ 1, length ≤ 12, μ ∈ [1.5,2] | 7,146 |
+| exact μ = 1.95, length ≤ 12 | 11,572 |
+| exact μ = 0.98 / 0.6, length ≤ 13 | 312 each (class (1,0)) |
+| exact μ = 2, 1, 0.5858, 0.381966, 0.267949 (cone angle 2π/k, k=2..6) | 0 (lengths 12–13) |
+| exact μ = 0.3 | 0 at length 13 (presumably fails at longer lengths; not tested) |
+
+So the conjecture is **false as stated**.
+
+### Mechanism (proved): commutator powers
+
+Let K = A⁻¹B⁻¹AB, κ = tr K = μ − 2 = −2cos(θ/2), where θ is the cone angle, and set δ = θ/4.
+Then for every integer j,
+
+  |tr(K^j·AB)| / tr(AB) = |sin((2j+1)δ)| / sin δ.
+
+Proof sketch: K is elliptic with rotation angle θ/2 at the cone point. In the eigenbasis of K,
+AB has a fixed relation to K (from tr(K·AB) = (μ−3)tr(AB), proved earlier). The sequence
+t_j = tr(K^j AB) satisfies t_{j+1} = κ t_j − t_{j−1}, with t_0 = tr AB and |t_{−1}| = tr AB (checked numerically; the j = −1 case of the formula).
+So t_j = tr AB · sin((2j+1)δ')/sin δ' with 2cos(2δ') = κ. Checked numerically: max error 1.2e−47 over
+40 random pairs, j = −6..6 (`kpow.py`).
+
+Consequences:
+- If θ/(2π) is irrational (generic μ ∈ (0,2)), (2j+1)δ comes arbitrarily close to πℤ. So the ratio
+  gets arbitrarily close to 0 within class (1,1), and every class is violated at long enough length.
+  This is a proof that the all-words conjecture fails for a dense set of μ ∈ (0,2). It fails for
+  every μ ∈ (0,2) except where the ratio stays ≥ 1.
+- If θ = 2π/k, then δ = π/(2k) and min_j |sin((2j+1)δ)|/sin δ = 1: no violation from this
+  family (checked k = 2..7).
+- Generic irrational-angle failures also show up at short lengths through other words (class (1,0) above).
+
+### Corrected conjecture
+
+For crossing pairs, C_{m,n} minimizes |tr| over all cyclically reduced words of class (m,n)
+**iff the representation is discrete**, which we expect (unverified) means μ ≤ 0 (complete or funnel ends), or μ = 2 − 2cos(π/k)
+(cone angle 2π/k, an orbifold).
+
+Status:
+- The "only if" direction is proved for irrational θ/2π (commutator powers). For rational
+  non-orbifold angles 2πp/k with p > 1, it is not settled; the commutator family gives ratio
+  sin(π/2k)·…, which can still be < 1. Not checked.
+- The "if" direction is open. Expected argument (standard, not written out): in a hyperbolic torus or
+  orbifold, a closed geodesic in a nonzero homology class can be shortened by cut-and-paste at
+  self-intersections down to a simple one; simple curves in a class are parallel, i.e. the
+  primitive Christoffel word (or its power). Elliptics cannot appear in nonzero classes. The cone
+  point needs care: cut-and-paste can pass through it, and that is exactly where the
+  non-discrete case breaks.
+- An automorphism reduction (Christoffel word primitive ⇒ map class (m,n) to (d,0)) is only valid
+  for the specific pair ρ∘ψ; the inverse automorphism need not keep traces positive. So it does not
+  reduce the general claim.
+
+Unaffected: the positive-word theorem holds for all crossing pairs (0 < … μ < 4), proved above. That is
+the uniform statement.
