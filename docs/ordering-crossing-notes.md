@@ -1281,3 +1281,26 @@ Other reviewer checks:
 - μ=0: a convex ideal quadrilateral with parabolic vertex cycle.
 - Numerics (`geo/trunc2.py`): 20000 random pairs in double precision. 63 failures, all with λ < 1.015, and every one passes at 60 digits (`geo/trunc_mp.py`). A further 400 random pairs at 60 digits: all ok.
 - Abstract and intro were corrected; they had still advertised the false μ ≤ 2 threshold.
+
+## Ergodic version (step 2): Sturmian measures minimize the Lyapunov exponent
+
+**Theorem (paper Thm "erg").** Let (A,B) be a crossing pair and ν any shift-invariant
+probability on {A,B}^ℤ with A-frequency α. Then χ(ν) ≥ χ(S_α), where S_α is the Sturmian
+measure. Hence L(α) = χ(S_α) is the constrained minimum, and L is convex and continuous.
+
+Proof ingredients:
+1. **Uniform hyperbolicity.**
+   - On ℝP¹ the fixed points sit in the cyclic order e₁(att A) < v₊(att B) < e₂(rep A) < v₋(rep B).
+   - So the arc from just after v₋, through 0, to just before π/2 is mapped strictly inside itself by both A and B. Birkhoff contraction then gives a continuous unstable direction.
+   - So χ(ν) = ∫φ dν with φ continuous, and χ is affine and weak*-continuous.
+   - Note: crossing axes interlace on ∂H², but the attractors are still adjacent. That is what makes the cone exist.
+2. **Continuity of S_α.** There is a unique invariant measure on balanced sequences of slope α (Morse–Hedlund; skew Sturmian sequences are not recurrent). The set of balanced sequences is closed, so S_α is continuous in α.
+3. **Approximation.** Periodic measures are dense (Parthasarathy). The main theorem applies to each periodic approximant, then pass to the limit.
+4. **Convexity.** χ and f are both affine.
+
+Open: uniqueness of the minimizer.
+
+Numerics (`poc/ordering/erg/`), 12 random crossing pairs:
+- Bernoulli and Markov measures at frequencies 0.2–0.71 never fall below L beyond Monte-Carlo error.
+- An initial −0.009 "violation" was noise: re-estimated as −0.0014 ± 0.0024 at λ = 1.08, where B dominates.
+- L is convex on a 49-point grid. The second differences reach ~0 somewhere, so L is locally flat there (not yet explained).

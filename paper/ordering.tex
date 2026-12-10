@@ -38,7 +38,9 @@ The proof has three steps. First, we write the trace exactly as a ferromagnetic 
 partition function at fixed magnetization. Second, a reflection bijection on ``cut
 configurations'' shows that every adjacent letter swap that improves balance in every window
 length lowers the trace. Third, a height-function argument shows such a swap always exists
-when $\gcd(m,n)=1$; the case $\gcd(m,n)>1$ follows by a spectral-radius limit.
+when $\gcd(m,n)=1$; the case $\gcd(m,n)>1$ follows by a spectral-radius limit. As a
+consequence, at each letter frequency the Sturmian measure minimizes the Lyapunov exponent
+among all invariant measures.
 
 We also determine when minimality extends to \emph{all} words in a homology class
 (inverses allowed). This happens exactly when $\mu\le0$ or the cone angle is $2\pi/k$, i.e.\ when
@@ -99,6 +101,7 @@ configurations''.
 \item \S\ref{sec:swap}: a reflection bijection (the swap lemma).
 \item \S\ref{sec:exist}: a height-function existence lemma.
 \item \S\ref{sec:gcd}: a limit argument for $\gcd(m,n)>1$.
+\item \S\ref{sec:erg}: the ergodic version (Sturmian measures minimize the Lyapunov exponent).
 \item \S\ref{sec:geom}: words with inverses. Minimality over a whole homology class holds iff
 the cone angle is $2\pi/k$ or $\mu\le0$ (Theorem~\ref{thm:discrete}, Corollary~\ref{cor:iff}).
 \end{itemize}
@@ -368,6 +371,103 @@ is bounded below uniformly in $L$. Hence $\tr C_L\ge\kappa'\rho(C')^{\,Ld-O(1)}$
 \]
 Since $\tr=\rho+\rho^{-1}$ is increasing for $\rho\ge1$, $\tr W\ge\tr C_{m,n}$. \qed
 
+\section{Lyapunov-minimizing measures}\label{sec:erg}
+
+Let $\Sigma=\{A,B\}^{\Z}$ with the shift $\sigma$, and for $x\in\Sigma$ write
+$M_n(x)=x_{n-1}\cdots x_1x_0$ (letters read as matrices). For a $\sigma$-invariant Borel
+probability $\nu$ let
+\[
+\chi(\nu)=\lim_{n\to\infty}\frac1n\int\log\|M_n(x)\|\,d\nu(x),\qquad f(\nu)=\nu\{x:x_0=A\}.
+\]
+For $\alpha\in[0,1]$ let $S_\alpha$ be the Sturmian measure of slope $\alpha$: the unique invariant
+measure on bi-infinite balanced sequences with $A$-frequency $\alpha$ (Lemma~\ref{lem:sturm}). For
+$\alpha=m/N$ it is the periodic measure on the orbit of $C_{m,N-m}$, so
+$\chi(S_{m/N})=\frac1N\log\rho(C_{m,N-m})$.
+
+\begin{theorem}\label{thm:erg}
+Let $(A,B)$ be a crossing pair. For every invariant probability $\nu$ on $\Sigma$,
+\[
+\chi(\nu)\ \ge\ \chi\big(S_{f(\nu)}\big).
+\]
+Consequently $L(\alpha)=\chi(S_\alpha)=\min\{\chi(\nu):f(\nu)=\alpha\}$, and $L$ is convex and
+continuous on $[0,1]$.
+\end{theorem}
+
+\begin{lemma}\label{lem:uh}
+There is a closed arc $I\subset\mathbb{RP}^1$ with $A(I),B(I)\subset\operatorname{int}I$. Hence:
+\begin{itemize}[leftmargin=*]
+\item the semigroup is uniformly hyperbolic, and there is a continuous map $u\colon\Sigma\to I$
+with $x_0\,u(x)=u(\sigma x)$;
+\item $\chi(\nu)=\int\varphi\,d\nu$ with $\varphi(x)=\log\big(\|x_0\hat u(x)\|/\|\hat u(x)\|\big)$
+continuous, where $\hat u(x)$ is any nonzero vector on the line $u(x)$;
+\item $\chi$ is affine and weak$^*$-continuous.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+In the normal form, the attracting and repelling points of $A$ on $\mathbb{RP}^1$ are $e_1$ and
+$e_2$. Those of $B$ are its Perron direction $v_+$ (positive quadrant) and $v_-$ (second
+quadrant). In angular coordinate mod $\pi$ they lie in the cyclic order $e_1=0<v_+<e_2=\pi/2<v_-$.
+So a closed arc $I$ from just after $v_-$, through $0$, to just before $\pi/2$ contains both
+attractors and neither repeller. An orientation-preserving hyperbolic projective map sends any
+arc that contains its attractor but not its repeller into its own interior. Both maps therefore
+contract $I$ uniformly in the Hilbert metric of $I$ (Birkhoff).
+
+Set $u(x)=\lim_n x_{-1}x_{-2}\cdots x_{-n}(I)$, a nested intersection that shrinks to a
+point, uniformly in $x$. This gives the continuous equivariant direction. For $v\in I$ the ratio
+$\|M_n(x)v\|/\|M_n(x)\|$ is bounded below uniformly, so the integral formula follows. Affinity
+is immediate, and continuity holds because $\varphi$ is continuous.
+\end{proof}
+
+\begin{lemma}\label{lem:sturm}
+For each $\alpha\in[0,1]$ there is exactly one invariant probability measure carried by the
+closed set $\mathcal B\subset\Sigma$ of balanced sequences with $f=\alpha$. Call it $S_\alpha$.
+The map $\alpha\mapsto S_\alpha$ is weak$^*$-continuous.
+\end{lemma}
+
+\begin{proof}
+Bi-infinite balanced sequences have a uniform letter frequency (their slope). By Morse--Hedlund
+\cite{MH,Lothaire}, those of irrational slope form the uniquely ergodic Sturmian subshift. Those of
+rational slope $m/N$ are the shifts of $(C_{m,N-m})^{\infty}$, together with ``skew''
+sequences that contain a single defect and are not recurrent. An invariant measure is carried
+by recurrent points, which gives uniqueness. For continuity, let $\alpha_k\to\alpha$. Any weak$^*$
+limit of $S_{\alpha_k}$ is invariant, carried by the closed set $\mathcal B$, and has $f=\alpha$,
+because $f$ is continuous. By uniqueness it equals $S_\alpha$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:erg}]
+By Lemmas~\ref{lem:uh} and~\ref{lem:sturm}, $L(\alpha)=\chi(S_\alpha)$ is continuous.
+
+Periodic measures are weak$^*$-dense in the invariant measures of the full shift
+\cite{Parthasarathy}. So take periodic $\nu_k\to\nu$, with $\nu_k$ carried by the orbit of a word
+$W_k$ with $m_k$ letters $A$ out of $N_k$. Then $\chi(\nu_k)=\frac1{N_k}\log\rho(W_k)$, which is at
+least $\frac1{N_k}\log\rho(C_{m_k,N_k-m_k})=L(m_k/N_k)$ by Theorem~\ref{thm:main}.
+
+Since $\chi$ and $f$ are continuous,
+\[
+\chi(\nu)=\lim_k\chi(\nu_k)\ \ge\ \lim_k L(f(\nu_k))=L(f(\nu)).
+\]
+Convexity follows: if $f(\nu_i)=\alpha_i$, then $\nu=t\nu_1+(1-t)\nu_2$ has $f(\nu)=t\alpha_1+(1-t)\alpha_2$.
+Taking $\nu_i=S_{\alpha_i}$ gives $L(f(\nu))\le\chi(\nu)=tL(\alpha_1)+(1-t)L(\alpha_2)$.
+\end{proof}
+
+\begin{remark}
+\begin{itemize}[leftmargin=*]
+\item Theorem~\ref{thm:erg} identifies the ``lower joint spectrum at frequency $\alpha$'':
+\[
+\liminf\tfrac1{|W|}\log\rho(W)=L(\alpha)
+\]
+over words $W$ whose $A$-frequency tends to $\alpha$. Its maximizing counterpart for nested
+(non-crossing) pairs is the Sturmian theorem of \cite{Gao}; see also
+\cite{BousschMairesse,Jenkinson}.
+\item The ergodic components of a minimizer all have frequency $\alpha$ wherever $L$ is strictly
+convex. Uniqueness of the minimizer, i.e.\ that $S_\alpha$ is the only one, is open. For coprime
+$(m,n)$ the swap lemma gives strict inequality among periodic words, which suggests uniqueness.
+\item Numerically, for 12 random crossing pairs, Bernoulli and Markov measures of frequencies
+$0.2$--$0.71$ never beat $L$ beyond Monte-Carlo error, and $L$ is convex on a $49$-point grid.
+\end{itemize}
+\end{remark}
+
 \section{Geometric remarks and open problems}\label{sec:geom}
 
 \paragraph{Positive words versus all curves.} Theorem~\ref{thm:main} concerns the positive
@@ -595,13 +695,9 @@ $\mu\in[-1.5,0)$. The rational-angle computation was checked with explicit matri
 $p/q$ with $q\le12$.
 \end{remark}
 
-\paragraph{Spectral radius and ergodic optimization.} Theorem~\ref{thm:main} says that, for
-crossing pairs and a fixed frequency, the balanced periodic product minimizes the spectral
-radius among positive periodic products. This complements \cite{Laskawiec,Gao}, where the
-spectrum-\emph{maximizing} products of crossing pairs are shown to be $A$ or $B$. We expect, via
-continuity of Lyapunov exponents for positive cocycles and density of periodic measures, that
-at each frequency the Lyapunov-minimizing invariant measure is Sturmian. We have not written
-this out.
+\paragraph{Spectral radius and ergodic optimization.} Theorem~\ref{thm:main} complements
+\cite{Laskawiec,Gao}, where the spectrum-\emph{maximizing} products of crossing pairs are shown to
+be $A$ or $B$. Its ergodic form is Theorem~\ref{thm:erg}.
 
 \paragraph{Window majorization.} Say $W'\preceq W$ if, for every $\ell$, the multiset of
 $A$-counts of length-$\ell$ windows of $W'$ is majorized by that of $W$.
@@ -635,6 +731,16 @@ one-holed torus, \emph{Geom.\ Topol.} 7 (2003) 443--486.
 single defining relation, \emph{Comm.\ Pure Appl.\ Math.} 13 (1960) 57--66.
 \bibitem{OZ} R.~P.~Osborne, H.~Zieschang, Primitives in the free group on two generators,
 \emph{Invent.\ Math.} 63 (1981) 17--24.
+\bibitem{BousschMairesse} T.~Bousch, J.~Mairesse, Asymptotic height optimization for topical IFS,
+Tetris heaps, and the finiteness conjecture, \emph{J.\ Amer.\ Math.\ Soc.} 15 (2002) 77--111.
+\bibitem{Jenkinson} O.~Jenkinson, Ergodic optimization in dynamical systems, \emph{Ergodic Theory
+Dynam.\ Systems} 39 (2019) 2593--2618.
+\bibitem{Lothaire} M.~Lothaire, \emph{Algebraic Combinatorics on Words}, Cambridge Univ.\ Press
+(2002), Ch.~2.
+\bibitem{MH} M.~Morse, G.~A.~Hedlund, Symbolic dynamics II: Sturmian trajectories, \emph{Amer.\
+J.\ Math.} 62 (1940) 1--42.
+\bibitem{Parthasarathy} K.~R.~Parthasarathy, On the category of ergodic measures, \emph{Illinois
+J.\ Math.} 5 (1961) 648--656.
 \bibitem{JS} T.~Jørgensen, K.~Smith, On certain semigroups of hyperbolic isometries,
 \emph{Duke Math.\ J.} 61 (1990) 1--10.
 \bibitem{Laskawiec} P.~Laskawiec, Partial classification of spectrum maximizing products for
