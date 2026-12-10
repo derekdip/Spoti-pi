@@ -542,3 +542,20 @@ k's minimal period — that weakly reduces the q^j-weighted K_R distribution for
 
 (P) for (a) is supported by (a)+(a″); for (b) the periodic failures were fixed by two swaps,
 the periodic-symmetric version for (b) is not yet tested. (P) ⇒ G_q ⇒ theorem. Not proved.
+
+### (P) tested as stated (`poc/ordering/gq_P.py`)
+
+Single move, applied in every copy of the minimal period; uneven k: max→min unit transfer;
+0/1 k: swap with strict V decrease. Same grid.
+
+| class | failures |
+|---|---|
+| uneven k, per (r, q) | **0 / 715,508** |
+| binary non-Christoffel k, per (r, q) | **0 / 45,172** |
+
+Why (P) suffices (proved, given (P)): convex order is transitive. Uneven moves strictly lower
+Σk_i², so they terminate at spread ≤ 1 (a 0/1 word after subtracting the floor, which shifts
+every K_R by r·⌊m/n⌋ and changes nothing). Binary moves strictly lower V and stay binary, and
+(P) gives a move at every non-Christoffel word, so the chain ends at the Christoffel word.
+Hence (P) ⇒ G_q ⇒ ordering theorem (crossing case). Open: prove (P), and in particular why
+period-symmetric moves are needed (single moves fail only on periodic words).
