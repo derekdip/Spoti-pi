@@ -1,0 +1,28 @@
+2 2 aabb divisible   quotient: -1
+3 2 aaabb divisible   quotient: -x
+4 2 aaaabb divisible   quotient: -x**2
+4 2 aaabab divisible   quotient: -1
+3 3 aaabbb divisible   quotient: -x*y - z
+3 3 aabbab divisible   quotient: -z
+3 3 aababb divisible   quotient: -z
+4 3 aaaabbb divisible   quotient: -x**2*y - x*z + y
+4 3 aaabbab divisible   quotient: -x*z
+4 3 aabaabb divisible   quotient: -x*z + y
+4 3 aaababb divisible   quotient: -x*z
+5 3 aaaaabbb divisible   quotient: -x*(x**2*y + x*z - 2*y)
+5 3 aaaabbab divisible   quotient: -x**2*z
+5 3 aaabbaab divisible   quotient: -x*(x*z - y)
+5 3 aaabaabb divisible   quotient: -x*(x*z - y)
+5 3 aaaababb divisible   quotient: -x**2*z
+5 3 aaababab divisible   quotient: -z
+5 2 aaaaabb divisible   quotient: -x*(x - 1)*(x + 1)
+5 2 aaaabab divisible   quotient: -x
+4 4 aaaabbbb divisible   quotient: -x**2*y**2 + x**2 - x*y*z + y**2 - z**2
+4 4 aaabbbab divisible   quotient: -x*y*z - z**2 + 1
+4 4 aabaabbb divisible   quotient: -x*y*z + y**2 - z**2
+4 4 aaababbb divisible   quotient: -x*y*z - z**2 + 1
+4 4 aaabbabb divisible   quotient: x**2 - x*y*z - z**2
+4 4 aabbabab divisible   quotient: -(z - 1)*(z + 1)
+4 4 aababbab divisible   quotient: -z**2
+4 4 aabbaabb divisible   quotient: x**2 - x*y*z + y**2 - z**2
+4 4 aabababb divisible   quotient: -(z - 1)*(z + 1)

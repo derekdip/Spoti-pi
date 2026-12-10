@@ -62,3 +62,86 @@ combinatorial imbalance I(w) = Σ_L (max − min of B-counts over cyclic windows
 **Consequence.** A proof of (★) cannot be a joint descent in this I. Either a different combinatorial
 potential is needed (e.g. one adapted to the Christoffel tree), or the Jørgensen–Smith-style geometric
 argument should be used directly.
+
+## Session 2026-12-10: reduction of the whole theorem to a positivity certificate
+Code: `poc/ordering/spd_check.py`, `fricke_factor.py`, `qw_certificates.py`, with logs. Searches are listed at
+the end.
+
+### Step 1 (proved): crossing pairs = positive-definite pairs = "Ising" pairs
+**Claim.** If A, B ∈ SL₂(R) have positive traces and det(AB − BA) > 0, then there is an inner product in
+which A and B are both symmetric, hence positive definite.
+
+**Proof.**
+1. Take the inner product in which C = AB − BA is a multiple of the rotation J. This is possible because C is
+   traceless with det C > 0.
+2. Write A = S_A + aJ and B = S_B + bJ, with S symmetric.
+3. The symmetric part of C is [J, aS_B − bS_A]. It vanishes only if aS_B⁰ = bS_A⁰, where ⁰ denotes the
+   traceless part.
+4. If a or b ≠ 0, step 3 forces S_A ∥ S_B, so C = 0, a contradiction. Hence a = b = 0.
+5. The converse is immediate: for symmetric A and B, [A, B] is antisymmetric and nonzero, so its determinant
+   is positive.
+
+Numerical check: 95/95 random crossing pairs, `spd_check.py`.
+
+**Corollary.** In A's orthonormal eigenbasis, A = diag(λ, 1/λ) and B is symmetric with B₁₂ > 0 (after a sign
+flip of one basis vector). So both matrices are entrywise positive.
+- tr W is the partition function of an Ising ring.
+- The B's are ferromagnetic bonds: det B = 1 > 0 gives pq > r².
+- The A-runs are site fields.
+- Also 4 − μ = det C = (λ − λ⁻¹)²·B₁₂².
+- Geometrically: crossing ⇔ the axes of A and B intersect (at the point fixed by the orthogonal group).
+
+### Step 2 (proved): divisibility by μ − 4
+**Claim.** For every cyclic word W and every Christoffel word C of the same composition,
+tr W − tr C = (4 − μ)·Q_W(x, y, z), with Q_W ∈ Z[x, y, z], where x = tr A, y = tr B, z = tr AB.
+
+**Proof.**
+- Both traces are Fricke polynomials.
+- On the hypersurface μ = 4, i.e. tr[A, B] = 2, the pair (A, B) is reducible over C: there is a common
+  eigenvector. So every word's trace depends only on its letter counts, and the difference vanishes there.
+- μ − 4 = x² + y² + z² − xyz − 4 (the Cayley cubic) is irreducible. So it divides the difference.
+
+Checked symbolically for all 28 non-Christoffel words with (m, n) ∈ {(2,2), (3,2), (4,2), (5,2), (3,3), (4,3),
+(5,3), (4,4)} (`fricke_factor.log`).
+
+**Consequence.** The whole ordering theorem — min for μ < 4, max for μ > 4, tie at μ = 4 — is equivalent to the
+single statement:
+
+> **(Q⁺)** Q_W ≥ 0 (and > 0 unless W ~ C) on the representations of interest.
+
+### Step 3 (evidence, not proof): Q_W has an explicit positive certificate
+**Test.** For all 101 non-Christoffel cyclic words with (m, n) ∈ {(3,3), (4,3), (5,3), (4,4), (5,4), (6,3),
+(5,5), (7,3), (6,4)}, an LP was run (`qw_certificates.py`). It asked whether Q_W is a nonnegative combination
+of 1, tr(u), and tr(u)·tr(v), where u and v are positive words with |u| + |v| ≤ m + n − 2.
+
+**Result: 101/101.**
+- Single traces alone suffice for only 42 of the first 55 words tested.
+- Examples:
+  - Q(aaabb) = tr A;
+  - Q(aabaabb) = tr(A²B);
+  - Q(aaabbb) = tr A·tr B + tr AB;
+  - Q(aabaababab) = 1.
+
+**Why the certificate settles positivity.** Suppose A and B are *simultaneously conjugate to entrywise-positive
+matrices*. Then every positive word has trace > 0, so each certificate gives Q_W > 0.
+- By Step 1, every crossing pair with positive traces is of this kind. So, **modulo a general certificate,
+  the crossing case (minimization) holds for all μ < 4**: Fuchsian, cusped (μ = 0) and cone (0 < μ < 4)
+  alike.
+- The same certificate gives the co-parallel maximization for co-parallel pairs that are positive in this
+  sense. That recovers the Jørgensen–Smith direction, with an algebraic proof.
+
+### What remains for a proof
+1. Find the general rule that produces the certificate, and prove (Q⁺) for all words. Candidate route: induct
+   along the Christoffel tree, using that the Nielsen moves (A, B) → (A^q B, A^{q+1} B) preserve μ and
+   positivity.
+2. Characterize which co-parallel pairs are positive. Likely those with coherently oriented disjoint axes
+   (z above the "+" root).
+
+### Literature check
+No statement of "the most balanced word minimizes the trace among words in two positive-definite matrices" was
+found. Related work:
+- Hillar–Johnson on words in positive-definite letters ([arXiv math/0511411](https://arxiv.org/pdf/math/0511411)).
+- The Ando–Hiai–Okubo trace inequalities ([Carlen–Lieb, arXiv 2203.06136](https://arxiv.org/abs/2203.06136)).
+- At μ = 0 (Cohn matrices), a minimality statement for Christoffel paths exists in the Markoff literature
+  ([arXiv 0809.3410](https://arxiv.org/pdf/0809.3410.pdf), [arXiv 2010.10335](https://ar5iv.labs.arxiv.org/html/2010.10335)).
+- The general cone range and the uniform (4 − μ)·Q_W factorization were not found.
