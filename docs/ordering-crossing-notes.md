@@ -10,6 +10,8 @@ What is covered where:
 - The minimization half for μ < 0 follows from the stable norm of a Fuchsian one-holed torus.
 - **The cone-torus range 0 ≤ μ < 4 has no proof here.** Its evidence so far is numerical: 0 violations in
   Stage 0 #5 T3.
+- **Update (cont. 14): the crossing case μ < 4 is now proved for coprime letter counts** (swap lemma +
+  existence lemma, see the last section). The case gcd(m, n) > 1 with non-periodic words is still open.
 
 ## Two facts established tonight (exploratory, `poc/ordering/`)
 **1. Swap identity (algebraic, exact).**
@@ -839,3 +841,64 @@ statement.
 - The theorem still holds for all 8 (G_q(C) ≤ G_q(W), 7 values of q, both views:
   0 failures, `wm_hard.py`). A gcd > 1 proof needs a block-level argument (e.g. treat U and
   C′ as two letters X, Y and compare tr X^{d−1}Y with tr Y^d) or a direct proof of WM.
+
+## Session 2026-12-10 (cont. 14): existence lemma proved — THEOREM for coprime letter counts
+
+### Existence lemma (proved)
+Let W be a cyclic binary word of length N with m ones, α = m/N, and
+h(t) = #{ones in W_0..W_{t−1}} − tα (periodic, since h(N) = 0).
+
+1. **Window walk as a second difference.** For the bond between positions x−1 and x, the
+   word-form walk of Prop. B is
+     P_x(ℓ) = c(W[x−ℓ, x−1]) − c(W[x, x+ℓ−1]) = 2h(x) − h(x−ℓ) − h(x+ℓ),
+   an integer because the α-terms cancel. (Only the two windows ending at x−1 and starting at
+   x change under the swap, so "WM swap ⟺ P_x(ℓ) ≥ 1 for 1 ≤ ℓ ≤ N−1" is Prop. B in word form.)
+2. **Coprime ⇒ distinct heights.** If gcd(m, N) = 1, then tα mod 1 are distinct for
+   t = 0..N−1, so h is injective on Z_N.
+3. **Swap at the maximum.** Take x = argmax h. Then h(x) > h(x±ℓ) for ℓ ≢ 0, so P_x(ℓ) > 0,
+   hence ≥ 1. Since h rises into x and falls after it, W_{x−1} = 1 and W_x = 0: the bond is a
+   "10".
+4. **Strictness.** W is balanced ⟺ max h − min h < 1. If W is unbalanced, take y = argmin h
+   and ℓ ≡ y − x. Then P_x(ℓ) = (h(x) − h(y)) + (h(x) − h(x−ℓ)) > 1, so P_x(ℓ) ≥ 2, and the
+   length-ℓ window multiset strictly contracts. ∎
+
+Check (`ex_h.c`): every unbalanced coprime necklace for N ≤ 24 (777,256 words) — the
+argmax-h swap is a strict WM move, 0 exceptions. (Recorded for contrast, `ex_lyn.c`: the
+Lyndon-rotation bond works only ~80–100% of the time; it is not the right choice.)
+
+### THEOREM (crossing case, coprime counts) — proved
+Let A, B ∈ SL₂(R) with tr A, tr B > 2 and μ < 4 (crossing). Fix letter counts (m, n) with
+gcd(m, n) = 1. Then for every cyclic word W with m A's and n B's,
+
+  tr W ≥ tr C_{m,n},
+
+where C_{m,n} is the Christoffel word. More strongly, the q^j-weighted K_R laws are
+convex-order minimal at C for every q ∈ (0,1] and r, and W ↦ tr W is monotone along
+window majorization reached by adjacent WM swaps.
+
+**Proof chain (all proved in these notes).**
+1. Normal form for crossing pairs (cont. 5, Step A): simultaneously SPD, A = diag(λ, λ⁻¹).
+2. Exact resummation (cont. 6): tr W ∝ Σ_R τ^{|R|} q^{j(R)} ρ^{K_R}, with q ∈ (0,1), τ > 0,
+   ρ > 1. The prefactor depends only on (m, n).
+3. Cut decomposition (cont. 10, Lemma 2): Σ_{|R|=r} q^{j}φ(K_R) ∝ Σ_c x^c H_c(φ).
+4. Swap lemma (cont. 13): every adjacent WM swap weakly decreases every H_c(φ), φ convex.
+   With φ = ρ^K, steps 2–3 give tr decreases.
+5. Existence lemma (above): every unbalanced word with coprime counts has a *strict* adjacent
+   WM swap.
+6. Termination: strict WM moves strictly decrease Σ_ℓ Σ_windows c², so the chain ends at a
+   balanced cyclic word. With coprime counts that is unique up to rotation: the Christoffel
+   word. Each step weakly decreases tr. ∎
+
+Caveat (honest): the theorem rests on these notes' own proofs. They have mechanical checks
+(listed in each section) but no external review yet. Step 1's normal-form derivation and step 2's
+resummation were verified symbolically and with exact rationals in earlier sessions.
+
+### gcd(m, n) = d > 1 — still open
+- Powers reduce: if W = U^d then tr W = P_d(tr U), with P_d increasing on [2, ∞) (Chebyshev,
+  det 1, all traces > 2), and C_{m,n} = C′^d. So periodic words reduce to shorter ones.
+- Primitive words with gcd > 1 can be **stuck**: 8 words for N ≤ 20 admit no single WM
+  transfer at all (cont. 13). The theorem still holds for them numerically.
+- New evidence (`ex_hg.c`): swapping at **all** maxima of h simultaneously is a strict WM
+  move for every gcd>1 primitive unbalanced word, N ≤ 20 (≈ 42,000 words, 0 exceptions).
+  Needed: a multi-swap version of the swap lemma — the reflection bijection with several
+  centres (the maxima, all at equal height). Not done.
