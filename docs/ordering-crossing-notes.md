@@ -595,3 +595,34 @@ Strengthened conjecture (P*): for every primitive non-Christoffel word, one move
 uniformly in (r, q); for binary words an adjacent swap with pattern ≠ 0101 works. No local
 pattern works alone, so a proof must pick the swap using the word's global (Rauzy /
 continued-fraction) structure.
+
+## Session 2026-12-10 (cont. 9): A/B duality and the window-majorization order (exploratory)
+
+Each word W in {A,B} has two run descriptions: kA (A-runs between B's) and gB (B-runs between
+A's), gap sequences of each other. An adjacent letter swap AB ↔ BA is an adjacent unit transfer
+in **both**. "Safe" = weak q^j-weighted convex-order reduction for every r and every
+q ∈ {.05,.3,.6,.9}. All tests below use necklaces.
+
+| test | result |
+|---|---|
+| adjacent swap: safe in kA ⇔ safe in gB (`gq_dual.py`, N ≤ 13) | **7,898 / 7,898 agree** |
+| non-C words with no safe adjacent swap | 11 / 1,329, all periodic (e.g. 00110011) |
+| simple joint-table duality (r,K,j) ↔ (K,r,j) etc. (`gq_duality.py`) | none (4/408) — the agreement is not a relabelling |
+| adjacent swap safe ⇔ for every length ℓ the multiset of A-counts of length-ℓ cyclic windows of W′ is majorized by that of W (`gq_word.py`, N ≤ 12) | **3,886 / 3,886**; V_W decrease is neither necessary nor sufficient |
+| **(WM)** any pair: W′ window-majorized by W at every ℓ ⇒ W′ ≤ W in G_q order (`gq_wm.py`, N ≤ 11) | **0 failures / 2,066 pairs** |
+| G_q order ⇔ window majorization, all ordered pairs (`gq_wm2.py`, N ≤ 10) | **1,740 / 1,740 agree** |
+
+**Reading.** On this grid the q^j-weighted G_q order is *exactly* the window-majorization
+order on words, which is manifestly A/B symmetric (an A-count c in a length-ℓ window is a
+B-count ℓ−c). The Christoffel word is window-majorized by every word with the same letter
+counts (its length-ℓ window counts take the two values ⌊ℓα⌋, ⌈ℓα⌉ with fixed total ℓ·#A), so
+
+**Conjecture WM.** If W′ is window-majorized by W at every length, then the q^j-weighted K_R
+law of W′ is convex-order below that of W for every r, q ∈ (0,1] — hence tr W′ ≤ tr W for
+every crossing pair.
+
+WM restricted to (C, W) is G_q; general WM is the natural strengthening, and the converse
+also held. This removes the need for move paths, and the periodic obstructions disappear.
+Suggested proof shape: write Σ_R q^{j(R)} φ(K_R) as a positive combination of
+Σ_windows ψ_ℓ(count) with ψ_ℓ convex, plus order-invariant terms. Caveat: the q grid has 4
+values; at q→0 this should reduce to the proved τ→0 window statement.
