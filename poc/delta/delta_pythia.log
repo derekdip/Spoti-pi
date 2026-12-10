@@ -1,0 +1,21 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|▏         | 2/148 [00:00<00:07, 18.45it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1027.86it/s]
+EleutherAI/pythia-160m dense ppl 36.2028 (43s)
+C0 V tau=0: ppl 25.237917 vs dense(window 1) 25.237917 rel 0.00e+00
+C0 D tau=0: ppl 25.237823 vs dense(window 1) 25.237917 rel 3.73e-06
+V tau=0.02: ppl 36.283 (+0.22%) density 0.972 by kind query_key_value 0.97, dense 0.95, dense_h_to_4h 0.98, dense_4h_to_h 0.98
+V tau=0.05: ppl 36.889 (+1.90%) density 0.935 by kind query_key_value 0.91, dense 0.90, dense_h_to_4h 0.95, dense_4h_to_h 0.94
+V tau=0.1: ppl 38.250 (+5.66%) density 0.873 by kind query_key_value 0.83, dense 0.81, dense_h_to_4h 0.90, dense_4h_to_h 0.89
+V tau=0.2: ppl 43.270 (+19.52%) density 0.755 by kind query_key_value 0.69, dense 0.66, dense_h_to_4h 0.80, dense_4h_to_h 0.78
+V tau=0.35: ppl 83.611 (+130.95%) density 0.591 by kind query_key_value 0.53, dense 0.48, dense_h_to_4h 0.66, dense_4h_to_h 0.60
+V tau=0.5: ppl 400.993 (+1007.63%) density 0.440 by kind query_key_value 0.40, dense 0.35, dense_h_to_4h 0.51, dense_4h_to_h 0.42
+V tau=0.75: ppl 8489.695 (+23350.39%) density 0.246 by kind query_key_value 0.24, dense 0.23, dense_h_to_4h 0.31, dense_4h_to_h 0.18
+V tau=1.0: ppl 22907.510 (+63175.55%) density 0.126 by kind query_key_value 0.13, dense 0.20, dense_h_to_4h 0.18, dense_4h_to_h 0.05
+D tau=0.02: ppl 36.273 (+0.19%) density 0.940 by kind query_key_value 0.96, dense 0.82, dense_h_to_4h 0.98, dense_4h_to_h 0.91
+D tau=0.05: ppl 36.893 (+1.91%) density 0.882 by kind query_key_value 0.91, dense 0.75, dense_h_to_4h 0.95, dense_4h_to_h 0.82
+D tau=0.1: ppl 38.307 (+5.81%) density 0.802 by kind query_key_value 0.84, dense 0.66, dense_h_to_4h 0.91, dense_4h_to_h 0.71
+D tau=0.2: ppl 41.474 (+14.56%) density 0.676 by kind query_key_value 0.70, dense 0.53, dense_h_to_4h 0.82, dense_4h_to_h 0.55
+D tau=0.35: ppl 53.726 (+48.40%) density 0.536 by kind query_key_value 0.56, dense 0.40, dense_h_to_4h 0.69, dense_4h_to_h 0.40
+D tau=0.5: ppl 114.726 (+216.90%) density 0.424 by kind query_key_value 0.44, dense 0.32, dense_h_to_4h 0.57, dense_4h_to_h 0.29
+D tau=0.75: ppl 2513.117 (+6841.78%) density 0.259 by kind query_key_value 0.28, dense 0.17, dense_h_to_4h 0.36, dense_4h_to_h 0.16
+D tau=1.0: ppl 12200.308 (+33599.91%) density 0.124 by kind query_key_value 0.14, dense 0.09, dense_h_to_4h 0.17, dense_4h_to_h 0.07
