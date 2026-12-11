@@ -1467,6 +1467,18 @@ Proposition~\ref{prop:highd}(1), since $(2,1,0,\dots,0)\in\operatorname{conv}(D_
 and fails for general positive definite pairs. Its convex strengthening (discrete convexity of
 $p\mapsto\tr(X_cX_pX_{s-p})$) is false.
 
+The two endpoint cases hold for \emph{all} positive definite pairs when $s$ is even. Write
+$F(a,b,c)=\tr(X_aX_bX_c)$ (real exponents allowed), $h=s/2$, $q=s-p$, $e=(q-p)/2$ and
+$C=B^eA-AB^e$. Expanding $-CB^pC$ and using cyclicity and the $S_3$-symmetry of $F$ gives
+\[
+F(c,p,q)-F(c,h,h)=\tr\bigl(KK^{\mathsf T}AB^{c-p}\bigr),\qquad K=B^pCB^{p/2}.
+\]
+If $c=p$, the right side is $\tr(KK^{\mathsf T}A)\ge0$. If $q=c$, cut the cyclic word
+$AB^cAB^hAB^h$ by reflection positivity at the first $A$ and at the point of the opposite $B^h$
+splitting it as $B^{p/2}B^{h-p/2}$; this gives $F(c,h,h)^2\le F(c,p,c)\,F(h,c,h)$, so
+$F(c,h,h)\le F(c,p,c)$. The interior cases $p<c<q$ remain open; they are where the general
+positive definite counterexamples live, e.g.\ $(c,p,s)=(1,0,4)$.
+
 \paragraph{Computational checks.} Independently of the proofs, the main lemmas were checked by
 computer:
 \begin{itemize}[leftmargin=*]

@@ -1619,3 +1619,29 @@ Request: find an all-N pattern of Jensen + reflection-positivity (RP) steps. Sta
   2. Otherwise fix the middle coordinate c ≥ 1. Then min ≤ c ≤ max, and the weak inequality lets us replace (min, max) by its balanced split.
   3. The sum of squares strictly decreases while max − min ≥ 2. The process stops at the balanced vector, which is the Christoffel word.
 - **Open.** A proof of the weak inequality. It is false for general PD, so any proof must use B ≥ 0 in A's eigenbasis.
+
+### Attempt at the weak transfer inequality (scripts in `poc/ordering/dim3/threeA/`)
+
+- **Identity (proved; checked numerically to ~1e-14 in `ident.py`).** Let h = s/2, q = s−p, e = (q−p)/2, C = B^eA − AB^e (antisymmetric), and K = B^p C B^{p/2}. Then
+  F(c,p,q) − F(c,h,h) = tr(K Kᵀ A B^{c−p}).
+  - Proof: expand −CB^pC into four terms. Two of them are ±F(p,h,c+e) and cancel by S₃-symmetry. The other two are F(c,p,q) and −F(c,h,h).
+- **Endpoint c = p (all PD pairs):** the right side is tr(KKᵀA) ≥ 0.
+- **Endpoint q = c (all PD pairs):** reflection positivity on the word A B^c A B^h A B^h. Cut at the first A and at the point of the opposite B^h splitting it as B^{p/2}B^{h−p/2}. This gives F(c,h,h)² ≤ F(c,p,c)·F(h,c,h).
+- **Endpoint checks** (`ident.py`): 20,000 hard general-PD pairs × 26 endpoint cases, 0 violations.
+- **Caveat:** both endpoints compare with the real midpoint h = s/2. This matches the needed ⌊s/2⌋, ⌈s/2⌉ only when s is even.
+- **Special case F(c,0,2c) ≥ F(c,c,c), class a:**
+  - In A's basis the difference is ½ Σ E_ijE_ilE_jl α_jα_l(α_j+α_l−2α_i) with E = B^c ≥ 0.
+  - Symmetrizing the fully symmetric weight gives Σ_sym x²y − 6xyz ≥ 0 by AM–GM.
+  - This is only Prop highd(1)'s instance tr(A²BAB²) ≥ tr((AB)³) with B → B^c, so it is nothing new.
+- **Interior cases p < c < q: open.** In E = B^u's eigenbasis (p = 0), the difference is ½ Σ_j w_j ε_j^ρ.
+  - Class a: G(ρ) ≥ 0 for every tested ρ ∈ [0,6] (`tail.py`). It fails for ρ < 0.
+  - General PD: fails at ρ = 0.25, 0.5 and at large ρ.
+- **Failed routes:**
+
+  | route | script | outcome |
+  |---|---|---|
+  | tail sums of w from the top eigenvalue ≥ 0 | `tail.py` | false in 32/20000 class-a pairs |
+  | Descartes' rule (≤ 1 sign change in w) | `signs.py` | about 8% of class-a pairs have ≥ 2 sign changes |
+  | triangle products M_jkM_klM_lj ≥ 0 in B's basis | `tri.py` | false in 13–35% of class-a pairs |
+  | SLSQP adversarial search, d = 3–5 | `adv.py` | no counterexample in class a |
+  | indefinite entrywise-positive B | `hyp.py` | fails massively, so PD is essential |
