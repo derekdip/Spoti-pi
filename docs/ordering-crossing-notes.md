@@ -1681,3 +1681,35 @@ Request: find an all-N pattern of Jensen + reflection-positivity (RP) steps. Sta
 
   On the trace-SOS route: the known proofs are coordinate arguments (AM–GM on the diagonal entries α), which a free trace-polynomial certificate cannot express.
 - **Smallest open case:** F(1,0,4) ≥ F(1,2,2), i.e. tr(A²B⁴AB) ≥ tr(ABAB²AB²) for A positive diagonal and B DNN. This is exactly where general PD pairs fail.
+
+### Three-A: p = 0 proved for even s; reduction to a unit-step lemma
+
+- **Proved (class a), p = 0 and s even:**
+  1. A-run Jensen (Prop highd(1)): positions (1,1,1) at 0, c, 2c are the midpoint of (2,1) at 0, c and its reflection about c. So F(c,c,q−c) ≤ F(c,0,q). This uses only B ≥ 0 entrywise.
+  2. The c = p endpoint (if c ≤ q−c) or the q = c endpoint (otherwise) then gives F(c,c,q−c) ≥ F(c,q/2,q/2).
+  - This covers the smallest previously open case: tr(A²B⁴AB) ≥ tr(ABABAB³) ≥ tr(ABAB²AB²).
+  - Numerical check (`p0even.py`): 0 failures, including step 1 for indefinite entrywise-nonnegative B.
+- **General PD counterexamples to (1,0,4) break at the Jensen link** (`cex104.py`). F(1,0,4) < F(1,1,3), with F(1,0,4) even negative, while F(1,1,3) ≥ F(1,2,2) holds as proved.
+- **Unit-step map** (`stepmap.py`; 575k class-a pairs, d = 3,4, c ≤ 6, s ≤ 12; all float candidates confirmed in 60 digits). Steps are F(c,p,q) ≥ F(c,p+1,q−1):
+
+  | offset (p+1) − c | float candidates |
+  |---|---|
+  | ≤ +2 | 0 (≈1.4e8 tests) |
+  | +3 | 86 |
+  | +4 | 295 |
+  | +5 | 164 |
+
+  Examples at offsets ≥ +3: F(1,3,5) < F(1,4,4), F(1,4,6) < F(1,5,5).
+- **Unit-step lemma (conjecture, class a).** For c ≥ 1, 0 ≤ p ≤ c ≤ q, q ≥ p+2: F(c,p,q) ≥ F(c,p+1,q−1). This is a transfer from the largest part to the smallest.
+  - Each step lowers Σl², and it always applies to the sorted (x ≤ y ≤ z) with z − x ≥ 2, fixing y. (If y = 0, use the A³Bⁿ Jensen move.)
+  - So the lemma implies the three-A conjecture.
+  - It fails for general PD at (1,0,4); the SLSQP search `mono_adv.py` missed this, a reminder that local adversarial search is weak here.
+- **LP certificates** (`lp3.py`, `lp3x.py`) in log-trace variables over sorted triples. Rows: A-run Jensen (2-point), RP cuts with three-A integer outcomes, endpoint rows.
+
+  | rows | outcome |
+  |---|---|
+  | J + RP (+E) | misses from n = 6 on (endpoint rows add nothing); matches the earlier jrp_lp MODE A0 misses at N = 9 |
+  | + all unit steps with p+1 ≤ c ≤ q | certifies every n ≤ 11 |
+  | + any single unit step | suffices only at n = 7 |
+- **Failed route** (`wpos.py`): W = KKᵀ entrywise ≥ 0 would give every c ≥ p at once. W has a negative entry in 0.1–3% of class-a pairs, so this fails.
+- **Smallest instance not covered by proved rows:** n = 6, e.g. F(2,1,3) ≥ F(2,2,2), i.e. tr(AB²ABAB³) ≥ tr((AB²)³). This is a p = c−1 unit step.

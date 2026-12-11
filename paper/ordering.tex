@@ -1476,8 +1476,24 @@ F(c,p,q)-F(c,h,h)=\tr\bigl(KK^{\mathsf T}AB^{c-p}\bigr),\qquad K=B^pCB^{p/2}.
 If $c=p$, the right side is $\tr(KK^{\mathsf T}A)\ge0$. If $q=c$, cut the cyclic word
 $AB^cAB^hAB^h$ by reflection positivity at the first $A$ and at the point of the opposite $B^h$
 splitting it as $B^{p/2}B^{h-p/2}$; this gives $F(c,h,h)^2\le F(c,p,c)\,F(h,c,h)$, so
-$F(c,h,h)\le F(c,p,c)$. The interior cases $p<c<q$ remain open; they are where the general
-positive definite counterexamples live, e.g.\ $(c,p,s)=(1,0,4)$.
+$F(c,h,h)\le F(c,p,c)$.
+
+In the class of the conjecture, the interior case $p=0$ with $s$ even also holds. Since
+$(1,1,1)$ at the $A$-positions $0,c,2c$ is the midpoint of $(2,1)$ at positions $0,c$ and of its reflection about $c$,
+Proposition~\ref{prop:highd}(1) gives $F(c,c,q-c)\le F(c,0,q)$. One of the two endpoint cases (with fixed part $c$
+and pair $\{c,q-c\}$) then gives $F(c,c,q-c)\ge F(c,q/2,q/2)$. For example,
+$\tr(A^2B^4AB)\ge\tr(ABABAB^3)\ge\tr(ABAB^2AB^2)$. The first step uses only $B\ge0$ entrywise and fails for general positive definite pairs; the second uses positive definiteness.
+
+The open part has a cleaner form. Moving one unit from the largest part to the smallest part should not increase the trace: for $c\ge1$ and
+$0\le p\le c\le q$, $q\ge p+2$,
+\[
+F(c,p,q)\ \ge\ F(c,p+1,q-1).
+\]
+Repeating this step reaches the balanced composition, and $A^3B^n$ is handled as before. So this unit-step inequality implies
+Conjecture~\ref{conj:highd} for three letters $A$. It holds in about $10^8$ comparisons in this class
+($d=3,4$, all parts up to $12$). It fails for general positive definite pairs, already at
+$(c,p,q)=(1,0,4)$. Transfers that do not go to the smallest part can fail even in this class, e.g.\
+$F(1,3,5)<F(1,4,4)$ (confirmed in $60$-digit arithmetic).
 
 \paragraph{Computational checks.} Independently of the proofs, the main lemmas were checked by
 computer:
