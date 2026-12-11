@@ -1694,7 +1694,7 @@ Request: find an all-N pattern of Jensen + reflection-positivity (RP) steps. Sta
 
   | offset (p+1) − c | float candidates |
   |---|---|
-  | ≤ +2 | 0 (≈1.4e8 tests) |
+  | ≤ +2 | 0 (≈1.2e8 tests) |
   | +3 | 86 |
   | +4 | 295 |
   | +5 | 164 |
