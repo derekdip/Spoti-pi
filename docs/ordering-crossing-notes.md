@@ -2021,3 +2021,16 @@ See docs/unified-swap-proof.md. The proof uses the ballot form, the context func
 - basis_sign_classification.py.
 
 The arc-count lemma for j ≥ 2 remains open but is no longer needed.
+
+## Co-parallel mirror of the ergodic and staircase sections (proved)
+
+See `docs/unified-ergodic-jsr.md`. For μ > 4 co-parallel pairs, Sturmian measures maximize the
+Lyapunov exponent at each frequency (Theorem E, which also follows from Gao). The joint spectral
+radius of {A, tB} is a complete devil's staircase with plateau log-length
+q·log((z²−4)/(z²−μ)), the crossing formula in absolute value. Its failure set has Hausdorff
+dimension 0. Two steps have short new proofs: strict concavity, via Lemma 2 (products stay
+co-parallel) and Fricke, and the gcd > 1 reduction, via W^k A with n | k. Measure uniqueness and
+gcd > 1 word uniqueness are cited (Gao / Jørgensen–Smith). Check:
+`poc/ordering/unified/coparallel_staircase_check.py`.
+Recorded false alarm: a 50-digit strict-concavity check "failed" at μ = 125; it was rounding
+(relative gap 10⁻⁶²).
