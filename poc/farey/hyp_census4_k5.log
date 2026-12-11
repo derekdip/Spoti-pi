@@ -1,0 +1,8 @@
+/tmp/claude-0/-home-user-Spoti-pi/92024eda-3a0d-507b-aad3-895f717eb32f/scratchpad/wt/poc/farey/hyp_census4.py:40: RuntimeWarning: The iteration is not making good progress, as measured by the 
+ improvement from the last ten iterations.
+  sol = fsolve(lambda q: (lambda w: [w.real, w.imag])(ZB(rho, *sink(surf_raw(q[0], q[1])), th=math.pi / 3, smax=40)[0]), list(p), xtol=1e-13)
+k = 5 gamma = 32.935: 4 distinct blind surfaces (bisection)
+     traces (2.4447743, 3.5010398, 3.9950235)
+     traces (2.5757675, 3.1915775, 3.8374612)
+     traces (2.7392472, 2.9350410, 3.8157784)
+     traces (2.7581773, 2.9826980, 3.4683694)

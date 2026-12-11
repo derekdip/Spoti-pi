@@ -1,0 +1,7 @@
+k =   4 gamma =   30.42:   0 zeros with l <= 0.80 (signed +0); smallest systole nan; m=1 threshold 1.013, m=2 1.645; harmonics 7; zeros/gamma^2 = 0.0000
+k =  10 gamma =   49.77:   2 zeros with l <= 0.80 (signed +0); smallest systole 0.707; m=1 threshold 0.714, m=2 1.166; harmonics 7; zeros/gamma^2 = 0.0008
+k =  20 gamma =   77.14:   2 zeros with l <= 0.80 (signed +0); smallest systole 0.552; m=1 threshold 0.519, m=2 0.857; harmonics 8; zeros/gamma^2 = 0.0003
+k =  30 gamma =  101.32:   4 zeros with l <= 0.80 (signed +0); smallest systole 0.707; m=1 threshold 0.423, m=2 0.705; harmonics 9; zeros/gamma^2 = 0.0004
+k =  45 gamma =  133.50:   6 zeros with l <= 0.80 (signed +0); smallest systole 0.599; m=1 threshold 0.343, m=2 0.577; harmonics 11; zeros/gamma^2 = 0.0003
+k =  60 gamma =  163.03:   7 zeros with l <= 0.80 (signed -3); smallest systole 0.522; m=1 threshold 0.294, m=2 0.498; harmonics 12; zeros/gamma^2 = 0.0003
+k =  80 gamma =  201.26:  37 zeros with l <= 0.80 (signed -1); smallest systole 0.567; m=1 threshold 0.250, m=2 0.425; harmonics 13; zeros/gamma^2 = 0.0009

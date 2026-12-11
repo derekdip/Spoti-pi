@@ -1805,3 +1805,15 @@ Here a *nonnegative pair* (P,N) means both P and N are positive semidefinite and
     - Nonnegativity plus the necessary trace condition 3tr(Y²) ≥ (tr Y)²: violated (`yadv4.py`).
     - A sign argument: xyz < 0 in about half of the Schur forms for every eigenvalue order (`schur.py`).
   - So a proof must use real-rootedness quantitatively, to bound the cubic Schur term.
+  - *Real-rootedness certificates (exploratory, failed).*
+    - Sanity check (`discchk.py`, 4·10⁵ samples): every nonnegative Y with real spectrum and D < 0 has a negative eigenvalue. Conjecture Y survives.
+    - Discriminant multiplier alone (`discmu.py`): no μ ≥ 0 with D·h − μ·disc ≥ 0 on nonnegative Y, for h ∈ {tr Y³, (ΣY)³, tr Y·(ΣY)², tr Y²·ΣY}. This is expected, because negative real eigenvalues are allowed there.
+    - Adding the nonnegative-spectrum multipliers (`discmu2.py`, `discmu3.py`): test D·h = μ·disc + e₂·(nonneg. comb. of degree-4 monomials) + e₃·(nonneg. comb. of degree-3 monomials) + R, where R ≥ 0 on the orthant. A sampled LP (necessary condition) is infeasible.
+      - h = tr Y³ comes closest: margin −0.0015 at ‖Y‖ = 1, with no coefficient at its bound (cap 10⁷).
+      - h = (ΣY)³: margin −0.20.
+      - h = tr Y·(ΣY)²: margin −0.037.
+    - So a degree-6 certificate of this shape does not exist.
+  - *Structural facts for a hand proof.*
+    - D = 4(|k|²·tr S − kᵀSk), where k = (Y₃₂−Y₂₃, Y₁₃−Y₃₁, Y₂₁−Y₁₂) is the axis of K.
+    - S alone is far from 2-positive under the hypotheses (`smid.py`): λ_min + λ_mid(S) < 0 in 17% of nonnegative real-spectrum samples, down to −757·tr Y. The proof must couple k to S.
+    - No sign-pattern shortcut (`ksign.py`): when the k_i do not share a sign (no dominant 3-cycle orientation), D < 0 still occurs for nonnegative Y without the spectral hypothesis (1.8%). With it, D < 0 never occurs in either case.
