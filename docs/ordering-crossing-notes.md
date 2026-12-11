@@ -1789,3 +1789,19 @@ Here a *nonnegative pair* (P,N) means both P and N are positive semidefinite and
     | D·(tr P + tr N) (degree 7) | W+S+T+LP | out of memory (blocks ≈ 118 after pruning) |
 
   - *Status.* No certificate at degree ≤ 7 in these families. The relative residual falls from 3.5% to 1.4% between degrees 6 and 7. Going further needs isotypic block-diagonalization or more memory.
+- **Single-matrix form of the core inequality.**
+  - *Reduction.* Put Y = PN, so Yᵀ = NP. Then tr(PNP²N²) = tr(YᵀYᵀY) and tr((PN)³) = tr(Y³), hence D = tr(Yᵀ²Y) − tr(Y³). With S = sym(Y) and K = antisym(Y), D = 4·tr(S·KKᵀ).
+    - The diagonal gauge acts on Y by diagonal similarity.
+    - The balance condition reads diag(Yᵀ²Y) = diag(YYᵀ²).
+    - Only the true balanced gauge makes the d = 3 eigenvalue lemma hold (`balstruct.py`): the equal-diagonal gauge gives 73%, balancing PN itself gives 10%.
+  - *Exact formulas.*
+    - d = 2: D = tr(Y)·(Y₁₂ − Y₂₁)².
+    - d = 3 with real spectrum (`schurid.py`, verified to 1e−14): let T = QᵀYQ be the real Schur form, with eigenvalues a, b, c and off-diagonal entries x, y, z. Then **D = (a+b)x² + (a+c)y² + (b+c)z² + xyz**. So D ≥ 0 whenever |xyz| ≤ 27(a+b)(b+c)(c+a), by AM–GM. Only the cubic non-normality term can be negative, which is the Hillar–Johnson mechanism.
+  - *Conjecture Y (stronger than the core).* If Y is 3×3, entrywise ≥ 0, with real nonnegative spectrum, then tr(Yᵀ²Y) ≥ tr(Y³). Products of two nonnegative PSD matrices are a special case.
+    - Random tests (`ytest.py`, d = 3, 4): no violation.
+    - Scale-free adversarial search on 1 − k̂ᵀSk̂/tr S (`yadv3.py`): reaches 0 only in degenerate near-rank-one limits.
+  - *What does not suffice.*
+    - Nonnegativity alone: the 3-cycle permutation violates the inequality.
+    - Nonnegativity plus the necessary trace condition 3tr(Y²) ≥ (tr Y)²: violated (`yadv4.py`).
+    - A sign argument: xyz < 0 in about half of the Schur forms for every eigenvalue order (`schur.py`).
+  - So a proof must use real-rootedness quantitatively, to bound the cubic Schur term.
