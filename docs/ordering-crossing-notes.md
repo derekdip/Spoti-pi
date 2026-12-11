@@ -1956,3 +1956,59 @@ The second comes with monotonicity along every balancing swap, which is stronger
   - Q(A^a B A^b B) = x^b [a−b−1]_x (via Cayley–Hamilton: Φ(B, A^r) = [r]_x · S·T);
   - Q = tr(AB), tr A · tr B, (1+y), ... for n = 3.
 - Still missing: a recursion for Φ(BU, AV) under the D-domination condition, i.e. a matrix analogue of the paper's partial-reflection injection.
+
+### Unified swap identity, continued: reductions (exploratory)
+
+**1. Letter-subset expansion (proved).** Write each letter as a scalar plus a rank-one matrix:
+
+    A = xI + e2·(1, 1−x),   B = yI + e1·(1−y, S).
+
+Then tr W is a sum over subsets L of letters ("chosen" letters). The weight of a subset is a product of factors:
+- each unchosen A gives x, each unchosen B gives y;
+- each pair of consecutive chosen letters (cyclically) gives AA → 1−x, BB → 1−y, AB → 1, BA → S.
+
+All weights are positive when S > 0 and 0 < x, y < 1, so this holds for both crossing and co-parallel pairs.
+
+For the swap ...AB... → ...BA..., only subsets that choose both swapped letters can change. Comparing the cases of (previous chosen letter, next chosen letter) gives an exact identity:
+
+    tr W' − tr W = T · [ G_BA(M) − S·G_AB(M) ],
+
+Here M is the rest of the cycle read from just after the swapped pair around to just before it. G_st(M) is the sum of weights of the chosen-letter chains in M whose first chosen letter has type s and whose last has type t.
+- Reversing the word gives S·G_AB(M) = G_BA(M^rev).
+- So the conjecture reduces to a statement that does not depend on the regime: G_BA(M) ≥ G_BA(M^rev) when M satisfies the balancing (ballot) condition, with the difference equal to S·Q for some Q ∈ N[S,x,y].
+
+**2. Pair and ballot form.** Read the swapped word outward from the cut as letter pairs (u_t, v_t). Classify each pair as:
+- E: equal letters;
+- g: (B, A);
+- b: (A, B).
+
+The balancing condition D_s ≥ 1 is a ballot condition: in every prefix, #g ≥ #b. Then M = u_1⋯u_s v_s⋯v_1 and Q(M) = (tr(MBA) − tr(MAB))/(S·T).
+
+Facts:
+- Q(C M C^rev) = det(C) Q(M) when C is a common outer prefix.
+- Q(B A^n) = [n]_x.
+- Q(BBAA) = (1+x)(1+y).
+- Q(BABA) = tr AB.
+
+**Frame lemma (numerical).** For every balanced pair sequence δ with s ≤ 4 and every test word Z (19 words):
+
+    Q(U_δ Z V_δ^rev) − det(U_δ)·Q(Z) ∈ N[S,x,y]
+
+(627/627 cases, `frame_lemma.py`). The analogous claim "Q(BZA) ≥ 0 for every Z" is false: Z = AABB gives a negative coefficient. So an inner block that unbalances the sequence has to be excluded.
+
+**3. Co-parallel route via arc counts.** Model 1 uses A = [[1,0],[T,x]] and B = [[1,1],[0,y]], so all weights are positive when T > 0. In it,
+
+    tr W = Σ_j T^j F_j(x, y),
+
+where F_j sums x^α y^β over systems of j disjoint arcs. Each arc runs forward from a B to an A; α and β count the A's and B's strictly inside the arcs.
+
+Numerical checks:
+- Each δF_j is ≥ 0 on (0,1)² for every balancing swap (2359 cases, `termwise_swap.py`).
+- Stronger counting lemma: for every j, i, l, the number N_j^≤(i,l) of j-arc systems with α ≤ i and β ≤ l never decreases under a balancing swap. This is 162000/162000 checks with n ≤ 6, m ≤ 8 (`arc_counts_monotone.py`).
+
+The counting lemma implies δF_j ≥ 0, because F_j = (1−x)(1−y) Σ N_j^≤(i,l) x^i y^l. It would therefore prove the co-parallel swap lemma, and hence Jørgensen–Smith with monotonicity along every balancing swap.
+
+Status of the counting lemma:
+- j = 1: proved. N_1^≤(i,l) = Σ_b min(i+1, g_b), where g_b is the number of A's in the l+1 gaps after b. This is concave in g_b, so window majorization finishes it.
+- j ≥ 2: open. The tried sufficient condition (2D Abel summation with upper-cumulative counts) fails, because marginal counts can increase. The lower-cumulative version above is the one that holds.
+- Generating function: an arc covering the B-interval [t, t+β] contributes y^β (x^{G(t,β)} − x^{G(t,β+1)})/(1−x), where G is a window sum of the gap sequence. So F_j is a signed sum of x^{K_S} over unions of gap blocks, the same objects as in the paper's cut lemma.
