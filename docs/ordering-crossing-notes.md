@@ -1865,3 +1865,28 @@ Here a *nonnegative pair* (P,N) means both P and N are positive semidefinite and
 
       - With no multiplier, no SOS exists.
       - With Σa the result is inconclusive: the small residual vanishes under the necessary kernel constraints. Either no certificate of this shape exists, or the numerical rank cut (1e−9) over-reduces.
+  - *Lemma H as a biquadratic stencil (exact reformulation).*
+    - *Boundary parametrization (proved).* For any ω, ψ > 0, put g = (Zψ)/ω and h = (Zᵀω)/ψ componentwise. Then [[D_g, −Z],[−Zᵀ, D_h]] is a singular symmetric M-matrix with (ω, ψ) in its kernel, hence PSD. Conversely every boundary point arises this way.
+    - So Lemma H ⇔ Φ(ω, ψ) = Σ_ij Z_ij(ZZᵀZ)_ij (Zψ)_i(Zᵀω)_j/(ω_iψ_j) ≥ tr((ZZᵀ)³) for all ω, ψ > 0.
+      - At the top singular pair, Φ = σ₁²(σ₁⁴+σ₂⁴) ≥ σ₁⁶ + σ₂⁶.
+    - With X = ω₂/ω₁ and Y = ψ₂/ψ₁, the polynomial P = XY(Φ − T₃) is a biquadratic in (X, Y) (`biq.py`). Its eight outer coefficients are nonnegative polynomials in Z = [[p,q],[r,s]]; only the centre coefficient is negative.
+    - Lemma H ⇔ P ≥ 0 on the open quadrant ⇔ 4AC ≥ B² wherever B(Y) < 0, writing P = A(Y)X² + B(Y)X + C(Y).
+      - 4AC − B² is an irreducible quartic in Y with 253 terms (`disc.py`).
+      - Neither sufficient condition holds: pairwise AM–GM on opposite stencil entries fails in 78% of samples, and 4AC ≥ B² for all Y fails in 97% (`biq2.py`).
+    - *Equality set (exact, `zchk.py`).* Z = βαᵀ, X = β₂/β₁, Y = α₂/α₁.
+  - *SOS for P(x², y²)* (`sosB.py`, `sosBfr*.py`):
+
+    | multiplier | L1 residual / scale |
+    |---|---|
+    | 1 | 4.5 / 96 |
+    | (1+X)(1+Y) | 0.31 / 384 |
+    | (1+X)²(1+Y)² | 0.039 / 1536 |
+    | (1+X)³(1+Y)³ | 0.015 / 6144 |
+    | (p+q+r+s) | 9.7 / 384 |
+    | (1+X)(1+Y)(p+q+r+s) | 0.049 / 1112 |
+
+    - The falling residuals are misleading. Exact facial reduction on the equality set gives residual 32 / 1536 at (1+X)²(1+Y)². This uses the fact that every SOS term must vanish there, and since the set is monomially parametrized the kernel is exact, with no numerical rank cut. So **no SOS certificate exists with these multipliers**; the near-certificates violate the forced vanishing.
+  - *X-split in the SVD basis (proved identity, `xsplit.py`).* LHS − T₃ = (σ₁³−|σ₂|³)²Ĥ₁₂²/det Ĥ + tr((X−Ĥ⁻¹)(C₊∘Ĥ)) + 2δX₁₂Ĥ₁₂, with C₊ rank-one PSD and δ = ½σ₁²σ₂²(|σ₁|−|σ₂|)².
+    - The first two terms are ≥ 0.
+    - At the minimizing g the last term is negative in 98% of samples, but the first term alone covers it except in 0.2%.
+  - *Rank-one dual* (`dualLP.py`). Using constraint instances (sᵀZt)² ≤ (Σg s²)(Σh t²), i.e. W ≥ Σ μ_k s_k²t_k²ᵀ, the bound reaches T₃ in no sample; the duality gap is up to 23%.
