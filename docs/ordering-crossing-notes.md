@@ -2012,3 +2012,12 @@ Status of the counting lemma:
 - j = 1: proved. N_1^≤(i,l) = Σ_b min(i+1, g_b), where g_b is the number of A's in the l+1 gaps after b. This is concave in g_b, so window majorization finishes it.
 - j ≥ 2: open. The tried sufficient condition (2D Abel summation with upper-cumulative counts) fails, because marginal counts can increase. The lower-cumulative version above is the one that holds.
 - Generating function: an arc covering the B-interval [t, t+β] contributes y^β (x^{G(t,β)} − x^{G(t,β+1)})/(1−x), where G is a window sum of the gap sequence. So F_j is a signed sum of x^{K_S} over unions of gap blocks, the same objects as in the paper's cut lemma.
+
+### Unified swap identity: PROVED
+
+See docs/unified-swap-proof.md. The proof uses the ballot form, the context functionals Q_r(Z) = Q(BʳZAʳ), and three explicit positive closed forms (E_A, E_B, gb). Verification scripts:
+- poc/ordering/unified/proof_closed_forms.py (symbolic, general r);
+- proof_assembly_check.py (assembly against direct computation, 60 random ballot words, odd and even lengths);
+- basis_sign_classification.py.
+
+The arc-count lemma for j ≥ 2 remains open but is no longer needed.
