@@ -1645,3 +1645,39 @@ Request: find an all-N pattern of Jensen + reflection-positivity (RP) steps. Sta
   | triangle products M_jkM_klM_lj ≥ 0 in B's basis | `tri.py` | false in 13–35% of class-a pairs |
   | SLSQP adversarial search, d = 3–5 | `adv.py` | no counterexample in class a |
   | indefinite entrywise-positive B | `hyp.py` | fails massively, so PD is essential |
+
+### Interior cases: a sharper conjecture (exploratory, numerical)
+
+- **Setup.** By the identity, F(c,p,q) − F(c,h,h) = tr(Z R), with
+  - Z = sym(KKᵀA), K = B^p C B^{p/2}, C = [B^e, A], e = (q−p)/2;
+  - R = B^{c−p}.
+  In class a, R is *doubly nonnegative* (DNN: PSD and entrywise ≥ 0) for integer c ≥ p, and it commutes with B.
+- **Commutant-DNN conjecture (class a).** tr(Z R) ≥ 0 for **every** R = f(B) that is PSD and entrywise ≥ 0.
+  - For s even, this implies the weak transfer inequality for every integer c ≥ p. That includes c > q, which the reduction doesn't need.
+  - Test method: an exact LP over the eigenvalues r ≥ 0 of R, with constraints V diag(r) Vᵀ ≥ 0 (`comm.py`, `comm3.py`).
+  - Results: 0 failures in 9,000 (p = 0) plus 27,000 ill-conditioned tests across (p,q) ∈ {(0,1),(0,2),(0,3),(0,4),(0,6),(1,2),(1,3),(1,5),(2,5)}, d = 3–7.
+  - The normalized minimum stays strictly positive (≥ 2e-5).
+  - Equivalent dual form: there is an entrywise-nonnegative symmetric Λ with diag_B(Z − Λ) ≥ 0. Here diag_B is the diagonal in B's eigenbasis, i.e. the pinching onto the commutant of B.
+- **The exponent structure matters** (`comm2.py`). Keep B's eigenvectors but replace B^{q/2} by g(B):
+
+  | g | failures |
+  |---|---|
+  | λ^0.1 | 2/1500 |
+  | λ^0.3, λ^7, λ^15 | 0 |
+  | random increasing | 4/1500 |
+  | random | 21/1500 |
+  | λ^(−1) | 39/1500 |
+
+  So the statement is not purely about eigenvectors. A proof must use the link between the eigenvalues of E and of B, which makes it harder.
+- **Routes that fail:**
+
+  | route | script | outcome |
+  |---|---|---|
+  | Z ∈ PSD + entrywise-NONNEG (holds for all DNN R, commuting or not) | `dnn.py` | fails ~40% for p = 0; ~1/150 for p ≥ 1 |
+  | free trace-SOS certificate in letters S = A^{1/2}, B (nonneg words + Gram forms tr(KᵀYK), Y ∈ {I, B, SBS, B³, SB³S, B⁵, …}) | `sos.py` | infeasible, even for the known case tr(A²B²AB) ≥ tr((AB)³) |
+  | explicit dual splits Λ = 0 / offdiag(AE²A² + A²E²A) / positive offdiag of Z | `dual_inspect.py` | 15% / 20% / 4.5% fail |
+  | per-apex PSD + NN split of the weights (α_j+α_k−2α_i)/2 | — | impossible: the diagonal α_j − α_i is negative |
+  | walk symmetrization alone (5-cycle for (1,0,4)) | — | gives a polynomial that can be negative, so PD must enter |
+
+  On the trace-SOS route: the known proofs are coordinate arguments (AM–GM on the diagonal entries α), which a free trace-polynomial certificate cannot express.
+- **Smallest open case:** F(1,0,4) ≥ F(1,2,2), i.e. tr(A²B⁴AB) ≥ tr(ABAB²AB²) for A positive diagonal and B DNN. This is exactly where general PD pairs fail.
