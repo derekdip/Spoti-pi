@@ -1906,3 +1906,53 @@ Here a *nonnegative pair* (P,N) means both P and N are positive semidefinite and
       1. Interior: the SV-point bound, made rigorous with interval arithmetic away from the boundary.
       2. Boundary strata (one zero entry): exact three-parameter posynomial inequalities, e.g. a GP-dual certificate using the triple circuit.
       3. Corners where the boundary meets the rank-one set: local expansion in two small parameters.
+
+## Unified swap identity: sign(tr W' − tr W) = sign(μ − 4) (exploratory, unproved)
+
+**Normal form.** Let A, B be hyperbolic with no common fixed point. Use the basis (attracting eigenvector of B, attracting eigenvector of A) and rescale each matrix:
+
+    A = [[x, 0], [1, 1]],   B = [[1, S], [0, y]],   0 < x, y < 1.
+
+- The sign of S is invariant under diagonal conjugation.
+- Put c = (1−x)(1−y) and T = S − c. Then det(AB − BA) = −S·T, so μ − 4 has the sign of S·T.
+- The three configurations are:
+
+| Configuration | S | T |
+|---|---|---|
+| crossing (μ < 4) | > 0 | < 0 |
+| co-parallel (μ > 4) | > 0 | > 0 |
+| anti-parallel | < 0 | < 0 |
+
+- Boundary cases: x = 1 or y = 1 gives the parabolic pairs (Gao's balanced class); T = 0 means μ = 4.
+
+**Positive expansion.** For S > 0, tr W is a polynomial in S, x, y with nonnegative coefficients (path expansion along arcs; each arc from a B to an A carries a factor S).
+
+**Conjecture (swap identity).** Let k' = k − e_i + e_{i+1} be the paper's balancing move, with D_s ≥ 1 for all s. Then
+
+    tr W(k') − tr W(k) = S · T · Q,   Q ∈ N[S, x, y],
+
+and Q = 0 exactly when W' is a rotation or reversal of W.
+
+Consequence: for every pair with S > 0, each balancing swap changes the trace with the sign of μ − 4. Two results follow from one identity:
+- crossing pairs: Christoffel words minimize the trace (the paper's main theorem);
+- co-parallel pairs, including the parabolic boundary: Christoffel words maximize the trace (Jørgensen–Smith).
+
+The second comes with monotonicity along every balancing swap, which is stronger than Jørgensen–Smith's statement. The gcd(m, n) = 1 chain argument (lem:exist / lem:word) carries over unchanged.
+
+**Evidence.**
+- `poc/ordering/unified/swap_identity_check.py 7 9`: all n ≤ 7, m ≤ 9. Result: 4618 moves with Q ∈ N[S, x, y]; 240 moves with Q = 0, all between equivalent words.
+- `swap_identity_random.py`: 300 random moves with N up to 25. Result: 293 positive, 7 between equivalent words.
+- `coparallel_termwise.py`: in the (T, x, y) form, every T^j coefficient of the trace is maximized by the balanced word.
+
+**Structure found (toward a proof).**
+- The pair has an anti-automorphism ι(V) = G Vᵀ G⁻¹ that fixes A and B, with G = [[x−1, 1], [1, (y−1)/S]].
+  - det G = −T/S, so G is definite for crossing pairs and indefinite for co-parallel pairs.
+  - For every matrix C, ι(C) K C = det(C) K, where K = AB − BA.
+- Hence tr W' − tr W = Φ(Y, X̃), where:
+  - W = X·AB·Y, and X̃ is X read outward from the cut;
+  - Φ(U, V) = −tr(K U ι(V)) is antisymmetric;
+  - Φ(CU, CV) = det(C) Φ(U, V), so common outward prefixes factor out with a positive weight.
+- Small cases give products of traces:
+  - Q(A^a B A^b B) = x^b [a−b−1]_x (via Cayley–Hamilton: Φ(B, A^r) = [r]_x · S·T);
+  - Q = tr(AB), tr A · tr B, (1+y), ... for n = 3.
+- Still missing: a recursion for Φ(BU, AV) under the D-domination condition, i.e. a matrix analogue of the paper's partial-reflection injection.
