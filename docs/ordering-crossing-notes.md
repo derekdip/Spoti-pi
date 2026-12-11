@@ -1755,12 +1755,12 @@ Here a *nonnegative pair* (P,N) means both P and N are positive semidefinite and
   - The paper's statement that the conjecture survives "when both letters are positive definite and entrywise positive" covers this lemma.
 - **Proof attempts for the core inequality (all negative).**
   - *Exact LP* with monomials × minors/dets (`corelp.py`): infeasible.
-  - *SOS* with entry multipliers (`coresdp.py`): L1 residual 2.6 at scale 972; 0.12% with a tr P + tr N multiplier (inaccurate solve).
+  - *SOS* with entry multipliers (`coresdp.py`): the first-order (SCS) solver reported L1 residual 2.6 at scale 972, and 0.12% with a tr P + tr N multiplier. These SCS figures are not reliable; see the exact residuals below.
   - *Walk-level RP certificate* (`walkcert.py`): certifies (1,0,2) ≥ (1,1,1) in class a but not (1,1,3) ≥ (1,2,2).
   - *Kernel-vector form (d = 3).* D = |w|²(tr(PN) − x̂ᵀPNx̂), x̂ ∈ ker[P,N]. The covariance condition ⟨Px̂,Nx̂⟩ ≥ (x̂ᵀPx̂)(x̂ᵀNx̂) would give D ≥ 0 for all PSD pairs, but it fails for 46% of nonnegative pairs (`covtest.py`).
   - *Hadamard-power homotopy* (`hadpath.py`). P(s) = D_P R^{∘s} D_P stays nonnegative and PSD for s ≥ 1 at d = 3 (FitzGerald–Horn) and tends to diagonal, the proved case. The gap is not monotone in s (it rises somewhere in 32% of samples).
   - *Matrix-weighted SOS* (`flagclar2.py`, `flagclar3.py`): terms n_ab·Σ P_ij Q[(i,m),(j,m′)] m m′, the P↔N mirror, and a P⊗N-weighted block, plus the LP rows.
-    - The first-order (SCS) residual is 0.074, which looked close.
+    - The first-order (SCS) residual of 0.074 was a solver artifact. The exact (Clarabel) L1 residual of the same problem is 120 at scale 972 (`flagclar2_l1.py`).
     - After support pruning (blocks 108 → ~27; soundness checked by recovering a planted certificate, `flagclar_plant.py`), the exact interior-point (Clarabel) solve returns **primal infeasible**.
     - The dual functional (`flagclar3d.py`) is a symmetric pseudo-distribution, not a point evaluation. So this is no counterexample: higher degree or new generators are needed.
   - *Graph-Laplacian generators* (`lapcert.py`), using Diag(N1) ∓ N ⪰ 0 for N ≥ 0: infeasible. The ansatz is too weak; it does not even recover the diagonal-P case (`lapcert_diag.py`).
@@ -1773,3 +1773,19 @@ Here a *nonnegative pair* (P,N) means both P and N are positive semidefinite and
   - *Higher dimensions* (`balanced_d.py`). The analogous sufficient condition, that the two smallest eigenvalues of S sum to ≥ 0, holds at the balanced gauge in only 51%, 16% and 3% of pairs for d = 4, 5, 6. This route is specific to d = 3.
   - *Certificate modulo balance equations* (`flagbal.py`). Adding the balance polynomials (degree (3,3), free coefficients) to the matrix-weighted SOS of `flagclar3.py` is still primal infeasible.
   - *Status.* If the lemma is proved, it gives the 3×3 core inequality, hence F(2,1,3) ≥ F(2,2,2) and every centered step F(p+1,p,p+2) ≥ F(p+1,p+1,p+1) in class a at d = 3. (For d = 3, a DNN B is completely positive with square M, so P and N are 3×3.)
+- **Symmetry-reduced certificate search with exact residuals** (`symcert.py`).
+  - *Reduction.* The target and the multiplier tr P + tr N are invariant under simultaneous index permutations and the swap P ↔ N (a group of order 12). So one Gram block per multiplier orbit suffices, with its contribution summed over the group.
+  - *Method.* Support pruning, then an exact interior-point solve (Clarabel) of the L1-residual problem. Soundness checked by recovering a planted certificate.
+  - *Families.* S = plain SOS times a monomial; W = P-weighted SOS times a monomial (with its N-weighted image); T = P⊗N-weighted SOS; LP = monomials × {1, 2×2 minors, det}.
+  - *Exact L1 residuals:*
+
+    | target | families | residual / scale |
+    |---|---|---|
+    | D (degree 6) | S+LP | 84 / 972 |
+    | D (degree 6) | W+LP | 120 / 972 |
+    | D (degree 6) | W+S+LP | 34 / 972 |
+    | D (degree 6) | W+S+T+LP | 31 / 972 |
+    | D·(tr P + tr N) (degree 7) | W+S+LP | 66 / 4656 (1.4%) |
+    | D·(tr P + tr N) (degree 7) | W+S+T+LP | out of memory (blocks ≈ 118 after pruning) |
+
+  - *Status.* No certificate at degree ≤ 7 in these families. The relative residual falls from 3.5% to 1.4% between degrees 6 and 7. Going further needs isotypic block-diagonalization or more memory.
