@@ -1727,3 +1727,41 @@ Request: find an all-N pattern of Jensen + reflection-positivity (RP) steps. Sta
   - Every sample has a negative per-k term, so the termwise argument fails.
   - For c ≥ 3 the two middle edges are B^{c−1} and B, which is not symmetric, so the same reflection trick is unavailable.
 - **Conclusion.** The unit step with 0 < p < c needs an ingredient beyond Hölder/Jensen plus trace-SOS. The ρ = 1 AM–GM proof would apply if B were entrywise ≥ 0 in the eigenbasis of B^{(c−1)/2}AB^{(c−1)/2}, which fails in general.
+
+### Reduction of the class-a unit steps to one inequality for nonnegative pairs (exploratory; scripts in `poc/ordering/dim3/threeA/core/`)
+
+Here a *nonnegative pair* (P,N) means both P and N are positive semidefinite and entrywise ≥ 0.
+
+- **Positivity is essential for p ≥ 1 steps too** (`hjneg.py`, `hjpush2.py`).
+  - There are positive definite pairs at d = 3 with F(2,1,3) < F(2,2,2): take a Hillar–Johnson-type pair (P,Q) with tr(PQP²Q²) < tr((PQ)³), and set B = Q, A = Q^{−1/2}PQ^{−1/2}.
+  - In A's eigenbasis that pair has B₁₂B₂₃B₃₁ < 0. At d = 3 the class-a condition is exactly B₁₂B₂₃B₃₁ ≥ 0 after sign flips.
+  - Scaling any one off-diagonal B entry of that pair to 0 turns the gap strongly positive.
+  - Random sampling had shown only p = 0 failures; that was misleading.
+- **d = 3 forms of the gap** (`d3w.py`). Write the centered gap as D = tr(ZE·CCᵀ), C = [Z,E].
+  - In d = 3, C = [w]×, so D = |w|²·tr(S) − wᵀSw with S = sym(ZE).
+  - Hence for d = 2, or when rank B ≤ 2, D = ½‖C‖²·tr(ZE) ≥ 0 for all PSD pairs.
+  - The nontrivial zeros of D in class a (`zgap.py`) lie on this rank-2 boundary.
+- **CP reduction (verified identity).** Let B = MMᵀ with M ≥ 0 entrywise; for d ≤ 4 every DNN B has this form. Put P = MᵀAM and N = MᵀM, a nonnegative pair. Then
+  tr(A B^{k₁} A B^{k₂} A B^{k₃}) = tr(P N^{k₁−1} P N^{k₂−1} P N^{k₃−1}).
+  - The class of nonnegative pairs (with N completely positive) maps to itself under this substitution, so it iterates.
+  - Consequence: every class-a unit step with p ≤ c follows from the **fill-an-empty-run lemma** for nonnegative pairs:
+    tr(P N^{c'} P² N^{q'}) ≥ tr(P N^{c'} P N P N^{q'−1}), with c' = c−p and q' = q−p.
+  - c' = 0 is the endpoint already proved for all PSD pairs.
+  - The smallest open case is the **core inequality**: tr(PNP²N²) ≥ tr((PN)³) for nonnegative pairs. F(2,1,3) ≥ F(2,2,2) and the whole centered family F(p+1,p,p+2) ≥ F(p+1,p+1,p+1) reduce exactly to it.
+  - The known class-a failure F(1,3,5) < F(1,4,4) reduces to a step that keeps an empty run empty, consistent with the lemma.
+- **Numerics for the lemma** (`dnnpair.py`, `dnnp0.py`, `dnnp0b.py`, `dnnexact.py`, `verify.py`).
+  - Adversarial L-BFGS over completely positive pairs finds no violation, with minima at equality. Cases covered: d = 3, 4 with q' ≤ 5, c' ≤ q'; d = 3 with c' > q' up to (6,0,2); d = 5 for small cases.
+  - An exact 3×3 nonnegative parametrization, seeded near a near-violator found by `rotsearch*.py`, finds no violation. One apparent violation left the class and was discarded.
+  - The paper's statement that the conjecture survives "when both letters are positive definite and entrywise positive" covers this lemma.
+- **Proof attempts for the core inequality (all negative).**
+  - *Exact LP* with monomials × minors/dets (`corelp.py`): infeasible.
+  - *SOS* with entry multipliers (`coresdp.py`): L1 residual 2.6 at scale 972; 0.12% with a tr P + tr N multiplier (inaccurate solve).
+  - *Walk-level RP certificate* (`walkcert.py`): certifies (1,0,2) ≥ (1,1,1) in class a but not (1,1,3) ≥ (1,2,2).
+  - *Kernel-vector form (d = 3).* D = |w|²(tr(PN) − x̂ᵀPNx̂), x̂ ∈ ker[P,N]. The covariance condition ⟨Px̂,Nx̂⟩ ≥ (x̂ᵀPx̂)(x̂ᵀNx̂) would give D ≥ 0 for all PSD pairs, but it fails for 46% of nonnegative pairs (`covtest.py`).
+  - *Hadamard-power homotopy* (`hadpath.py`). P(s) = D_P R^{∘s} D_P stays nonnegative and PSD for s ≥ 1 at d = 3 (FitzGerald–Horn) and tends to diagonal, the proved case. The gap is not monotone in s (it rises somewhere in 32% of samples).
+  - *Matrix-weighted SOS* (`flagclar2.py`, `flagclar3.py`): terms n_ab·Σ P_ij Q[(i,m),(j,m′)] m m′, the P↔N mirror, and a P⊗N-weighted block, plus the LP rows.
+    - The first-order (SCS) residual is 0.074, which looked close.
+    - After support pruning (blocks 108 → ~27; soundness checked by recovering a planted certificate, `flagclar_plant.py`), the exact interior-point (Clarabel) solve returns **primal infeasible**.
+    - The dual functional (`flagclar3d.py`) is a symmetric pseudo-distribution, not a point evaluation. So this is no counterexample: higher degree or new generators are needed.
+  - *Graph-Laplacian generators* (`lapcert.py`), using Diag(N1) ∓ N ⪰ 0 for N ≥ 0: infeasible. The ansatz is too weak; it does not even recover the diagonal-P case (`lapcert_diag.py`).
+- **Diagonal-gauge normalization (verified; not yet exploited).** The map (P,N) ↦ (ΔPΔ, Δ⁻¹NΔ⁻¹), with Δ positive diagonal, preserves nonnegative pairs and every tr((PN)^k). Writing Δ² = diag(eˣ), tr(PNP²N²) becomes Σ_ij (NPNP)_ij (PN)_ji e^{x_j−x_i}, which is convex in x. So it suffices to prove the core inequality at the minimizing (balanced) gauge, where Σ_j Z_ij = Σ_j Z_ji with Z_ij = (NPNP)_ij (PN)_ji.
