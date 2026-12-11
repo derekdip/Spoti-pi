@@ -1890,3 +1890,19 @@ Here a *nonnegative pair* (P,N) means both P and N are positive semidefinite and
     - The first two terms are ≥ 0.
     - At the minimizing g the last term is negative in 98% of samples, but the first term alone covers it except in 0.2%.
   - *Rank-one dual* (`dualLP.py`). Using constraint instances (sᵀZt)² ≤ (Σg s²)(Σh t²), i.e. W ≥ Σ μ_k s_k²t_k²ᵀ, the bound reaches T₃ in no sample; the duality gap is up to 23%.
+  - *Perturbation from rank one (proved pieces and a plan).* Normalize p = 1 and write Z = [[1, a],[b, ab + ε]].
+    - **Rank-one case, proved by hand** (`pert.py`, `q0.py`). P|_{ε=0} = (1+a²)(1+b²)a³b³·[(y² + Ay + 1)(x − 1)² + (B + 2)·x·(y − 1)²], where x = X/b, y = Y/a, A = a² + a⁻² and B = b² + b⁻². This is manifestly ≥ 0, with its unique zero at x = y = 1.
+    - At (X, Y) = (b, a), the first-order term P₁ vanishes, P₂ = ab(1+a²)(1+b²)(a²+b²) > 0, and P = ε²·R(ε) exactly (`pert2.py`). So the minimum drops only at O(ε²).
+    - *The minimizer sits at the top singular pair* (`argmin.py`). Its median log-distance from (u₂/u₁, v₂/v₁) is 0.002, and the value there exceeds the minimum by about 4e−7·T₃. At that point g = h = σ₁·1 and Φ − T₃ = σ₂⁴(σ₁² − σ₂²) exactly.
+    - *Second-order bound around the SV point* (`svbound.py`). The expansion Φ(L₀+Δ) = Φ(L₀) + g·Δ + Σ_τ w_τ(e^{α_τ·Δ} − 1 − α_τ·Δ) is exact in log-coordinates. Pairing ±α terms gives Φ ≥ Φ(L₀) − ¼gᵀH′⁻¹g, where H′ = Σ min(w₊, w₋)ααᵀ. So ¼gᵀH′⁻¹g ≤ σ₂⁴(σ₁² − σ₂²) is sufficient.
+      - It holds in 90.5% of samples, with median slack 1e−3.
+      - Near rank one it keeps a margin: need/gap ≤ 0.02 for ε down to 1e−4 (`checks.py`).
+      - It fails near the orthant boundary, where a Z entry → 0 and one member of a ± pair vanishes.
+    - *Triangular stratum (r = 0)* (`tri.py`, `checks.py`). P = q·P_t, and P_t/(XY) is a five-term posynomial in (X, Y) with exponents (1,0), (1,−1), (0,1), (0,−1), (−1,0), minus a constant N(p, q, s).
+      - Pairwise AM–GM is not enough (it fails at p = s = 1, q → 0); the triple X/Y · Y · 1/X is needed.
+      - P_t is strictly positive. It tends to 0 only at the corners p → 0 or s → 0, where the stratum meets the rank-one set.
+    - *Structured Gram certificates* P = Σ_μ μ·fᵀQ_μf, with monomial multipliers μ and f ranging over a basis of the polynomials vanishing on the equality set (`gramZ*.py`): residual 64/96 with 7 Z-linear forms, 34/96 with X, Y multipliers added, 21/96 with 24 Z-quadratic forms. The rank-one decomposition is polynomial only after substituting s = qr/p, which explains the slow convergence.
+    - *Plan for a (computer-assisted) proof.*
+      1. Interior: the SV-point bound, made rigorous with interval arithmetic away from the boundary.
+      2. Boundary strata (one zero entry): exact three-parameter posynomial inequalities, e.g. a GP-dual certificate using the triple circuit.
+      3. Corners where the boundary meets the rank-one set: local expansion in two small parameters.

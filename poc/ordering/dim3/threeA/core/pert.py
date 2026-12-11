@@ -1,0 +1,11 @@
+import sympy as sp
+a,b,e,X,Yv,u,v=sp.symbols('a b epsilon X Y u v')
+Z=sp.Matrix([[1,a],[b,a*b+e]]); Y=Z*Z.T*Z; W=Z.multiply_elementwise(Y)
+om=sp.Matrix([1,X]); ps=sp.Matrix([1,Yv])
+Phi=sum(W[i,j]*(Z*ps)[i]*(Z.T*om)[j]/(om[i]*ps[j]) for i in range(2) for j in range(2))
+T3=((Z*Z.T)**3).trace(); P=sp.expand(sp.cancel((Phi-T3)*X*Yv))
+Pe=sp.Poly(P,e)
+print("eps-degree",Pe.degree())
+P0=Pe.coeff_monomial(1); P0s=sp.factor(P0); print("P0 =",P0s)
+P1=Pe.coeff_monomial(e); print("P1 at (X,Y)=(b,a):",sp.factor(P1.subs({X:b,Yv:a})))
+P2=Pe.coeff_monomial(e**2); print("P2 at (b,a):",sp.factor(P2.subs({X:b,Yv:a})))
