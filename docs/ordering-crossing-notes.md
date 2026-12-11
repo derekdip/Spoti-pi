@@ -1846,3 +1846,22 @@ Here a *nonnegative pair* (P,N) means both P and N are positive semidefinite and
     - Nonnegative coefficients of G as a cubic in a: false; mixed coefficients are negative in about 40% of cases (`acoef3.py`).
     - A loose 2×2 face lemma with independent X₁, X₂, X₃: false (`face2.py`).
     - Normalizing the face to A = diag(0,1,1) by a gauge: invalid, because powers of B are not gauge-covariant (`facepi.py`).
+  - *Lemma H, further structure (exploratory).*
+    - *Equivalent contraction form (Lemma C).* Lemma H holds iff, for positive diagonal D_g, D_h and Z ≥ 0 with ZD_h⁻¹Zᵀ ⪯ D_g, we have tr(ZZᵀD_gZD_hZᵀ) ≥ tr((ZZᵀ)³). (By 4×4 DNN = CP, every such Gram matrix comes from a cell configuration.)
+    - **Positivity is needed here too.** For signed Z, Lemma C is false (`lemC3.py`). In Z's SVD basis, with X = Σ⁻¹ĜΣ⁻¹, the left side equals tr(X(C∘Ĥ)), where C = [[σ₁⁶, m/2],[m/2, σ₂⁶]] and m = σ₁²σ₂²(σ₁²+σ₂²). C has det C = −¼σ₁⁴σ₂⁴(σ₁²−σ₂²)² < 0. So X = Ĥ⁻¹ + t·vvᵀ along a negative direction of C∘Ĥ drives the left side to −∞. Optimizers miss this because the crossing happens at t ≈ 4·10⁴ (`lemC.py`/`lemC2.py` minima ≈ 0 are underflow or optimizer artifacts; 50-digit recheck in `lemC.py`).
+    - *Exact partial minimization.* For Z ≥ 0 the weights W_ij = Z_ij(ZZᵀZ)_ij are ≥ 0, so the left side increases in g. The minimum over the constraint hyperbola is ωᵀ(ZD_h⁻¹Zᵀ)ω with ω_i = √((Wh)_i). So Lemma H ⇔ Σ_j (Zᵀω)_j²/h_j ≥ T₃ for all h > 0 (`hfree.py` confirms numerically).
+      - Dropping the coupling (Σ_k W_ik h_k ≥ W_ij h_j) gives an h-free bound that fails (99.8%).
+      - Pairwise AM–GM on the gauge posynomial gives tr((ZᵀR)²) with R = √(Z∘ZZᵀZ). That is provably ≤ T₃, so it is useless.
+    - *Schur-product split.* D = D₀ + ⟨R, Ã∘B⟩ with Ã_ij = ½a_ia_j(a_i+a_j) = (a^{3/2})(a^{3/2})ᵀ + ε·[[0,1],[1,0]] and ε = ½a₁a₂(√a₁−√a₂)². The rank-one part contributes ≥ 0 (Schur product theorem), leaving the single term 2εR₁₂B₁₂. Bounding it by D₀ alone fails, since |R₁₂|/(B₁₂√(B₁₁B₂₂)) is unbounded (`r12.py`).
+    - *Interior zero set* (`zeros.py`, `zeros2.py`): A has equal rows and B has equal columns (a₂ⱼ = a₁ⱼ, b_i2 = b_i1), so Z = βαᵀ is rank one and g₁ = g₂, h₁ = h₂. The Hessian at a = b = 1 has a 5-dimensional null space.
+    - *SOS attempts on D(x², y²)*, using a Newton-polytope basis split into 64 parity blocks (`sosH*.py`, `sosHm.py`, `sosHfr*.py`):
+
+      | multiplier | basis | facial reduction | L1 residual / scale |
+      |---|---|---|---|
+      | none | 720 | no | 0.021 / 96 (stable under tight tolerances) |
+      | Σa | 1576 | no | 1.1e−4 / 384 (stable) |
+      | Σa | 1148 | yes, on the zero set | 0.10 / 384 (inaccurate) |
+      | (Σa)(Σb) | 3240 | no | out of memory |
+
+      - With no multiplier, no SOS exists.
+      - With Σa the result is inconclusive: the small residual vanishes under the necessary kernel constraints. Either no certificate of this shape exists, or the numerical rank cut (1e−9) over-reduces.
