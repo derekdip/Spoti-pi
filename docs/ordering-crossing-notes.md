@@ -1713,3 +1713,17 @@ Request: find an all-N pattern of Jensen + reflection-positivity (RP) steps. Sta
   | + any single unit step | suffices only at n = 7 |
 - **Failed route** (`wpos.py`): W = KKᵀ entrywise ≥ 0 would give every c ≥ p at once. W has a negative entry in 0.1–3% of class-a pairs, so this fails.
 - **Smallest instance not covered by proved rows:** n = 6, e.g. F(2,1,3) ≥ F(2,2,2), i.e. tr(AB²ABAB³) ≥ tr((AB²)³). This is a p = c−1 unit step.
+
+### Smallest open unit step F(2,1,3) ≥ F(2,2,2): certificate searches (all negative)
+
+- **Triangle-tensor route** (`tensor.py`). In A's basis, F(a,b,c) = Σ α_iα_jα_k (B^a)_ij(B^b)_jk(B^c)_ki. The symmetrized tensor difference has negative entries in 100% of DNN samples, even for steps already proved. The proofs need AM–GM *across* α-monomials, so entrywise positivity is the wrong notion.
+- **Mixed linear/semidefinite certificate** (`mixcert.py`, letters A and b = B^{1/2}). Rows: nonnegative words with even b-runs, A-run Jensen midpoints, Gram terms tr(Kᵀ b^kAb^k K).
+  - Reproduces F(1,0,2) ≥ F(1,1,1), F(1,1,3) ≥ F(1,2,2), F(1,0,4) ≥ F(1,1,3), F(1,0,4) ≥ F(1,2,2), F(1,0,5) ≥ F(1,1,4).
+  - **Infeasible** for F(2,1,3) ≥ F(2,2,2) and F(1,2,3) ≥ F(2,2,2).
+- **Richer version** (`mixcert2.py`, letters S = A^{1/2}, b): Jensen with half-integer A-runs, plus Gram middles b^k and palindromes with 2 or 4 S's.
+  - Min L1 residual: 1e-7 for (1,1,3) (certified), but 0.071 for F(2,1,3) ≥ F(2,2,2). No certificate in this family.
+- **4-cycle identity (c = 2 only; verified, `cyc4.py`).** With N = B²AB² and b_k = B e_k:
+  - F(2,1,3) − F(2,2,2) = Σ_k ⟨A b_k, N(α_k I − A) b_k⟩ = ⟨N, ½(BABA + ABAB) − AB²A⟩.
+  - Every sample has a negative per-k term, so the termwise argument fails.
+  - For c ≥ 3 the two middle edges are B^{c−1} and B, which is not symmetric, so the same reflection trick is unavailable.
+- **Conclusion.** The unit step with 0 < p < c needs an ingredient beyond Hölder/Jensen plus trace-SOS. The ρ = 1 AM–GM proof would apply if B were entrywise ≥ 0 in the eigenbasis of B^{(c−1)/2}AB^{(c−1)/2}, which fails in general.
