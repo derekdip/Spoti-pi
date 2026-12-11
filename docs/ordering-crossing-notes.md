@@ -1817,3 +1817,32 @@ Here a *nonnegative pair* (P,N) means both P and N are positive semidefinite and
     - D = 4(|k|²·tr S − kᵀSk), where k = (Y₃₂−Y₂₃, Y₁₃−Y₃₁, Y₂₁−Y₁₂) is the axis of K.
     - S alone is far from 2-positive under the hypotheses (`smid.py`): λ_min + λ_mid(S) < 0 in 17% of nonnegative real-spectrum samples, down to −757·tr Y. The proof must couple k to S.
     - No sign-pattern shortcut (`ksign.py`): when the k_i do not share a sign (no dominant 3-cycle orientation), D < 0 still occurs for nonnegative Y without the spectral hypothesis (1.8%). With it, D < 0 never occurs in either case.
+- **Ray reduction to singular pairs (proved, any d) and reduction of the d = 3 core to a 2×2 lemma.**
+  - *Hessian lemma (proved).* For any PSD N and symmetric V, D(I + V, N) has zero constant and linear part. Its quadratic part is tr(V²N³) − tr(VNVN²) = ½ Σ_mn (λ_m + λ_n)(λ_m − λ_n)² Ṽ_mn² ≥ 0, with λ the eigenvalues of N and Ṽ = V in N's eigenbasis (`hessP.py` confirms numerically).
+    - The A-side analogue for F(2,1,3) − F(2,2,2) at A = I + V is ½ Σ Ṽ_mn² λ_mλ_n(λ_m² + λ_n²)(λ_m − λ_n)² ≥ 0, with λ the eigenvalues of B.
+  - *Ray reduction (proved, any d).* D is cubic in P and vanishes to second order at P = tI, so along P(s) = tI + s(P − tI) the ratio D/s² is affine in s. Take t > λ_min(P).
+    - The ray keeps the off-diagonal entries ≥ 0 and leaves the DNN cone at a singular point P* with s* > 1.
+    - So D(P,N) ≥ 0 follows from q ≥ 0 and D(P*,N) ≥ 0. By the P ↔ N symmetry (tr(PNP²N²) is symmetric under transpose), the same applies to N.
+    - Hence **the core inequality for d×d nonnegative pairs is equivalent to the core for pairs with both P and N singular** (checked end to end in `raycore.py`).
+    - The same argument on the A-side shows that for fixed B, F(2,1,3) ≥ F(2,2,2) holds on all positive diagonal A iff it holds on the faces a_i = 0. The PD counterexample of `hjpush2.py` violates the face condition (60-digit check, `rayhj.py`: F(2,1,3)/F(2,2,2) − 1 = −14.5 on the face a₀ = 0), not the Hessian.
+  - *d = 3: singular means CP-rank 2, then Gram form.* Write P = p₁p₁ᵀ + p₂p₂ᵀ and N = n₁n₁ᵀ + n₂n₂ᵀ, with p_i, n_j ≥ 0. Let G = [[G_p, X],[Xᵀ, G_n]] be the 4×4 Gram matrix. Then D = tr(G_p·XG_nXᵀXXᵀ) − tr((XXᵀ)³).
+    - D is linear in G_p with an entrywise nonnegative weight. Minimizing over the feasible G_p (a 2×2 computation) lands either on G_p = XG_n⁻¹Xᵀ, the d = 2 case, which is proved, or on (G_p)₁₂ = 0. Likewise for G_n.
+    - The relaxation to all 4×4 DNN (= CP) Gram matrices is harmless: adversarial minima of D are 0 for nonnegative vectors in R³ and R⁴, and negative for signed vectors (`gram4.py`).
+  - *Cell model.* (G_p)₁₂ = (G_n)₁₂ = 0 means p₁, p₂ have disjoint supports, and so do n₁, n₂.
+    - Writing z_ij = ⟨p_i, n_j⟩ ≤ a_ij b_ij cell by cell gives D = Σ_ij g_i h_j·z_ij (ZᵀZZᵀ)_ji − tr((ZZᵀ)³), where g_i = Σ_j a_ij² (+ slack) and h_j = Σ_i b_ij² (+ slack).
+    - D is increasing in each g_i, h_j. In the 8 cell variables with zero slack, D has 144 terms; all 16 negative terms are monomials in z alone (`cellpoly.py`).
+  - **Lemma H (open; equivalent to the core for rank-2 nonnegative pairs in any dimension, and sufficient for the d = 3 core).** For every entrywise nonnegative 2×2 Z = A∘B (Hadamard product, A, B ≥ 0), with g_i = Σ_j A_ij² and h_j = Σ_i B_ij²:
+    Σ_ij g_i h_j·z_ij (ZᵀZZᵀ)_ji ≥ tr((ZZᵀ)³).
+    - Numerics: the minimum over factorizations is ≥ T₃ for all 3000 random Z (`hadmin.py`).
+    - The optimal factorization is a diagonal gauge of a = b = √z, i.e. A_ij² = z_ij x_i y_j (rank-one ratio to 1e−8, `hadopt.py`).
+    - The inequality is tight: the median of min/T₃ − 1 is 6e−4, its minimum 2e−13 (`hadopt2.py`). Equality holds at Z = J with a = b = 1.
+    - So Lemma H is a 6-parameter inequality: Z (4 entries), x₁/x₂ and y₁/y₂.
+  - *Failed certificates for Lemma H.*
+    - Pairwise AM–GM: some negative terms are not midpoints of any pair (`amgm.py`).
+    - SAGE relative-entropy certificate on the 8-variable polynomial: infeasible (`sage.py`). The interior zero at a = b = 1 forces exact tightness.
+    - Decoupled Cauchy–Schwarz bounds on g_ih_j that drop the rank-one coupling are too lossy (`csbound.py`, `csbound2.py`).
+  - *Other routes that failed on the way.*
+    - Even/odd split in the cycle product β = B₁₂B₂₃B₃₁: neither part has a sign (`betasplit.py`).
+    - Nonnegative coefficients of G as a cubic in a: false; mixed coefficients are negative in about 40% of cases (`acoef3.py`).
+    - A loose 2×2 face lemma with independent X₁, X₂, X₃: false (`face2.py`).
+    - Normalizing the face to A = diag(0,1,1) by a gauge: invalid, because powers of B are not gauge-covariant (`facepi.py`).
