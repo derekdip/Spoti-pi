@@ -37,27 +37,56 @@ Status (inherited from `q-christoffel-fences.md`):
 
 **Determinant (verified).** det = |V(−1)|, which is the sum of the |coefficients| for an alternating link. It counts spanning trees of the Tait graph. The balanced braid has *strictly* the largest determinant in all 2,496 comparisons, including gcd > 1. At q = 1 this is the classical extremal-continuant / Markov-type fact. The Jones statement is its coefficientwise refinement.
 
-## Observed: the balanced braid is also the most hyperbolic
+## Volume: the balanced braid is *not* always the most hyperbolic (refuted)
 
-We used SnapPy (`poc/ordering/knots/volume_3braids.py`) to compute the hyperbolic volume of every closed alternating 3-braid in each class.
+**First observation (small sizes only).** We used SnapPy (`volume_3braids.py`) to compare hyperbolic volumes. The balanced braid had the largest volume in all 3,114 comparisons with 4 ≤ m+n ≤ 14. This included gcd > 1, and strictness was checked at m+n = 13, 14. The same held for the punctured-torus bundles T_W (SnapPy `b++W`, monodromy W with A → L, B → R): 2,496/2,496, strict.
 
-* **Observed.** The balanced braid has the largest volume in **all 3,114 comparisons** for 4 ≤ m+n ≤ 14, for gcd = 1 and gcd > 1 alike.
-* Strictness was checked for m+n = 13, 14 (2,403/2,403).
+**It fails for longer words.** Run `volume_moves.py counter`, which uses high precision and positively oriented triangulations:
 
-Unlike the Jones statement, this has **no gcd exception**. For m = n the maximizer is the Turk's head / weaving link (σ1σ2^{-1})^n. Champanerkar–Kofman–Purcell showed these links have asymptotically maximal volume density (v_oct per crossing). Our observation is a finite-length, fixed-letter-count version, extended to all ratios m:n.
+| (m, n) | balanced gaps | winning gaps | bundle gain | knot/link gain |
+|---|---|---|---|---|
+| (4, 22) | 5,6,5,6 | 5,5,6,6 | 2.1e-5 | 3.0e-4 |
+| (6, 20) | 3,3,4,3,3,4 | 3,3,3,4,3,4 | 6.0e-6 | 7.4e-5 |
+| (7, 23) | 3,3,3,4,3,3,4 | 3,3,3,3,4,3,4 | 1.5e-5 | 8.0e-5 |
+| (7, 26) | 3,4,4,3,4,4,4 | 3,4,3,4,4,4,4 | 3.6e-5 | 1.1e-4 |
 
-Known results bound the volume of 3-braids in terms of the number of syllables (twist regions); see Futer–Kalfagianni–Purcell. But syllable count does not single out the balanced word: for m < n, every word without AA has the maximal 2m syllables. So the observed extremality is finer than those bounds. We have not found it in the literature, but we make **no novelty claim**.
+These are the smallest failures found in a search over words with isolated A's and gaps in {k, k+1}, for m+n ≤ 30. The coprime case first fails at (7, 23). The margins are tiny, about 1e-5 relative, which is why sizes up to 14 looked clean. **The Jones statement is unaffected.** It is exact algebra, and Jones extremality and volume extremality are genuinely different notions.
+
+### What survives (verified, bundles T_W)
+
+We use the Guéritaud–Futer canonical triangulation: one tetrahedron per adjacent letter pair, angles linear in pleating parameters w_i, and volume equal to the maximum of the sum of Lobachevsky functions over the angle polytope. The script reproduces SnapPy's volumes (`volume_moves.py gueritaud`). The functional depends only on the cyclic sequence of block lengths.
+
+* **Transfer lemma (verified, m+n ≤ 13: 3,692/3,692).** Moving one letter from a block to any same-letter block at least 2 shorter strictly raises volume, wherever the two blocks sit.
+* **Split lemma (verified, m+n ≤ 12: 4,668/4,668).** Moving one letter out of a block of length ≥ 2 into the interior of an opposite-letter block of length ≥ 2 strictly raises volume.
+* **Consequence (conditional on the two lemmas).** Every volume maximizer has the minority letter isolated and all majority blocks of length ⌊n/m⌋ or ⌈n/m⌉. This is the balanced *multiset* of gaps, and it agrees with the Christoffel word on everything except the arrangement.
+* **Mechanism.** Inside a long block the tetrahedra flatten, so per-letter volume decreases along the block (e.g. 0.96, 0.86, 0.57, 0.26, 0.17). This diminishing return drives both lemmas.
+
+### Where it breaks: the arrangement
+
+Write the gap sequence as a derived word over a = k, b = k+1 (`volume_moves.py derived 10`). Then:
+
+* **k = 1:** every derived transfer and split raises volume (186 + 912 moves), so the balanced arrangement wins.
+* **k = 2:** derived splits all raise volume, but 14 of 186 derived transfers lower it.
+* **k = 3:** derived splits all raise volume, but *every* derived transfer (186/186) lowers it.
+
+In words, the effective interaction between the rarer gap type changes from repulsive at k = 1 to attractive at larger k. The volume optimum then stops being the Christoffel arrangement. The trace and Jones orderings have no such sign change, because q-Christoffel dominance holds at every k.
+
+### Open (exploratory)
+
+1. Prove the transfer and split lemmas from the angle-structure functional. The natural route is an explicit map from the angle polytope of W to that of W' that does not decrease the functional; the volume, as the maximum, then compares directly.
+2. Describe the true volume maximizer among balanced-multiset arrangements. Does it have a recursive (renormalization) description with a k-dependent rule?
+3. Explain the sign change of the interaction between k = 1 and k = 3.
 
 ## Why this is a "nice piece of truth"
 
-* It turns an abstract combinatorial ordering into a concrete statement about knots. **Spreading the crossings as evenly as possible maximizes the Jones polynomial coefficient by coefficient.** It appears to maximize the hyperbolic volume as well.
+* It turns an abstract combinatorial ordering into a concrete statement about knots. **Spreading the crossings as evenly as possible maximizes the Jones polynomial coefficient by coefficient.** Hyperbolic volume shows the limits of this: evenness of block *lengths* still helps, but the best *arrangement* of the blocks is not always the balanced one (see above).
 * The fence and band-graph proofs give a **positive** reason for the knot inequality: injections between order ideals, that is, between Kauffman states. They replace a numerical comparison.
-* The gcd > 1 exceptions are sharp and explicit. They show that "Jones-extremal" and "volume-extremal" are different notions, even though they agree whenever gcd = 1.
+* The gcd > 1 exceptions are sharp and explicit. Combined with the volume counterexamples, they show that "Jones-extremal" and "volume-extremal" are different notions. They agree for all words with m+n ≤ 14 and then separate.
 
 ## Open (labelled exploratory)
 
-1. Prove volume maximality. A possible route goes through the Futer–Kalfagianni–Purcell decomposition of 3-braid complements into Farey/ideal tetrahedra, comparing shape parameters under a swap move.
+1. (Volume questions: see the open list in the volume section. Full volume maximality is refuted.)
 2. Find a Kauffman-state (Thistlethwaite spanning-tree) proof of the Jones dominance. It should be the band-graph matching injection read on the Tait graph.
 3. Alternating braids on 4 or more strands: is there a q-Christoffel analogue? Jones' formula no longer reduces to a single trace there.
 
-Scripts: `poc/ordering/knots/jones_3braids.py` (Claims 1–3; runs in a few minutes) and `poc/ordering/knots/volume_3braids.py` (needs SnapPy).
+Scripts: `poc/ordering/knots/jones_3braids.py` (Claims 1–3; runs in a few minutes), `poc/ordering/knots/volume_3braids.py` (small-size volume scan) and `poc/ordering/knots/volume_moves.py` (lemmas, derived moves, counterexamples). The volume scripts need SnapPy.

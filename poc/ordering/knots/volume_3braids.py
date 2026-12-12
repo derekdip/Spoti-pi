@@ -1,4 +1,4 @@
-"""Observed: the balanced alternating 3-braid has strictly the largest hyperbolic volume in its class (m sigma2^{-1}, n sigma1).
+"""Small-size scan: the balanced alternating 3-braid has the largest volume for m+n<=14. NOTE: this is FALSE in general; see volume_moves.py counter (first failures at m+n=26, coprime at 30).
 Needs SnapPy (pip install snappy). Usage: python3 -I volume_3braids.py NMAX NMIN   e.g. 12 4.
 Result recorded in docs/knots-jones-3braids.md: C is the maximum in all 3,114 comparisons for 4<=N<=14 (gcd=1 and gcd>1); strictness was checked for N=13,14 (2,403/2,403)."""
 import snappy, itertools, math, collections, sys, warnings; warnings.filterwarnings('ignore')
