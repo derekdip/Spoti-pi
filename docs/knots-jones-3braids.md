@@ -71,11 +71,35 @@ Write the gap sequence as a derived word over a = k, b = k+1 (`volume_moves.py d
 
 In words, the effective interaction between the rarer gap type changes from repulsive at k = 1 to attractive at larger k. The volume optimum then stops being the Christoffel arrangement. The trace and Jones orderings have no such sign change, because q-Christoffel dominance holds at every k.
 
+### Attack on the transfer and split lemmas
+
+**Status: not proved in general.** What is established:
+
+**(a) Computer-assisted proof for all words of length ≤ 12** (`volume_lemmas_certificate.py`).
+- vol(T_W) is the maximum of Guéritaud's volume functional V_W over the angle polytope P_W, and V_W is concave (Guéritaud–Futer 2006).
+- Any feasible w₀ gives the lower bound V(w₀).
+- Since P_W ⊂ [0, π/2]^N, concavity gives the upper bound V(w₀) + Σ_i max(g_i(0 − w₀ᵢ), g_i(π/2 − w₀ᵢ)), where g = ∇V(w₀).
+- Bounds are evaluated in 40-digit arithmetic, though not interval arithmetic.
+- Result: 1,086/1,086 transfers and 4,668/4,668 splits satisfy lower(W′) > upper(W). The bounds are within 1.3e-6 of the true volume, and the tightest gap is 0.0385.
+
+**(b) Block linearization theorem (proved; checked against SnapPy, `block_linearization.py`).** In the complete structure, each non-hinge index j is a 4-valent edge.
+- For an R-block, the edge equation is z′_{j−1}(z″_j)² z′_{j+1} = 1. Put a_j = z′_j = 1/(1 − z_j).
+- For an L-block, the edge equation is z′_{j−1} z_j² z′_{j+1} = 1. Put a_j = 1 − z_j.
+- Either way, a_{j+1} a_{j−1} = (a_j − 1)².
+- With a_j = y_j², this is the Cassini identity y_{j+1}y_{j−1} = y_j² − 1. Its solutions are exactly y_j = sin(jθ_B + φ_B)/sin θ_B, which satisfy the *linear* recurrence y_{j+1} = t_B y_j − y_{j−1} with t_B = 2cos θ_B constant on the block.
+
+So the hyperbolic structure inside a block is a power of the SL₂ matrix [[t_B, −1], [1, 0]]. That is two complex numbers per block, glued at the hinges. Moreover z_j = y_{j+1}y_{j−1}/y_j², so the high-valence edge equations telescope to block-end ratios. This mirrors the transfer-matrix structure of the trace problem. The block traces are complex: for example t ≈ 1.9707 + 0.0065i for an R¹⁶ block, tending to 2 as blocks lengthen.
+
+**(c) Mechanism: Dehn filling.** Twisting a block k times is 1/k Dehn filling on a fixed manifold, the bundle with the twist curves drilled. Neumann–Zagier asymptotics then predict a per-block volume deficit of about C/k². Measured: (vol_∞ − vol)·k² settles near 16–18 in three different contexts. The deficit is convex in k, which drives the transfer lemma; splitting creates a new cusp-filling pair, which drives the split lemma. This is a heuristic explanation, not a proof: the constants depend on the context, and short blocks fall outside the asymptotic regime.
+
+**(d) Failed route: frozen-hinge surgery.** Fix all hinge values of W's optimal structure, delete a tetrahedron in the long block P, insert one in the short block Q, and re-optimize only inside those two blocks. A proof along these lines would need a uniform bound: the minimum gain in a block of length q exceeding the maximum loss in a block of length q+2. This **fails** for short blocks. For q = 1 the gain ranges over [0.44, 1.11] across contexts, while the loss at p = 3 reaches 0.93. Even frozen insertion followed by deletion is lossy: gain(1) < loss(2). So any proof has to move the hinges, which means using global information.
+
 ### Open (exploratory)
 
-1. Prove the transfer and split lemmas from the angle-structure functional. The natural route is an explicit map from the angle polytope of W to that of W' that does not decrease the functional; the volume, as the maximum, then compares directly.
+1. Prove the transfer and split lemmas in general. The most promising route is to combine the block linearization (b) with the hinge equations, reducing the complete structure to 2 complex parameters per block, and then compare the volume as a function of block lengths. An alternative is a rigorous Neumann–Zagier/Futer–Kalfagianni–Purcell estimate for long blocks plus (a) for short ones.
 2. Describe the true volume maximizer among balanced-multiset arrangements. Does it have a recursive (renormalization) description with a k-dependent rule?
 3. Explain the sign change of the interaction between k = 1 and k = 3.
+
 
 ## Why this is a "nice piece of truth"
 
@@ -89,4 +113,4 @@ In words, the effective interaction between the rarer gap type changes from repu
 2. Find a Kauffman-state (Thistlethwaite spanning-tree) proof of the Jones dominance. It should be the band-graph matching injection read on the Tait graph.
 3. Alternating braids on 4 or more strands: is there a q-Christoffel analogue? Jones' formula no longer reduces to a single trace there.
 
-Scripts: `poc/ordering/knots/jones_3braids.py` (Claims 1–3; runs in a few minutes), `poc/ordering/knots/volume_3braids.py` (small-size volume scan) and `poc/ordering/knots/volume_moves.py` (lemmas, derived moves, counterexamples). The volume scripts need SnapPy.
+Scripts: `poc/ordering/knots/jones_3braids.py` (Claims 1–3; runs in a few minutes), `poc/ordering/knots/volume_3braids.py` (small-size volume scan) `poc/ordering/knots/volume_moves.py` (lemmas, derived moves, counterexamples), `poc/ordering/knots/volume_lemmas_certificate.py` (proof for length ≤ 12) and `poc/ordering/knots/block_linearization.py`. The volume scripts need SnapPy (the certificate needs only numpy/scipy/mpmath).
