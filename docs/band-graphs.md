@@ -227,7 +227,7 @@ the middle gap are ℓ and ℓ + 1 − M, and they swap exactly when M ≡ 0.
 **Spread.**
 * E has nonnegative entries in every tested case (M ≤ 17, all L, R ≤ M − 2, all labels), with no
   tight-case exception.
-* The all-lengths certificate (`local_moves_certificate.py spread`, 18 families) is running at the time of writing; result pending.
+* The all-lengths certificate for spread did **not** close. The pure exponential-fit ansatz failed uniformly (every subfamily, including the trivial ones), which points to the ansatz or its parametrization rather than to a negative entry: no negative entry was ever observed for M ≤ 17. Spread therefore stays at "verified, not certified". This is a recorded failed route.
 
 **Coverage (verified).** Triple, pinch and spread moves are not yet a complete set.
 * On the (5, 11) class, they reach the Christoffel word from only 19 of 110 words.
