@@ -122,6 +122,43 @@ arc labels are the right refinement:
   * An inductive proof would therefore need a local formula for a three-swap move, the
     multigraded analogue of §5.1.
 
+## Result 6: other surfaces (verified; exploratory)
+
+The band graph's *shape* depends only on the left/right turn sequence. So does its height
+polynomial tr_q(W) (Result 1). The surface decides two things: which turn sequences close up into
+curves, and which arc each tile is labelled with. Hence:
+
+* **The one-variable ordering is surface-independent.** On every triangulated surface (no
+  self-folded triangles), among closed curves with the same numbers of left and right turns, the
+  balanced curve has the most good matchings at every height. This holds wherever that curve
+  exists, with exactly the proved/verified status of `q-christoffel-fences.md`. The check confirms
+  it: on the thrice-punctured sphere the q-version held in every compared pair.
+* **The arc-labelled refinement is surface-dependent.** `surfaces_scan.py` and
+  `surfaces_targeted.py` model a triangulation as triangles with a ccw order of sides, and closed
+  curves as non-backtracking walks. They compare every word against the balanced word, at equal
+  turn counts and equal arc-crossing counts:
+
+| surface | which balanced curves close | arc-labelled comparisons (N = 15…18) |
+|---|---|---|
+| once-punctured torus | coprime ones when m ≡ n (mod 6), and powers | 1,308 coprime + 1,920 gcd>1: **all dominated** |
+| four-punctured sphere | **no coprime ones** for N ≤ 40; powers only | 912 (gcd > 1): **all dominated** |
+| thrice-punctured sphere | **no coprime ones** for N ≤ 40; powers only | 2,646 dominated, **324 not** (all gcd > 1) |
+| annulus (one marked point per boundary) | only the core curve and its powers; nothing to compare | n/a |
+
+* **The pants failures are genuine but simple.** Take C = (ABB)⁴ with arcs abcbacabcbac, against
+  W = ABABBABBBABB with arcs abcabacbcbac. Both cross each arc 4 times, and C has the larger total
+  (194 vs 178).
+  * But W has a valley, i.e. a one-element ideal, on arc c, while every valley of C lies on arc a
+    or b. The coefficient of y_c is 1 for W and 0 for C.
+  * In general, the lowest-degree terms record which arcs the valleys sit on. Dominance therefore
+    forces C's valley labels to dominate W's. On the pants, which reverses orientation between its
+    two triangles, this can fail.
+  * The q-version is unaffected throughout (`surfaces_pants_failures.py`).
+* **Reading.** The ordering of band-graph F-polynomials by turn counts is a general cluster
+  phenomenon in one variable. The finer arc-labelled ordering held on the torus and the
+  four-punctured sphere (within the ranges tested) and fails on the pair of pants. It is not
+  universal.
+
 ## Why this bridge matters
 
 * Cluster algebras from surfaces (Musiker–Schiffler–Williams; Çanakçı–Schiffler snake and band
