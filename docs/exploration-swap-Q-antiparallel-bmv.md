@@ -102,3 +102,28 @@ setting, exactly. It is worth a remark in the paper's PD corollary, citing Häge
   * Huang–Jenkinson–Xu–Zhang 2610.03619 (Sturmian rigidity; a possible route to the stability
     of Sturmian minimizers);
   * Gyoda and Banaian–Huang (k-Markov numbers; possible targets for the swap polynomial).
+
+## 4. A q-deformed Christoffel ordering (observed; candidate bridge to q-rationals / q-Markov numbers)
+
+The Morier-Genoud–Ovsienko matrices R_q = [[q,1],[0,1]] and L_q = [[q,0],[q,1]] (the q-deformed
+modular group) form a co-parallel pair for every q > 0, with μ = q + 3 + 1/q. In our normal form
+they are x = y = q, T = q and S = 1 − q + q².
+
+**Conjecture (q-Jørgensen–Smith).** For gcd(m, n) = 1 and every word W with m L's and n R's,
+tr_q(C_{m,n}) − tr_q(W) ∈ ℕ[q].
+
+* `q_christoffel_ordering.py`: 1,267 words with m + n ≤ 13, **0 coprime failures**.
+* For gcd > 1 the statement with the Christoffel power fails in 9 cases. Each failure is the single
+  nearest word, with difference q^k(q² − q + 1).
+* Individual balancing swaps are *not* all in ℕ[q] (22/368 fail, e.g. AABB → ABAB), so the
+  conjecture is a global statement, not a swap-by-swap one.
+* Our theorem gives positivity at every real q > 0. Coefficientwise positivity is strictly stronger,
+  because S = 1 − q + q² has a negative coefficient.
+* Literature check (one search): q-Markov numbers are q-traces of Christoffel words
+  (Leclere–Morier-Genoud). The Labbé–Lapointe q-injectivity over balanced words, Oğuz's
+  fence-poset model, and Evans et al. on perfect matchings all study Christoffel words *among
+  themselves*. None found compares the Christoffel word with all words of the same composition.
+* Proof route: Oğuz shows that the q-trace of a Christoffel word is the rank polynomial of a circular
+  fence poset. A non-Christoffel word gives a different fence. The conjecture would then say that the
+  balanced fence's rank polynomial dominates coefficientwise. That is an injection on order ideals,
+  which would also be a combinatorial meaning for our Q.
