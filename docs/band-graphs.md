@@ -159,6 +159,48 @@ curves, and which arc each tile is labelled with. Hence:
   four-punctured sphere (within the ranges tested) and fails on the pair of pants. It is not
   universal.
 
+## Result 7: the triple-move lemma on the torus (proved, computer-assisted, exact)
+
+**Arc counts and moves.** A single gap move shifts one tile's arc label by −1. Moving **three** B's
+together shifts three consecutive labels ℓ, ℓ−1, ℓ−2 cyclically, so arc-crossing counts are
+preserved. This is the natural count-preserving move.
+
+**Lemma.** On the once-punctured torus, take a cyclic word A B^a A B^b A·R with at least three A's
+and a − b ≥ 6. Then the triple move to A B^{a−3} A B^{b+3} A·R raises the arc-labelled F-polynomial
+in ℕ[y₀, y₁, y₂] \ {0}. This holds for every rest R and every starting arc.
+
+*Proof.*
+* With labelled transfer matrices diag(1, y_ℓ)·K_letter, the change is tr(E·P). Here P, the rest's
+  matrix, has entries in ℕ[y] and a positive diagonal, and E = H_new − H_old is a 2×2 head matrix.
+* It suffices that every entry of E lies in ℕ[y] (plus a nonzero diagonal entry, for strictness).
+* Write b = 3β + r_b and a − b − 6 = 3δ + r_j. A full period of three B-steps is
+  T = [[1, s], [0, π]] with π = y₀y₁y₂, so Tᵏ is affine in πᵏ.
+* Each entry therefore lies in span{π^{uβ+vδ}: u ≤ 2, v ≤ 1}. Matching on the grid {0,1,2}² shows
+  it is in fact bilinear, so
+  f(β, δ) = Σ (coefficients) × {π^β, [β]_π} ⊗ {1, [δ]_π},
+  with the four coefficients read off from β, δ ∈ {0, 1}.
+* All 27 residue/label cases × 4 entries have all four coefficients in ℕ[y]. ∎
+* `triple_move_lemma.py` runs the certificate and an exact end-to-end check on random closing words.
+
+The condition a − b ≥ 6 means the move does not overshoot (a − 3 ≥ b + 3). It is the analogue of
+b ≤ a − 2 for single moves. Unlike §5.1 of `q-christoffel-fences.md`, no endpoint lemma is needed,
+because the matrix is already entrywise positive.
+
+**What it does and does not finish (verified).** Triple moves bring every word to one whose
+adjacent B-gaps differ by at most 5. That still leaves many words:
+
+| class | size | left after triple moves |
+|---|---|---|
+| (5, 11) | 110 | 58 |
+| (7, 13) | 1,275 | 714 |
+| (5, 17) | 462 | 104 |
+| (5, 23) | 1,332 | 119 |
+
+Triple moves also preserve each gap's residue mod 3. So closing the gap needs count-preserving
+moves that change residues. Examples are triple moves with a − b ∈ {4, 5}, which dominate in most
+but not all observed cases, and three single moves at different places. This is the remaining
+step toward the arc-labelled conjecture.
+
 ## Why this bridge matters
 
 * Cluster algebras from surfaces (Musiker–Schiffler–Williams; Çanakçı–Schiffler snake and band
