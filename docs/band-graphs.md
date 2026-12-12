@@ -83,6 +83,45 @@ Christoffel curve crosses the three arcs as evenly as possible, e.g. (5, 5, 6) a
 The proof in `q-christoffel-fences.md` §5.1 uses a single variable q. Extending the local formula
 to three variables is the natural next step.
 
+## Result 4: more evidence, and the coprimality condition disappears (verified)
+
+`arc_labelled_more_cases.py` runs further cases. When gcd(m, n) = g > 1, C is the g-th power of
+the primitive Christoffel word. Every word crossing the arcs as often as C is dominated:
+
+| (m, n) | gcd | same arc counts as C | dominated |
+|---|---|---|---|
+| (5, 17) | 1 | 461 | **461** |
+| (5, 23) | 1 | 1,331 | **1,331** |
+| (2, 8), (8, 2) | 2 | 1 | **1** |
+| (3, 9), (9, 3) | 3 | 4 | **4** |
+| (4, 10) | 2 | 15 | **15** |
+| (4, 16) | 4 | 9 | **9** |
+| (6, 12), (12, 6) | 6 | 148 | **148** |
+
+In one variable, the ordering is known to **fail** when gcd > 1, at the single nearest word, by
+q^k(q² − q + 1) (see `q-christoffel-fences.md`). `arc_labelled_gcd_failures.py` finds that each
+such failing word crosses the arcs a different number of times from C. Checked cases: (2, 8),
+(4, 10), (8, 14), plus (3, 9), (4, 16), (6, 12), which have no failures. So the one-variable
+failures sit exactly outside the comparison the arc-labelled conjecture makes. This suggests the
+arc labels are the right refinement:
+
+> **Conjecture (updated).** Drop gcd(m, n) = 1 and let C be the balanced word (a power of a
+> Christoffel word). The principal-coefficient ordering of Result 3 still holds.
+
+## Result 5: why the level-0 proof does not transfer directly, and what does (exploratory)
+
+* **Obstruction (proved, elementary).** A gap move swaps BA → AB at one place. That changes the
+  arc label of exactly one tile, from ℓ to ℓ − 1 (mod 3), and leaves all others alone. So every
+  single move changes the arc-crossing counts. The class "same counts as C" is not closed under the
+  moves of the one-variable proof, and that local formula cannot be reused as is.
+* **Composite steps (verified on the (5, 11) class, 110 words; `arc_labelled_steps.py`).**
+  * Composites of two adjacent swaps that return to the same counts are **not enough**: 10 words
+    have no dominating neighbour, and only 92 of 110 words reach C.
+  * Composites of up to **three** swaps suffice: every word has a dominating step, and all
+    110 words reach C by dominating steps.
+  * An inductive proof would therefore need a local formula for a three-swap move, the
+    multigraded analogue of §5.1.
+
 ## Why this bridge matters
 
 * Cluster algebras from surfaces (Musiker–Schiffler–Williams; Çanakçı–Schiffler snake and band
