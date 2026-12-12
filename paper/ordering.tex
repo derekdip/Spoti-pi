@@ -136,7 +136,8 @@ also gives uniqueness of the minimizer.
 \item \S\ref{sec:cop}: co-parallel pairs, where the clustered word $A^mB^n$ minimizes.
 \item \S\ref{sec:erg}: the ergodic version. Sturmian measures are the unique minimizers of the Lyapunov exponent at each letter frequency (Theorems~\ref{thm:erg} and~\ref{thm:muniq}).
 \item \S\ref{sec:lsr}: the lower spectral radius of $\{A,tB\}$. The optimal frequency is a complete
-devil's staircase in $t$ with explicit plateaus, and lower finiteness fails exactly on an
+devil's staircase in $t$. Its plateaus are explicit, and they coincide with known slope jumps of
+Markov-tree encoding functions \cite{Hines,OSullivan}. Lower finiteness fails exactly on an
 uncountable null set (Theorem~\ref{thm:lsr}).
 \item \S\ref{sec:geom}: words with inverses. Minimality over a whole homology class holds iff
 the cone angle is $2\pi/k$ or $\mu\le0$ (Theorem~\ref{thm:discrete}, Corollary~\ref{cor:iff}).
@@ -906,6 +907,14 @@ by Theorem~\ref{thm:muniq}.
 \end{proof}
 
 So everything hinges on the plateaus $\partial L(p/q)$. They can be computed exactly.
+Items (1)--(3) below are not new as statements about traces of Christoffel words. They are
+O'Sullivan's slope-difference formula and his extension of Hines' identity to every value of the
+Fricke invariant \cite[Prop.~4.6, Thm.~9.14]{OSullivan}; for $\mu=0$ they are due to Hines
+\cite{Hines}, see also Gaster \cite{Gaster}. Through the paper's homology-minimality theorem
+(\S\ref{sec:geom}) they also answer the question of Sorrentino and Veselov \cite[\S5]{SV} on the
+one-sided derivatives of Fock's function at rationals, including its one-holed generalizations.
+We include a short proof for completeness. What is new here is the reading of these numbers as
+the plateaus of the lower-spectral-radius staircase.
 
 \begin{proposition}[plateaus]\label{prop:kink}
 Let $(A,B)$ be a crossing pair with invariant $\mu<4$.
@@ -1091,7 +1100,13 @@ Corollary~\ref{cor:lsrdim} is the work of Morris and Sidorov \cite{MS}. For the 
 staircase that takes every rational value on an interval, with explicit preimages, and whose
 irrational values occur only on a set of Hausdorff dimension zero. Theorem~\ref{thm:lsr} and
 Corollary~\ref{cor:lsrdim} are the analogous statements for the \emph{lower} spectral radius of an
-arbitrary crossing pair, with plateau lengths given by the Fricke invariant.
+arbitrary crossing pair, with plateau lengths given by the Fricke invariant. The plateau lengths
+coincide with the slope jumps of O'Sullivan's encoding function \cite{OSullivan}, which is
+convex for $\mu<4$ and concave for $\mu>4$. In the latter case the same numbers, in absolute
+value, are the plateaus of the joint (upper) spectral radius of co-parallel pairs.
+Doan, Li and Nguyen \cite{DLN} show that the encoding function need not be infinitely flat at
+irrationals. This does not affect Corollary~\ref{cor:lsrdim}, which only uses the decay of
+plateau lengths.
 \item Compare \cite{BochiMorris}: in the non-dominated regime they find failure on a
 \emph{residual} set. For rank-one/elliptic pairs, Morris \cite{MorrisLR} finds finiteness on a set of
 full measure but failure on a residual set. Here, in the dominated regime, the failure set is \emph{meagre and null}
@@ -1572,6 +1587,16 @@ Mathematical Physics}, Princeton Univ.\ Press (1976) 269--303.
 (1990) 167--170.
 \bibitem{TWZ} S.~P.~Tan, Y.~L.~Wong, Y.~Zhang, Generalizations of McShane's identity to
 hyperbolic cone-surfaces, \emph{J.\ Differential Geom.} 72 (2006) 73--112.
+\bibitem{OSullivan} C.~O'Sullivan, Patterns in the Markov numbers and their generalizations,
+arXiv:2609.14149 (2026).
+\bibitem{Hines} R.~Hines, An infinite product on the Teichm\"uller space of the once-punctured
+torus, arXiv:2001.05557 (2020).
+\bibitem{Gaster} J.~Gaster, Boundary slopes for the Markov ordering on relatively prime pairs,
+\emph{Adv.\ Math.} 403 (2022), 108377.
+\bibitem{SV} A.~Sorrentino, A.~P.~Veselov, Markov numbers, Mather's $\beta$ function and stable
+norm, \emph{Nonlinearity} 32 (2019) 2147--2156.
+\bibitem{DLN} N.~M.~Doan, X.~Li, V.~Nguyen, McShane--Rivin norm balls and simple-length
+multiplicities, arXiv:2605.14574 (2026).
 \end{thebibliography}
 
 \end{document}

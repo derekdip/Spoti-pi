@@ -1,5 +1,31 @@
 # Corners of the stable norm on one-holed tori (answering Sorrentino–Veselov §5 beyond the cusp case)
 
+> **CORRECTION (prior art found after the first version of this note).**
+> C. O'Sullivan, *Patterns in the Markov numbers and their generalizations*, arXiv:2609.14149
+> (12 Sep 2026), proves items (1), (2), (4) and (5) below **for every real D = μ**, in the
+> language of Markov trees. Specifically:
+> * the encoding function Φ (= our ψ = L) is convex for D < 4, linear at D = 4 and concave for
+>   D > 4 (Thm 1.1);
+> * the one-sided derivatives at each rational are his eq. (4.9), and the jump formula
+>   q log((u² − D)/(u² − 4)) is Prop 4.6;
+> * the quadrant product identity is **exactly** Thm 9.14 (Hines extended to all D);
+> * fast series give Φ' at irrationals (§8).
+>
+> He also builds on Doan–Li–Nguyen (arXiv:2605.14574), who show that McShane–Rivin's
+> "infinitely flat at irrationals" claim fails in general.
+>
+> What survives as possibly new:
+> * the reading of these numbers as staircase plateaus for the lower spectral radius (μ < 4) and
+>   the joint spectral radius (μ > 4);
+> * the dimension-0 statement (6), which we did not find in O'Sullivan, Hines or Gaster;
+> * the explicit a-family value (3), which is a one-line specialization;
+> * the identification with the homology/stable norm for cone angle 2π/k (via the paper's
+>   `thm:discrete`).
+>
+> The sections below are kept as written, apart from this banner. Their novelty claims for (1),
+> (2), (4) and (5) are **withdrawn**. `paper/ordering.tex` now cites O'Sullivan, Hines, Gaster,
+> Sorrentino–Veselov and Doan–Li–Nguyen at `prop:kink` and in the staircase remark.
+
 Status: the statements below are **consequences of results already proved in `paper/ordering.tex`**
 (`prop:kink`, `thm:lsr`, `cor:lsrdim`, `thm:discrete`/`cor:iff`), plus a dictionary. The
 punctured-torus case (δ = 0) is **known**: Hines 2020 for every punctured torus, Gaster 2021 for
@@ -112,7 +138,7 @@ converges extremely fast; no closed form is known.
   Christoffel trace (a power of it if gcd > 1). Result: 0 violations in 3 × 65 classes, for
   μ = 0, −2.05, −10.
 
-## What is new, honestly
+## What is new, honestly (superseded: see the correction at the top)
 
 * δ = 0 (punctured tori): everything in (1), (2), (4) and (5) is Hines 2020, and Gaster 2021 in
   the modular case. The value log(9/8) at x = ½ follows from either. We add (6), which we

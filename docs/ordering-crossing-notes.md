@@ -2034,3 +2034,15 @@ gcd > 1 word uniqueness are cited (Gao / Jørgensen–Smith). Check:
 `poc/ordering/unified/coparallel_staircase_check.py`.
 Recorded false alarm: a 50-digit strict-concavity check "failed" at μ = 125; it was rounding
 (relative gap 10⁻⁶²).
+
+## Prior art found: O'Sullivan 2026 covers the plateau formula and complete locking for all μ
+
+C. O'Sullivan, arXiv:2609.14149 (Sep 2026), handles Markov-type trees x²+y²+z²−xyz = D for all
+real D. His encoding function Φ(k/n) = arccosh(m_{k/n}/2)/n is our L. It is convex for D < 4 and
+concave for D > 4. The slope jump is n log((u²−D)/(u²−4)) (Prop 4.6), and the Hines identity holds
+for all D (Thm 9.14). So `prop:kink` (1)–(3) are known as trace statements. The paper now says
+so. Our additions in this area are the spectral-radius readings (lower radius for μ < 4, joint
+radius for μ > 4, see `docs/unified-ergodic-jsr.md`), Hausdorff dimension 0, and everything about
+comparing *all* words of a given composition (swap theorem, ergodic theorems), which O'Sullivan
+does not touch. He only evaluates Christoffel words. Lesson recorded: the survey (run months
+earlier) could not see a September 2026 paper; re-check arXiv before any submission.
