@@ -14,7 +14,7 @@ Every word W in A, B then becomes an **alternating 3-braid**, and its closure is
 
     q^m * tr Burau(W) |_{t = -q}  =  tr_q(W)        (m = number of A's)
 
-Here tr_q(W) is the q-trace from `q-christoffel-fences.md`, which is the rank polynomial of the circular fence. The identity was checked symbolically for all 510 words of length at most 8. It also follows directly from the matrices: L_q and R_q are conjugate to the substituted Burau matrices, up to the scalar q.
+Here tr_q(W) is the q-trace from `q-christoffel-fences.md`, which is the rank polynomial of the circular fence. The identity was checked symbolically for all 510 words of length at most 8. It is immediate from the matrices: at t = −q, Burau(sigma1) = [[q,1],[0,1]] = R_q exactly, and Burau(sigma2^{-1}) = [[1,0],[1,1/q]] = q^{-1} L_q.
 
 **Jones' 3-braid formula** (Jones 1987): V(closure of beta) = (-sqrt t)^{e(beta)} (t + 1/t + tr Burau(beta)), where e is the exponent sum. We checked it on the trefoil, T(3,4), the unknot and the figure-eight knot.
 
