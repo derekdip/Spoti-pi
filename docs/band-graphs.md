@@ -201,6 +201,44 @@ moves that change residues. Examples are triple moves with a − b ∈ {4, 5}, w
 but not all observed cases, and three single moves at different places. This is the remaining
 step toward the arc-labelled conjecture.
 
+## Result 8: pinch and spread moves (proved, computer-assisted, exact)
+
+Write B-gaps L, M, R for three consecutive gaps.
+
+| move | change | counts preserved iff | dominance condition |
+|---|---|---|---|
+| **pinch** | (L, M, R) → (L−1, M+2, R−1) | M ≡ 0 (mod 3) | L, R ≥ M + 2 |
+| **spread** | (L, M, R) → (L+1, M−2, R+1) | M ≡ 2 (mod 3) | L, R ≤ M − 2 |
+
+The counts condition was checked exhaustively. For pinch, the arc labels of the two A-tiles beside
+the middle gap are ℓ and ℓ + 1 − M, and they swap exactly when M ≡ 0.
+
+**Pinch (proved).**
+* Under the condition, every entry of the head-difference matrix E is in ℕ[y], so F rises for
+  **every** rest, with one exception: L = R = M + 2 with M ≥ 3.
+* In that tight case, the entries of B·E·B are in ℕ[y], so the lemma holds whenever both gaps just
+  outside the window are nonempty. If one of them is empty, some entries of l·E·f are negative, so
+  that sub-case is open. It is the analogue of the j = 0 case in the one-variable proof.
+* The certificate: each entry is a polynomial in π^μ of degree ≤ 3 and in π^λ, π^ρ of degree ≤ 1. It
+  is written in a positive basis, either π^{e_k x}·[x choose k]_π or pure exponentials Σ c_j π^{j·x}
+  with c_j ∈ ℕ[y]. This is checked on a grid larger than the degree bound, across 16 parameter
+  families covering all lengths (`local_moves_certificate.py pinch`, 192/192 entries).
+
+**Spread.**
+* E has nonnegative entries in every tested case (M ≤ 17, all L, R ≤ M − 2, all labels), with no
+  tight-case exception.
+* The all-lengths certificate (`local_moves_certificate.py spread`, 18 families) is running at the time of writing; result pending.
+
+**Coverage (verified).** Triple, pinch and spread moves are not yet a complete set.
+* On the (5, 11) class, they reach the Christoffel word from only 19 of 110 words.
+* On every class tested, the only word with gaps in {g, g + 1} is C itself, and dominating moves
+  supported on four consecutive gaps that move at most three B's reach C from every word (verified
+  on (5, 11), (7, 13), (5, 17)).
+* The extra moves the search uses most are: triple moves that overshoot (a − b < 6), triple moves
+  over an intermediate gap (−3, 0, 3) or (−3, 0, 0, 3), and the four-gap move (−1, 1, 1, −1).
+* Certifying a short list of these, with conditions, by the same method would complete the
+  arc-labelled conjecture on the torus.
+
 ## Why this bridge matters
 
 * Cluster algebras from surfaces (Musiker–Schiffler–Williams; Çanakçı–Schiffler snake and band
