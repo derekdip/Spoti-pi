@@ -76,28 +76,92 @@ nearest word, by exactly q^{n/2}(q² − q + 1).
   so every step lies in ℕ[q]; when n is even the last step has j = 1.
 * n ≤ 3 follows from swap symmetry (§1). ∎
 
-## 5. General m (conjecture, with a proposed induction)
+## 5. General m: level 0 proved, derived levels reduced to finite checks
 
-**Gap-move lemma (conjecture).** For a Christoffel pair (X, Y) (standard factorization in L, R) and
-any word with ≥ 3 occurrences of the minority letter, every gap move strictly raises tr_q in ℕ[q].
+### 5.1 Level-0 gap-move theorem (proved)
 
-Evidence:
-* `gap_moves_level0.py`, level 0 with (X, Y) = (A, B): m = 4, 5, 6, n ≤ m + 7 coprime. About 6,300
-  gap moves, **0 failures**. Every word reaches C by positive moves, and C − W ∈ ℕ[q] for all words.
-* `gap_moves_derived_levels.py`, 12 Christoffel pairs at tree depth ≤ 2, both letters as minority:
-  minority count 3 or 4 gives **0 failures** out of 99 moves per configuration; minority count 2
-  gives exactly 6 failures each, the j = 1 analogue.
+**Theorem.** Take a cyclic word A B^a A B^b A B^{g_3} … A B^{g_m} with **m ≥ 3** A's and b ≤ a − 2,
+and put j = a − b − 2 ≥ 0. Moving one B from the gap of length a to the adjacent gap of length b
+changes tr_q by an element of ℕ[q] \ {0}. Moves to the left-hand neighbour follow by reversal
+(§1).
 
-**Induction plan.** If the gaps differ by ≥ 2, apply a gap move. Otherwise the word lies in
-{X = A B^g, Y = A B^{g+1}}*, and (X, Y) is the next Christoffel pair; recurse. Coprimality is
-inherited down the tree. Two inputs are missing:
-1. the gap-move lemma for minority count ≥ 4, which needs Q(S, q, q) beyond the closed forms;
-2. the minority-2 step at derived levels with an odd count. This needs the basis-free m = 2
-   formula Δ = (−det[X,Y])·(det Y)^b·h_{a−b−2}(Y), with −det[X,Y] = S·q^{|XY|−1} because
-   [X, Y] is conjugate to [L, R]^{±1}. One then needs S·h_{j−1}(Y) ∈ ℕ[q] for j ≥ 2.
+*Proof.* Cut the circular fence at the moved element. What remains is:
+* a chain of a elements hanging off one end of the path fence O, read from the steps
+  B^{g_3} A B^{g_4} … A B^{g_m};
+* a chain of b + 1 elements hanging off the other end of O.
 
-Here h_k(Y) = tr Sym^k(Y), which lies in ℕ[q]. A sufficient condition for S·P ∈ ℕ[q] is that no
-coefficient of P exceeds the sum of its two neighbours.
+O is nonempty because m ≥ 3. Let w and z be the two ends of O. Write G_{zw} for the
+q-counted order ideals of O with z, w in or out (0 = out, 1 = in), so G_{11} ≠ 0.
+
+The moved element turns from a valley into a peak. Summing over the states of its two neighbours
+gives the **local formula**
+
+> Δ = q^{b+1}·[ (1 − q + q[j]_q)·G_{00} + (1 + q²[j]_q)·(G_{01} + G_{10}) + (1 + q² + q³[j]_q)·G_{11} ].
+
+* If j ≥ 1, every coefficient is in ℕ[q], and we are done.
+* If j = 0, the bracket is G(O) − q·G_{00}(O) + q²·G_{11}(O), where G = ΣG_{zw} counts all ideals of
+  O. It is in ℕ[q] by the endpoint lemma below, and it is nonzero because of the G_{11} term. ∎
+
+**Endpoint lemma.** For every nonempty path fence O, q·G_{00}(O) ≤ G(O) coefficientwise. Here
+G_{00}(O) counts the ideals that avoid both ends.
+
+*Proof (an injection that raises size by one).*
+* If an end of O is minimal (below its neighbour, or O is a single element), adding that end to
+  an ideal that avoids both ends gives a valid ideal, one element larger. This is injective.
+* Otherwise both ends w, z are maximal, so |O| ≥ 3. Let O' = O minus {w, z}, with ends w', z'.
+  The ideals of O avoiding w and z are exactly the ideals of O'. Split them by type:
+  * contains w': add w;
+  * avoids w' but contains z': add z;
+  * avoids both: by induction on |O|, q·G_{00}(O') ≤ G(O'), and G(O') counts the ideals of O
+    that avoid w and z.
+* The three images are disjoint (they contain w; contain z but not w; contain neither). ∎
+
+So the only obstruction at level 0 is the case **m = 2**. There O is empty, the lemma would
+read q ≤ 1, and this is exactly the j = 1 failure of §4.
+
+Checks are in `gap_move_level0_proof.py`:
+* the local formula, symbolically in q^a and q^b;
+* the endpoint lemma on all 1,023 path fences with ≤ 10 elements;
+* the local formula against direct traces for 1,181 moves (m = 3…5, n ≤ 10), each with
+  Δ ∈ ℕ[q] \ {0}.
+
+**Corollary (proved).** By swap symmetry, assume A is the minority letter, with m ≥ 3. Every word
+can then be raised coefficientwise, by positive gap moves, to a word in {X, Y}* with
+X = A B^g, Y = A B^{g+1}, g ≥ 1. So the conjecture reduces to words built from the next
+Christoffel pair.
+
+### 5.2 Derived levels (verified on a range; proof open)
+
+At a derived level the word is U V^a U V^b U·P over a Christoffel pair, where U is the separator
+letter and P is the rest. A gap move changes tr_q by tr(E·P), with
+E = M(U V^{a−1} U V^{b+1} U) − M(U V^a U V^b U):
+* if P is empty, this is tr E;
+* otherwise P = f·P″·l, with f and l single letters and P″ a product of L, R. Then it suffices that
+  the 2×2 matrix l·E·f has entries in ℕ[q] and a nonzero diagonal entry.
+
+We may also rotate the pair simultaneously (X, Y) = (cX′, cY′) → (X′c, Y′c), because the cyclic
+word does not change. With the best rotation, this crude test passes for **every** pair with
+|X|, |Y| ≥ 2 up to tree depth 5, both choices of separator, all 2 ≤ a ≤ 12 (104/104 cases;
+`gap_moves_derived_certificate.py`).
+
+It fails only for the pairs (A, A^kB) and (AB^k, B) with the single letter as separator. Those
+never occur, because after §5.1 the letters have length ≥ 2.
+
+For minority count 2 (the odd-count step), the basis-free formula
+Δ = S·q^{|XY|−1}·(det Y)^b·h_{a−b−2}(Y) needs S·h_k(Y) ∈ ℕ[q] for k ≥ 1. This holds for all
+65 letters up to depth 6 and 1 ≤ k ≤ 9.
+
+**What is still open (stated precisely).**
+1. The crude test for **all** gap lengths a, not just a ≤ 12. Here
+   E = U V^b·V^{j+1}[U, V]·V^b U is two-sided in b. One-sided certificates such as V²[U,V]V ≥ 0
+   fail, as recorded in the script history.
+2. S·h_k(Y) ∈ ℕ[q] for all Christoffel letters Y and all k ≥ 1.
+
+The full conjecture follows from 1 and 2 by the induction down the Christoffel tree.
+
+Earlier evidence (kept): `gap_moves_level0.py` (about 6,300 level-0 moves, 0 failures) and
+`gap_moves_derived_levels.py` (minority count 3–4: 0 failures; minority count 2: exactly the
+j = 1 failures).
 
 ## 6. Why it matters
 
