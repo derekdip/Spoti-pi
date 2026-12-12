@@ -154,7 +154,7 @@ For minority count 2 (the odd-count step), the basis-free formula
 **What is still open (stated precisely).**
 1. The crude test for **all** gap lengths a, not just a ≤ 12. Here
    E = U V^b·V^{j+1}[U, V]·V^b U is two-sided in b. One-sided certificates such as V²[U,V]V ≥ 0
-   fail, as recorded in the script history.
+   fail (scratch experiments, not committed).
 2. S·h_k(Y) ∈ ℕ[q] for all Christoffel letters Y and all k ≥ 1.
 
 The full conjecture follows from 1 and 2 by the induction down the Christoffel tree.
