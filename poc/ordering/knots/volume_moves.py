@@ -8,6 +8,8 @@ The bundle T_W is SnapPy's 'b++W' (punctured-torus bundle with monodromy W); the
   python3 -I volume_moves.py split 12       # moving one letter out of a block of length>=2 into the interior of an opposite block of length>=2 raises vol(T_W)
   python3 -I volume_moves.py derived 10     # same moves on the derived (gap) word, for gap values k,k+1 with k=1,2,3
   python3 -I volume_moves.py counter        # high-precision bundle and knot volumes for the counterexamples
+  python3 -I volume_moves.py exhaust N      # all transfers/splits at length N, listing failures (first: split N=15, transfer N=16)
+  python3 -I volume_moves.py descent N      # every non-terminal word of length N has SOME improving transfer/split (true for N<=18)
 Results are recorded in docs/knots-jones-3braids.md.
 """
 import itertools, math, collections, sys, warnings
@@ -96,9 +98,31 @@ def gueritaud():
         r=minimize(lambda w:-sum(Lob(x)+Lob(y)+Lob(z) for x,y,z in angles(w,W)),np.full(len(W),math.pi/3),
                    constraints=cons,method='SLSQP',options={'ftol':1e-14,'maxiter':1000})
         print(W,'max of functional %.6f   SnapPy %.6f' % (-r.fun, vol(W)))
+def exhaust(N):
+    S=collections.Counter(); bad=[]
+    for w in all_words(N):
+        v=vol(w); bl=blocks(w)
+        for kind,gen in (('transfer',transfers),('split',splits)):
+            for key,w2 in gen(bl):
+                d=vol(w2)-v; S[(kind,d>1e-9)]+=1
+                if d<=1e-9: bad.append((round(d,6),kind,[c+str(k) for c,k in bl],key,w2))
+    print(N,dict(S)); [print(' ',b) for b in sorted(bad)[:4]]
+def terminal(bl):
+    m=sum(k for c,k in bl if c=='L'); n=sum(k for c,k in bl if c=='R'); mino='L' if m<=n else 'R'
+    if any(c==mino and k>1 for c,k in bl): return False
+    maj=[k for c,k in bl if c!=mino]; return max(maj)-min(maj)<=1
+def descent(N):
+    S=collections.Counter()
+    for w in all_words(N):
+        bl=blocks(w)
+        if terminal(bl): continue
+        v=vol(w); S[any(vol(w2)>v+1e-9 for g in (transfers,splits) for _,w2 in g(bl))]+=1
+    print(N,'non-terminal words with an improving move:',dict(S))
 if __name__=='__main__':
     a=sys.argv[1]
     if a in ('transfer','split'): move_test(a,int(sys.argv[2]))
     elif a=='derived': derived_test(int(sys.argv[2]))
     elif a=='counter': counter()
     elif a=='gueritaud': gueritaud()
+    elif a=='exhaust': exhaust(int(sys.argv[2]))
+    elif a=='descent': descent(int(sys.argv[2]))
